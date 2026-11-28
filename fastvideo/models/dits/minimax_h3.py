@@ -382,19 +382,25 @@ class MiniMaxH3Attention(nn.Module):
                 with STAGES.span("out_proj"):
                     hidden_states, _ = self.to_out(hidden_states)
                 return hidden_states
+        deferred_projection = getattr(self.distributed_attention, 'variant', None) == 'overlap'
         with STAGES.span("qkv_proj"):
             # All three projections see the same activations. Reuse their FP8
             # quantization when the loaded methods have identical granularity.
             from fastvideo.models.dits.minimax_h3_vsa_fp4 import _shared_input_projections
             if not torch.is_grad_enabled() and not torch.compiler.is_compiling():
-                query, key, value = _shared_input_projections((self.to_q, self.to_k, self.to_v), hidden_states)
+                if deferred_projection:
+                    query, key = _shared_input_projections((self.to_q, self.to_k), hidden_states)
+                    value = None
+                else:
+                    query, key, value = _shared_input_projections((self.to_q, self.to_k, self.to_v), hidden_states)
             else:
                 query, _ = self.to_q(hidden_states)
                 key, _ = self.to_k(hidden_states)
                 value, _ = self.to_v(hidden_states)
         query = query.unflatten(-1, (self.num_attention_heads, self.attention_head_dim))
         key = key.unflatten(-1, (self.num_attention_heads, self.attention_head_dim))
-        value = value.unflatten(-1, (self.num_attention_heads, self.attention_head_dim))
+        if value is not None:
+            value = value.unflatten(-1, (self.num_attention_heads, self.attention_head_dim))
         if (self.fuse_qknorm_rope and rotary_emb is not None and _can_run_minimax_h3_fusion(query)):
             cos, sin = rotary_emb
             cos = cos.to(query.dtype)
@@ -411,7 +417,17 @@ class MiniMaxH3Attention(nn.Module):
         # H3 rotates only 96/128 channels, which the generic `freqs_cis`
         # branch cannot express. Apply it above, then pass no RoPE here.
         extra_attention_kwargs = {}
-        if self.to_gate_compress is not None and self._gate_active():
+        if deferred_projection:
+            def project_value_gate():
+                with STAGES.span('v_gate_proj'):
+                    projected, _ = self.to_v(hidden_states)
+                    gate = None
+                    if self.to_gate_compress is not None and self._gate_active():
+                        gate, _ = self.to_gate_compress(hidden_states)
+                        gate = gate.unflatten(-1, (self.num_attention_heads, self.attention_head_dim))
+                return projected.unflatten(-1, (self.num_attention_heads, self.attention_head_dim)), gate
+            extra_attention_kwargs['projector'] = project_value_gate
+        elif self.to_gate_compress is not None and self._gate_active():
             gate_compress, _ = self.to_gate_compress(hidden_states)
             extra_attention_kwargs["gate_compress"] = gate_compress.unflatten(
                 -1, (self.num_attention_heads, self.attention_head_dim))
@@ -792,7 +808,7 @@ class MiniMaxH3Transformer3DModel(BaseDiT):
         arch = config.arch_config
         self.heterosp = dict(config.heterosp)
         if self.heterosp:
-            if self.heterosp.get('variant', 'balanced') not in ('naive', 'balanced', 'lockstep', 'direct', 'alltoallv'):
+            if self.heterosp.get('variant', 'balanced') not in ('naive', 'balanced', 'lockstep', 'direct', 'alltoallv', 'overlap'):
                 raise ValueError('Unknown HeteroSP variant')
             if get_ring_size() != get_sp_world_size() or get_ring_size() <= 1:
                 raise ValueError('HeteroSP requires eager pure Ring with multiple ranks')

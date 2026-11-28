@@ -22,7 +22,7 @@ class SparseExecutionTests(unittest.TestCase):
             tiled = [impl.tile(x, meta).clone() for x in (q, k, v, gate)]
             reference = impl.postprocess_output(impl.forward(*tiled, meta), meta)
             measured_bytes = {}
-            for ranks, variant in ((2, "naive"), (4, "naive"), (2, "balanced"), (4, "balanced"), (8, "balanced"), (4, "lockstep"), (4, "direct"), (4, "alltoallv"), (8, "direct")):
+            for ranks, variant in ((2, "naive"), (4, "naive"), (2, "balanced"), (4, "balanced"), (8, "balanced"), (4, "lockstep"), (4, "direct"), (4, "alltoallv"), (8, "direct"), (4, "overlap"), (8, "overlap")):
                 owner = torch.arange(n, device=device) // ((n + ranks - 1) // ranks)
                 if variant != 'naive':
                     owner = balanced_owner(meta, ranks, device)
@@ -35,6 +35,19 @@ class SparseExecutionTests(unittest.TestCase):
                 programs = [vsa_program(*[x[:, owner == r] for x in (q, k, v, gate)], meta, r,
                                         owner, ranks, layer=0, diagnostics=diagnostics[r], variant=variant) for r in range(ranks)]
                 output, stats = simulate(programs)
+                if variant == 'overlap':
+                    calls = []
+                    def projector(rank):
+                        calls.append(rank)
+                        return v[:, owner == rank], gate[:, owner == rank]
+                    deferred_programs = [vsa_program(q[:, owner == r], k[:, owner == r], None, None, meta, r,
+                                                     owner, ranks, variant=variant,
+                                                     projector=lambda rank=r: projector(rank)) for r in range(ranks)]
+                    deferred_output, deferred_stats = simulate(deferred_programs)
+                    self.assertEqual(sorted(calls), list(range(ranks)))
+                    for actual, expected in zip(deferred_output, output):
+                        torch.testing.assert_close(actual, expected, atol=0, rtol=0)
+                    self.assertEqual(sum(s['bytes_sent'] for s in deferred_stats), sum(s['bytes_sent'] for s in stats))
                 self.assertEqual(len({d['mask_sha256'] for d in diagnostics}), 1)
                 joined = torch.empty_like(q)
                 for r in range(ranks):

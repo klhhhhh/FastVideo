@@ -1,7 +1,7 @@
 """Phased simulation must detect mismatched collective contracts."""
 import unittest
 import torch
-from fastvideo.attention.heterosp.transport import Exchange, TensorSpec, simulate
+from fastvideo.attention.heterosp.transport import Exchange, TensorSpec, simulate, BeginExchange, FinishExchange
 from fastvideo.attention.heterosp.executor import dense_ring
 
 
@@ -18,6 +18,20 @@ class TransportTests(unittest.TestCase):
                                                                    v.transpose(1,2)).transpose(1,2)
             torch.testing.assert_close(torch.cat(outputs, 1), ref, atol=2e-6, rtol=2e-5)
             self.assertEqual(sum(s['bytes_sent'] for s in stats), sum(s['bytes_recv'] for s in stats))
+
+    def test_async_buffers_survive_producer_release_and_require_consumption(self):
+        def program(rank, consume=True):
+            x = torch.full((2,), float(rank))
+            yield BeginExchange(Exchange('async', {1-rank: x},
+                                 {1-rank: TensorSpec((2,), x.dtype, x.device)}))
+            del x
+            if consume:
+                return (yield FinishExchange('async'))[1-rank]
+        outputs, _ = simulate([program(0), program(1)])
+        torch.testing.assert_close(outputs[0], torch.ones(2))
+        torch.testing.assert_close(outputs[1], torch.zeros(2))
+        with self.assertRaisesRegex(ValueError, 'Unconsumed'):
+            simulate([program(0, False), program(1, False)])
 
     def test_bad_receive_shape_is_rejected(self):
         def rank0():

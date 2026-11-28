@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Replicated prefix data with split-KV work and a video-only Ring."""
 from collections.abc import Generator
+from typing import Any
 import torch
 from .transport import Exchange, TensorSpec
 from .executor import sparse_partial, merge
@@ -34,7 +35,8 @@ def balanced_attention(query,
                        mask,
                        rank,
                        ranks,
-                       variant="balanced") -> Generator[Exchange, dict[int, torch.Tensor], torch.Tensor]:
+                       variant="balanced",
+                       early=None) -> Generator[Any, Any, Any]:
     replicated, prefix_ids = yield from replicate_prefix(torch.cat((query, key, value)), ids, owner, tiles, prefix,
                                                          rank, ranks)
     pq, pk, pv = replicated.chunk(3)
@@ -58,7 +60,10 @@ def balanced_attention(query,
     video_ids = ids[tiles[ids] >= prefix]
     vq = query[:, tiles[ids] >= prefix]
     video = sparse_partial(vq, pk, pv, tiles[video_ids], tiles[prefix_ids], mask)
-    if variant != 'balanced':
+    if variant == 'overlap':
+        from .selective import overlapped_video
+        video = yield from overlapped_video(vq, key, value, ids, owner, tiles, prefix, mask, rank, ranks, video, early)
+    elif variant != 'balanced':
         from .selective import selective_video
         video = yield from selective_video(vq, key, value, ids, owner, tiles, prefix, mask, rank, ranks, video, variant)
     else:

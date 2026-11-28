@@ -46,7 +46,18 @@ def gather_tiles(local, tile_owner, rank, ranks, label) -> Generator[Exchange, d
     return output
 
 
-def vsa_program(q, k, v, gate, meta, rank, token_owner, ranks, layer=0, diagnostics=None, variant="naive"):
+def vsa_program(q,
+                k,
+                v,
+                gate,
+                meta,
+                rank,
+                token_owner,
+                ranks,
+                layer=0,
+                diagnostics=None,
+                variant="naive",
+                projector=None):
     """Naive full-KV Ring. Reconstruct split tiles before pooling, not via atomics.
 
     This preserves the single-GPU reduction layout. Attention-local redistribution
@@ -57,9 +68,15 @@ def vsa_program(q, k, v, gate, meta, rank, token_owner, ranks, layer=0, diagnost
     for tile in range(len(tile_owner)):
         tile_owner[tile] = token_owner[torch.where(token_tiles == tile)[0][0]]
     owner = tile_owner[token_tiles]
-    stacked = torch.cat((q, k, v), dim=0)
+    deferred = projector is not None
+    if deferred and variant != "overlap":
+        raise ValueError("Deferred V/gate projection requires overlap execution")
+    stacked = torch.cat((q, k) if deferred else (q, k, v), dim=0)
     stacked = yield from redistribute(stacked, token_owner, owner, rank, ranks, 'tile_assembly')
-    query, key, value = stacked.chunk(3)
+    if deferred:
+        query, key = stacked.chunk(2)
+    else:
+        query, key, value = stacked.chunk(3)
     ids = torch.where(owner == rank)[0]
     local_tiles = torch.where(tile_owner == rank)[0]
     reverse = torch.empty_like(tile_owner)
@@ -69,17 +86,34 @@ def vsa_program(q, k, v, gate, meta, rank, token_owner, ranks, layer=0, diagnost
     tile_buffer[:, local_slot] = stacked
     summaries = _pool_tiles(tile_buffer, meta.variable_block_sizes[local_tiles], meta.tile_elems)
     pooled = yield from gather_tiles(summaries, tile_owner, rank, ranks, 'pooled_qkv')
-    qp, kp, vp = pooled.chunk(3)
+    if deferred:
+        qp, kp = pooled.chunk(2)
+    else:
+        qp, kp, vp = pooled.chunk(3)
     scores = qp @ kp.transpose(-1, -2) / q.shape[-1]**0.5
     sparsity = 0.0 if layer in meta.dense_layers else meta.VSA_sparsity
     mask = _build_block_mask(scores, meta.num_prefix_tiles, sparsity, meta.exempt, meta.video_tile_spans,
                              meta.span_sparsities)
+    early = None
+    if deferred:
+        from .selective import early_key
+        from .transport import BeginExchange, FinishExchange
+        if ranks > 1:
+            yield BeginExchange(early_key(key, ids, owner, token_tiles, meta.num_prefix_tiles, mask, rank, ranks))
+        v, gate = projector()
+        value = yield from redistribute(v, token_owner, owner, rank, ranks, 'value_assembly')
+        value_buffer = value.new_zeros((value.shape[0], len(local_tiles) * meta.tile_elems, *value.shape[2:]))
+        value_buffer[:, local_slot] = value
+        vs = _pool_tiles(value_buffer, meta.variable_block_sizes[local_tiles], meta.tile_elems)
+        vp = yield from gather_tiles(vs, tile_owner, rank, ranks, 'pooled_value')
+        if ranks > 1:
+            early = yield FinishExchange('early_key')
     if diagnostics is not None:
         diagnostics['mask_sha256'] = hashlib.sha256(mask.cpu().numpy().tobytes()).hexdigest()
-    if variant in ('balanced', 'lockstep', 'direct', 'alltoallv'):
+    if variant in ('balanced', 'lockstep', 'direct', 'alltoallv', 'overlap'):
         from .balanced import balanced_attention
         output = yield from balanced_attention(query, key, value, ids, owner, token_tiles, meta.num_prefix_tiles, mask,
-                                               rank, ranks, variant)
+                                               rank, ranks, variant, early)
     elif variant == 'naive':
         state, block = None, torch.stack((key, value))
         for step in range(ranks):

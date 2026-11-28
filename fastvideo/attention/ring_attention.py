@@ -260,7 +260,7 @@ class H3DenseRingAttention(torch.nn.Module):
     def forward(self, q, k, v, original_seq_len=None, freqs_cis=None):
         from fastvideo.attention.heterosp.executor import dense_ring
         from fastvideo.attention.heterosp.transport import run_nccl
-        if self.training or (torch.is_grad_enabled() and any(x.requires_grad for x in (q, k, v))):
+        if self.training or (torch.is_grad_enabled() and any(x is not None and x.requires_grad for x in (q, k, v))):
             raise NotImplementedError('H3 phased Ring is inference-only')
         if freqs_cis is not None or original_seq_len is None or original_seq_len <= 0:
             raise ValueError('H3 must supply the unpadded length and apply partial RoPE before attention')
@@ -291,11 +291,11 @@ class H3SparseRingAttention(torch.nn.Module):
         self.variant = "naive"
 
     @torch.compiler.disable
-    def forward(self, q, k, v, original_seq_len=None, freqs_cis=None, gate_compress=None):
+    def forward(self, q, k, v, original_seq_len=None, freqs_cis=None, gate_compress=None, projector=None):
         from fastvideo.attention.heterosp.sparse import vsa_program
         from fastvideo.attention.heterosp.transport import run_nccl
         from fastvideo.forward_context import get_forward_context
-        if self.training or (torch.is_grad_enabled() and any(x.requires_grad for x in (q, k, v))):
+        if self.training or (torch.is_grad_enabled() and any(x is not None and x.requires_grad for x in (q, k, v))):
             raise NotImplementedError('H3 sparse Ring is inference-only')
         meta = get_forward_context().attn_metadata
         if original_seq_len != meta.total_seq_length or freqs_cis is not None:
@@ -308,16 +308,22 @@ class H3SparseRingAttention(torch.nn.Module):
             owner = torch.arange(original_seq_len, device=q.device) // q.shape[1]
         length = int((owner == group.rank_in_group).sum())
         gate = gate_compress[:, :length] if gate_compress is not None else None
+
+        def local_projector():
+            value, projected_gate = projector()
+            return value[:, :length], projected_gate[:, :length] if projected_gate is not None else None
+
         program = vsa_program(q[:, :length],
                               k[:, :length],
-                              v[:, :length],
+                              v[:, :length] if v is not None else None,
                               gate,
                               meta,
                               group.rank_in_group,
                               owner,
                               group.world_size,
                               self.attn_impl.layer_idx,
-                              variant=self.variant)
+                              variant=self.variant,
+                              projector=local_projector if projector is not None else None)
         self.last_stats = dict(bytes_sent=0, bytes_recv=0)
         output = run_nccl(program, group.device_group, self.last_stats)
         result = torch.zeros_like(q)
