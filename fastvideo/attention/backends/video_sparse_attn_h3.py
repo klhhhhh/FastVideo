@@ -368,6 +368,8 @@ class MiniMaxH3VSAMetadata(AttentionMetadata):
     # populated the allocation so a same-shaped geometry change can clear
     # stale pad rows once while steady-state denoising reuses the buffer.
     tile_buf_holder: _MiniMaxH3VSATileBufferHolder | None = None
+    packed_segments: tuple = ()
+    patch_size: tuple[int, int, int] = (1, 1, 1)
 
 
 class MiniMaxH3VSAMetadataBuilder(AttentionMetadataBuilder):
@@ -453,6 +455,8 @@ class MiniMaxH3VSAMetadataBuilder(AttentionMetadataBuilder):
             tile_elems=int(tile_size),
             dense_layers=dense_layers,
             tile_buf_holder=self._tile_buf_holder,
+            packed_segments=packed_segments,
+            patch_size=patch_size,
         )
 
 
@@ -808,6 +812,10 @@ class MiniMaxH3VSAImpl(AttentionImpl):
             # A scalar bool tensor broadcasts over the block map. This exactly
             # preserves the eager dense-layer contract without a Python branch.
             mask = mask | force_dense
+
+        if not compiling:
+            from fastvideo.attention.heterosp.capture import record_mask
+            record_mask(mask, attn_metadata, self.layer_idx, (logical_query, logical_key, logical_value))
 
         if tile_elems in _SM100A_TILE_ELEMS:
             # Native 64/128-token path: the block map is already at the

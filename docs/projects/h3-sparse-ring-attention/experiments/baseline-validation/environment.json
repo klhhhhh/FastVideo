@@ -1,0 +1,22 @@
+{
+  "python": "/home/kun/.venv/bin/python",
+  "torch": "2.12.0+cu130",
+  "cuda": "13.0",
+  "nccl": [
+    2,
+    29,
+    7
+  ],
+  "fastvideo": "/home/kun/ring-atten/FastVideo/fastvideo/__init__.py",
+  "fastvideo_kernel": "/home/kun/.venv/lib/python3.12/site-packages/fastvideo_kernel/__init__.py",
+  "kernel_version": "0.3.2",
+  "gpu_count": 1,
+  "gpu": "NVIDIA GB10",
+  "free_disk_bytes": 19867369472,
+  "topology": "$ nvidia-smi topo -m\nexit=0\n\t\u001b[4mGPU0\tNIC0\tNIC1\tNIC2\tNIC3\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNODE\tNODE\tNODE\tNODE\t0-19\t0\t\tN/A\nNIC0\tNODE\t X \tPIX\tNODE\tNODE\t\t\t\t\nNIC1\tNODE\tPIX\t X \tNODE\tNODE\t\t\t\t\nNIC2\tNODE\tNODE\tNODE\t X \tPIX\t\t\t\t\nNIC3\tNODE\tNODE\tNODE\tPIX\t X \t\t\t\t\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n\nNIC Legend:\n\n  NIC0: rocep1s0f0\n  NIC1: rocep1s0f1\n  NIC2: roceP2p1s0f0\n  NIC3: roceP2p1s0f1\n\n\n",
+  "smoke": "passed: BF16 Triton VSA tile64/sparsity0.9, edge padding, active gate, timer parity and cleanup",
+  "limitations": [
+    "Smoke test is not an end-to-end baseline or a performance measurement.",
+    "Four-GPU Ulysses and NCCL benchmarks require another host."
+  ]
+}
