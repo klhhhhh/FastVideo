@@ -87,6 +87,7 @@ def main():
                 node_prior = np.mean([demand(m, node_owner, nodes) for m in training], axis=0)
                 np.savez_compressed(args.output / f'prior_s{step}_l{layer}_p{ranks}_{mode}.npz',
                                     rank_probability=rank_prior.astype(np.float32),
+                                    rank_union_probability=np.mean([demand(m, owner, ranks).any(1) for m in training], axis=0).astype(np.float32),
                                     node_probability=node_prior.astype(np.float32), tile_owner=owner,
                                     train_prompts=np.array(args.train_prompts))
                 for prompt, mask in samples:
