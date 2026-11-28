@@ -242,3 +242,35 @@ class RingAttention:
                                f"prefix {(batch_size, local_seq_len)}, got {tuple(output.shape)}.")
 
         return output, None
+
+
+class H3DenseRingAttention(torch.nn.Module):
+    """H3 eager pure-Ring adapter over the phase-driven FA2 executor."""
+
+    def __init__(self, num_heads, head_size, causal=False, **kwargs):
+        super().__init__()
+        if causal or get_ring_size() != get_sp_world_size():
+            raise NotImplementedError('H3 phased dense execution requires noncausal pure Ring')
+        if not HAS_FLASH_ATTN_2:
+            raise RuntimeError('Dense H3 Ring requires FlashAttention-2')
+        self.attn_impl = None
+        self.use_ring_attention = True
+
+    @torch.compiler.disable
+    def forward(self, q, k, v, original_seq_len=None, freqs_cis=None):
+        from fastvideo.attention.heterosp.executor import dense_ring
+        from fastvideo.attention.heterosp.transport import run_nccl
+        if self.training or (torch.is_grad_enabled() and any(x.requires_grad for x in (q, k, v))):
+            raise NotImplementedError('H3 phased Ring is inference-only')
+        if freqs_cis is not None or original_seq_len is None or original_seq_len <= 0:
+            raise ValueError('H3 must supply the unpadded length and apply partial RoPE before attention')
+        group = get_ring_group()
+        if group is None:
+            raise RuntimeError('Ring group is not initialized')
+        lengths = [max(0, min(q.shape[1], original_seq_len - rank * q.shape[1])) for rank in range(group.world_size)]
+        length = lengths[group.rank_in_group]
+        program = dense_ring(q[:, :length], k[:, :length], v[:, :length], group.rank_in_group, lengths, kernel='fa2')
+        output = run_nccl(program, group.device_group)
+        result = torch.zeros_like(q)
+        result[:, :length] = output
+        return result, None

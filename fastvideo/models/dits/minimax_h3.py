@@ -24,7 +24,7 @@ from fastvideo.distributed.communication_op import (
     sequence_model_parallel_all_gather_with_unpad,
     sequence_model_parallel_shard,
 )
-from fastvideo.distributed.parallel_state import (get_sp_group, get_sp_world_size,
+from fastvideo.distributed.parallel_state import (get_ring_size, get_ulysses_size, get_sp_group, get_sp_world_size,
                                                  model_parallel_is_initialized)
 from fastvideo.forward_context import get_forward_context
 from fastvideo.layers.linear import ReplicatedLinear
@@ -253,6 +253,9 @@ class MiniMaxH3Attention(nn.Module):
                                             supported_attention_backends=supported_attention_backends)
         use_vsa = resolved_backend.get_name() == "VIDEO_SPARSE_ATTN_H3"
         attention_cls = DistributedAttention_VSA if use_vsa else DistributedAttention
+        if not use_vsa and get_ring_size() > 1 and get_ring_size() == get_sp_world_size():
+            from fastvideo.attention.ring_attention import H3DenseRingAttention
+            attention_cls = H3DenseRingAttention
         self.distributed_attention = attention_cls(
             num_heads=num_attention_heads,
             head_size=attention_head_dim,
@@ -806,9 +809,10 @@ class MiniMaxH3Transformer3DModel(BaseDiT):
                     "FASTVIDEO_MINIMAX_H3_EXACT_KERNELS requested %s but Triton is unavailable; "
                     "every forward stays on the eager path.", ",".join(sorted(self.enabled_exact_kernels)))
         sp_world_size = get_sp_world_size() if model_parallel_is_initialized() else 1
-        if arch.num_attention_heads % sp_world_size:
+        ulysses_size = get_ulysses_size() if model_parallel_is_initialized() else 1
+        if arch.num_attention_heads % ulysses_size:
             raise ValueError(f"MiniMax H3 attention heads ({arch.num_attention_heads}) must be divisible by "
-                             f"sequence parallel size ({sp_world_size}).")
+                             f"Ulysses size ({ulysses_size}).")
 
         self.hidden_size = arch.hidden_size
         self.num_attention_heads = arch.num_attention_heads
@@ -1018,6 +1022,8 @@ class MiniMaxH3Transformer3DModel(BaseDiT):
 
     def prepare_for_regional_compile(self) -> str | None:
         """Resolve state used only by inference regional fullgraph compile."""
+        if get_ring_size() > 1:
+            return "H3 Ring uses eager phase-driven P2P; regional compilation is unsupported"
         self.prepare_for_compile()
         prepared_vsa_impls = 0
         unsupported_reasons: set[str] = set()
