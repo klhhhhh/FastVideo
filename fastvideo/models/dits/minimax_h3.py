@@ -253,6 +253,10 @@ class MiniMaxH3Attention(nn.Module):
                                             supported_attention_backends=supported_attention_backends)
         use_vsa = resolved_backend.get_name() == "VIDEO_SPARSE_ATTN_H3"
         attention_cls = DistributedAttention_VSA if use_vsa else DistributedAttention
+        use_sparse_ring = use_vsa and get_ring_size() > 1
+        if use_sparse_ring:
+            from fastvideo.attention.ring_attention import H3SparseRingAttention
+            attention_cls = H3SparseRingAttention
         if not use_vsa and get_ring_size() > 1 and get_ring_size() == get_sp_world_size():
             from fastvideo.attention.ring_attention import H3DenseRingAttention
             attention_cls = H3DenseRingAttention
@@ -267,7 +271,7 @@ class MiniMaxH3Attention(nn.Module):
         # Opt-in inference route: VSA-H3 selection on the block-sparse FP4
         # kernel (see minimax_h3_vsa_fp4); grad and compile keep the generic path.
         self._layer_idx = layer_idx_from_prefix(prefix, default=-1)
-        self._vsa_fp4 = use_vsa and vsa_fp4_requested()
+        self._vsa_fp4 = use_vsa and not use_sparse_ring and vsa_fp4_requested()
         self._vsa_tile_first = use_vsa and envs.FASTVIDEO_H3_VSA_TILE_FIRST.get()
         self.to_gate_compress: ReplicatedLinear | None = None
         # None = unchecked; the first forward tests the loaded weight once and

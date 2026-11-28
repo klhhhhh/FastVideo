@@ -55,3 +55,17 @@ def dense_ring(q, k, v, rank, lengths, kernel='reference'):
             block = received[previous]
     assert state is not None
     return state[0].transpose(1, 2).to(q.dtype)
+
+
+def sparse_partial(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, qtiles, ktiles, mask) -> tuple:
+    """Return FP32 partial output and LSE; CUDA uses the actual fused kernel."""
+    if not q.is_cuda or q.dtype not in (torch.float16, torch.bfloat16):
+        allowed = mask[:, :, qtiles[:, None], ktiles[None, :]]
+        return partial_attention(q, k, v, allowed)
+    from .sparse_kernel import accumulate_cuda
+    shape = (q.shape[0], q.shape[2], q.shape[1])
+    maximum = q.new_full(shape, -torch.inf, dtype=torch.float32)
+    denominator = q.new_zeros(shape, dtype=torch.float32)
+    numerator = q.new_zeros((*shape, q.shape[-1]), dtype=torch.float32)
+    accumulate_cuda(q, k, v, qtiles, ktiles, mask, (maximum, denominator, numerator), q.shape[-1]**-0.5)
+    return numerator / denominator.clamp_min(torch.finfo(torch.float32).tiny).unsqueeze(-1), maximum + denominator.log()

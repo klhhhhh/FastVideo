@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: Apache-2.0
+"""H3 sparse execution with canonical tile pooling and transport-neutral phases."""
+from collections.abc import Generator
+import hashlib
+import torch
+from fastvideo.attention.backends.video_sparse_attn_h3 import _pool_tiles, _build_block_mask
+from .transport import Exchange, TensorSpec
+from .executor import sparse_partial, merge
+
+
+def redistribute(x, old, new, rank, ranks, label) -> Generator[Exchange, dict[int, torch.Tensor], torch.Tensor]:
+    """Redistribute valid BSHD rows, preserving global packed-ID order."""
+    old_ids, new_ids = torch.where(old == rank)[0], torch.where(new == rank)[0]
+    output = x.new_empty((x.shape[0], len(new_ids), *x.shape[2:]))
+    sends, receives = {}, {}
+    source_positions = {}
+    for peer in range(ranks):
+        take = torch.where(new[old_ids] == peer)[0]
+        put = torch.where(old[new_ids] == peer)[0]
+        source_positions[peer] = put
+        if peer == rank:
+            output[:, put] = x[:, take]
+        else:
+            sends[peer] = x[:, take].contiguous()
+            receives[peer] = TensorSpec((x.shape[0], len(put), *x.shape[2:]), x.dtype, x.device)
+    received = yield Exchange(label, sends, receives)
+    for peer, tensor in received.items():
+        output[:, source_positions[peer]] = tensor
+    return output
+
+
+def gather_tiles(local, tile_owner, rank, ranks, label) -> Generator[Exchange, dict[int, torch.Tensor], torch.Tensor]:
+    """Gather only small tile summaries in canonical global tile order."""
+    output = local.new_empty((local.shape[0], local.shape[1], len(tile_owner), local.shape[-1]))
+    output[:, :, tile_owner == rank] = local
+    sends, receives = {}, {}
+    for peer in range(ranks):
+        if peer == rank:
+            continue
+        sends[peer] = local.contiguous()
+        shape = (local.shape[0], local.shape[1], int((tile_owner == peer).sum()), local.shape[-1])
+        receives[peer] = TensorSpec(shape, local.dtype, local.device)
+    received = yield Exchange(label, sends, receives)
+    for peer, tensor in received.items():
+        output[:, :, tile_owner == peer] = tensor
+    return output
+
+
+def vsa_program(q, k, v, gate, meta, rank, token_owner, ranks, layer=0, diagnostics=None):
+    """Naive full-KV Ring. Reconstruct split tiles before pooling, not via atomics.
+
+    This preserves the single-GPU reduction layout. Attention-local redistribution
+    restores packed ownership before returning; hidden states do not migrate.
+    """
+    token_tiles = meta.untile_combined_index // meta.tile_elems
+    tile_owner = torch.empty(len(meta.variable_block_sizes), dtype=torch.long, device=q.device)
+    for tile in range(len(tile_owner)):
+        tile_owner[tile] = token_owner[torch.where(token_tiles == tile)[0][0]]
+    owner = tile_owner[token_tiles]
+    stacked = torch.cat((q, k, v), dim=0)
+    stacked = yield from redistribute(stacked, token_owner, owner, rank, ranks, 'tile_assembly')
+    query, key, value = stacked.chunk(3)
+    ids = torch.where(owner == rank)[0]
+    local_tiles = torch.where(tile_owner == rank)[0]
+    reverse = torch.empty_like(tile_owner)
+    reverse[local_tiles] = torch.arange(len(local_tiles), device=q.device)
+    local_slot = reverse[token_tiles[ids]] * meta.tile_elems + meta.untile_combined_index[ids] % meta.tile_elems
+    tile_buffer = stacked.new_zeros((stacked.shape[0], len(local_tiles) * meta.tile_elems, *stacked.shape[2:]))
+    tile_buffer[:, local_slot] = stacked
+    summaries = _pool_tiles(tile_buffer, meta.variable_block_sizes[local_tiles], meta.tile_elems)
+    pooled = yield from gather_tiles(summaries, tile_owner, rank, ranks, 'pooled_qkv')
+    qp, kp, vp = pooled.chunk(3)
+    scores = qp @ kp.transpose(-1, -2) / q.shape[-1]**0.5
+    sparsity = 0.0 if layer in meta.dense_layers else meta.VSA_sparsity
+    mask = _build_block_mask(scores, meta.num_prefix_tiles, sparsity, meta.exempt, meta.video_tile_spans,
+                             meta.span_sparsities)
+    if diagnostics is not None:
+        diagnostics['mask_sha256'] = hashlib.sha256(mask.cpu().numpy().tobytes()).hexdigest()
+    state, block = None, torch.stack((key, value))
+    for step in range(ranks):
+        source = (rank - step) % ranks
+        kid = torch.where(owner == source)[0]
+        state = merge(state, sparse_partial(query, block[0], block[1], token_tiles[ids], token_tiles[kid], mask))
+        if step + 1 < ranks:
+            previous, following = (rank - 1) % ranks, (rank + 1) % ranks
+            next_source = (rank - step - 1) % ranks
+            shape = (2, q.shape[0], int((owner == next_source).sum()), q.shape[2], q.shape[3])
+            received = yield Exchange(f'sparse_ring_{step}', {following: block},
+                                      {previous: TensorSpec(shape, q.dtype, q.device)})
+            block = received[previous]
+    assert state is not None
+    output = state[0].transpose(1, 2).to(q.dtype)
+    output = yield from redistribute(output, owner, token_owner, rank, ranks, 'restore_attention')
+    if gate is not None:
+        original_ids = torch.where(token_owner == rank)[0]
+        coarse = (torch.softmax(scores, dim=-1) @ vp).permute(0, 2, 1, 3).to(output.dtype)
+        output = torch.addcmul(output, coarse[:, token_tiles[original_ids]], gate)
+    return output

@@ -274,3 +274,40 @@ class H3DenseRingAttention(torch.nn.Module):
         result = torch.zeros_like(q)
         result[:, :length] = output
         return result, None
+
+
+class H3SparseRingAttention(torch.nn.Module):
+    """H3 VSA pure-Ring adapter using the same executor as the simulator."""
+
+    def __init__(self, num_heads, head_size, causal=False, prefix='', **kwargs):
+        super().__init__()
+        from fastvideo.attention.backends.video_sparse_attn_h3 import MiniMaxH3VSAImpl
+        if causal or get_ring_size() != get_sp_world_size():
+            raise NotImplementedError('H3 sparse attention requires noncausal pure Ring')
+        self.attn_impl = MiniMaxH3VSAImpl(num_heads, head_size, False, head_size**-0.5, prefix=prefix)
+        self.use_ring_attention = True
+        self.last_stats = {}
+
+    @torch.compiler.disable
+    def forward(self, q, k, v, original_seq_len=None, freqs_cis=None, gate_compress=None):
+        from fastvideo.attention.heterosp.sparse import vsa_program
+        from fastvideo.attention.heterosp.transport import run_nccl
+        from fastvideo.forward_context import get_forward_context
+        if self.training or (torch.is_grad_enabled() and any(x.requires_grad for x in (q, k, v))):
+            raise NotImplementedError('H3 sparse Ring is inference-only')
+        meta = get_forward_context().attn_metadata
+        if original_seq_len != meta.total_seq_length or freqs_cis is not None:
+            raise ValueError('H3 must supply matching packed metadata and pre-rotated Q/K')
+        group = get_ring_group()
+        if group is None:
+            raise RuntimeError('Ring group is not initialized')
+        owner = torch.arange(original_seq_len, device=q.device) // q.shape[1]
+        length = int((owner == group.rank_in_group).sum())
+        gate = gate_compress[:, :length] if gate_compress is not None else None
+        program = vsa_program(q[:, :length], k[:, :length], v[:, :length], gate, meta, group.rank_in_group, owner,
+                              group.world_size, self.attn_impl.layer_idx)
+        self.last_stats = dict(bytes_sent=0, bytes_recv=0)
+        output = run_nccl(program, group.device_group, self.last_stats)
+        result = torch.zeros_like(q)
+        result[:, :length] = output
+        return result, None
