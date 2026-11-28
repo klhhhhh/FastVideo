@@ -48,7 +48,10 @@ def main():
                              compute_ms=cost['compute_ms'][rank], exposed_ms=cost['exposed_ms'][rank],
                              estimated_critical_ms=cost['critical_ms'], bytes_sent=cost['bytes_sent'][rank],
                              bytes_recv=cost['bytes_recv'][rank], corrected_tiles=len(plan.corrections)))
-        np.savez_compressed(args.output / f'{mode}.npz', token_owner=owner, work=plan.work, push=plan.push)
+        np.savez_compressed(args.output / f'{mode}.npz', token_owner=owner, work=plan.work, push=plan.push,
+                            relays=np.array([(dst,tile,src) for (dst,tile),src in sorted(plan.relays.items())],
+                                            dtype=np.int64).reshape(-1,3),
+                            corrections_json=json.dumps(plan.corrections))
     write_rows(args.output / 'planner.csv', rows)
     (args.output / 'config.json').write_text(json.dumps(vars(args), default=str, indent=2))
 

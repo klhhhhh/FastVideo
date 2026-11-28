@@ -1,0 +1,14 @@
+........................................................................ [ 65%]
+...........................ss.........                                   [100%]
+=============================== warnings summary ===============================
+../../.venv/lib/python3.12/site-packages/torch/jit/_script.py:1488
+../../.venv/lib/python3.12/site-packages/torch/jit/_script.py:1488
+  /home/kun/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+../../.venv/lib/python3.12/site-packages/torch/jit/_script.py:365: 14 warnings
+  /home/kun/.venv/lib/python3.12/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+108 passed, 2 skipped, 16 warnings in 1.49s

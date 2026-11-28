@@ -39,7 +39,7 @@ def dense_ring(q, k, v, rank, lengths, kernel='reference'):
             partial = partial_attention(q, block[0], block[1])
         elif kernel == 'fa2':
             from fastvideo.attention.ring.kernels.attention import flash_attn_forward
-            out, lse = flash_attn_forward(q, block[0], block[1], causal=False)
+            out, lse = flash_attn_forward(q, block[0], block[1], causal=False, softcap=0.0)
             partial = out.transpose(1, 2).float(), lse.float()
         elif kernel == 'reference':
             partial = partial_attention(q, block[0], block[1])

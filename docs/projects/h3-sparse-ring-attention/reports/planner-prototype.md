@@ -37,3 +37,10 @@ full dynamic planning. Threshold fitting, geometric/co-access candidate selectio
 and real-kernel replay must be evaluated against captured calibration data.
 The CPU prototype is not a GPU planner and cannot be described as stream-overlapped
 planning. These limitations remain explicit before integration.
+
+## Integration follow-up
+
+Stage 8 adds captured-QKV replay, offline geometric/co-access layout selection,
+weighted-cover static work seeding, threshold fitting and full execution hooks.
+See [joint placement](joint-placement.md). Production cost calibration and
+research performance thresholds remain pending.

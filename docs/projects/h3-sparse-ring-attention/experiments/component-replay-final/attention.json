@@ -1,0 +1,202 @@
+[
+  {
+    "ranks": 2,
+    "variant": "naive",
+    "max_abs_err": 0.00390625,
+    "rel_l2_err": 0.001945562893524766,
+    "payload_bytes_sent": 2096128,
+    "payload_bytes_by_rank": [
+      1220608,
+      875520
+    ],
+    "unique_mask_hashes": 1,
+    "input_source": "random_bf16_qkv_and_nonzero_gate",
+    "transport": "single_process_phased_simulation"
+  },
+  {
+    "ranks": 4,
+    "variant": "naive",
+    "max_abs_err": 0.00390625,
+    "rel_l2_err": 0.002030555158853531,
+    "payload_bytes_sent": 5698560,
+    "payload_bytes_by_rank": [
+      1192448,
+      1781248,
+      1620480,
+      1104384
+    ],
+    "unique_mask_hashes": 1,
+    "input_source": "random_bf16_qkv_and_nonzero_gate",
+    "transport": "single_process_phased_simulation"
+  },
+  {
+    "ranks": 2,
+    "variant": "balanced",
+    "max_abs_err": 0.00390625,
+    "rel_l2_err": 0.0019953851588070393,
+    "payload_bytes_sent": 1485984,
+    "payload_bytes_by_rank": [
+      724072,
+      761912
+    ],
+    "unique_mask_hashes": 1,
+    "input_source": "random_bf16_qkv_and_nonzero_gate",
+    "transport": "single_process_phased_simulation"
+  },
+  {
+    "ranks": 4,
+    "variant": "balanced",
+    "max_abs_err": 0.00390625,
+    "rel_l2_err": 0.0020290124230086803,
+    "payload_bytes_sent": 4431328,
+    "payload_bytes_by_rank": [
+      1107560,
+      1073824,
+      1057440,
+      1192504
+    ],
+    "unique_mask_hashes": 1,
+    "input_source": "random_bf16_qkv_and_nonzero_gate",
+    "transport": "single_process_phased_simulation"
+  },
+  {
+    "ranks": 8,
+    "variant": "balanced",
+    "max_abs_err": 0.00390625,
+    "rel_l2_err": 0.0020528279710561037,
+    "payload_bytes_sent": 10307680,
+    "payload_bytes_by_rank": [
+      1311336,
+      1220256,
+      1220256,
+      1220256,
+      1218720,
+      1267872,
+      1544352,
+      1304632
+    ],
+    "unique_mask_hashes": 1,
+    "input_source": "random_bf16_qkv_and_nonzero_gate",
+    "transport": "single_process_phased_simulation"
+  },
+  {
+    "ranks": 4,
+    "variant": "lockstep",
+    "max_abs_err": 0.00390625,
+    "rel_l2_err": 0.0019967034459114075,
+    "payload_bytes_sent": 3055072,
+    "payload_bytes_by_rank": [
+      697960,
+      729760,
+      664224,
+      963128
+    ],
+    "unique_mask_hashes": 1,
+    "input_source": "random_bf16_qkv_and_nonzero_gate",
+    "transport": "single_process_phased_simulation"
+  },
+  {
+    "ranks": 4,
+    "variant": "direct",
+    "max_abs_err": 0.00390625,
+    "rel_l2_err": 0.0019967034459114075,
+    "payload_bytes_sent": 3055072,
+    "payload_bytes_by_rank": [
+      697960,
+      729760,
+      664224,
+      963128
+    ],
+    "unique_mask_hashes": 1,
+    "input_source": "random_bf16_qkv_and_nonzero_gate",
+    "transport": "single_process_phased_simulation"
+  },
+  {
+    "ranks": 4,
+    "variant": "alltoallv",
+    "max_abs_err": 0.00390625,
+    "rel_l2_err": 0.0019967034459114075,
+    "payload_bytes_sent": 3055072,
+    "payload_bytes_by_rank": [
+      697960,
+      729760,
+      664224,
+      963128
+    ],
+    "unique_mask_hashes": 1,
+    "input_source": "random_bf16_qkv_and_nonzero_gate",
+    "transport": "single_process_phased_simulation"
+  },
+  {
+    "ranks": 8,
+    "variant": "direct",
+    "max_abs_err": 0.0078125,
+    "rel_l2_err": 0.001991839613765478,
+    "payload_bytes_sent": 4196448,
+    "payload_bytes_by_rank": [
+      508520,
+      614048,
+      482976,
+      417440,
+      612512,
+      481440,
+      905376,
+      174136
+    ],
+    "unique_mask_hashes": 1,
+    "input_source": "random_bf16_qkv_and_nonzero_gate",
+    "transport": "single_process_phased_simulation"
+  },
+  {
+    "ranks": 4,
+    "variant": "overlap",
+    "max_abs_err": 0.00390625,
+    "rel_l2_err": 0.0019967034459114075,
+    "payload_bytes_sent": 3055072,
+    "payload_bytes_by_rank": [
+      697960,
+      729760,
+      664224,
+      963128
+    ],
+    "unique_mask_hashes": 1,
+    "input_source": "random_bf16_qkv_and_nonzero_gate",
+    "transport": "single_process_phased_simulation"
+  },
+  {
+    "ranks": 8,
+    "variant": "overlap",
+    "max_abs_err": 0.0078125,
+    "rel_l2_err": 0.001991839613765478,
+    "payload_bytes_sent": 4196448,
+    "payload_bytes_by_rank": [
+      508520,
+      614048,
+      482976,
+      417440,
+      612512,
+      481440,
+      905376,
+      174136
+    ],
+    "unique_mask_hashes": 1,
+    "input_source": "random_bf16_qkv_and_nonzero_gate",
+    "transport": "single_process_phased_simulation"
+  },
+  {
+    "ranks": 4,
+    "variant": "planned",
+    "max_abs_err": 0.00390625,
+    "rel_l2_err": 0.0017231912352144718,
+    "payload_bytes_sent": 3055072,
+    "payload_bytes_by_rank": [
+      697960,
+      729760,
+      664224,
+      963128
+    ],
+    "unique_mask_hashes": 1,
+    "input_source": "random_bf16_qkv_and_nonzero_gate",
+    "transport": "single_process_phased_simulation"
+  }
+]

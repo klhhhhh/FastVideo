@@ -289,6 +289,7 @@ class H3SparseRingAttention(torch.nn.Module):
         self.last_stats = {}
         self.token_owner = None
         self.variant = "naive"
+        self.runtime = None
 
     @torch.compiler.disable
     def forward(self, q, k, v, original_seq_len=None, freqs_cis=None, gate_compress=None, projector=None):
@@ -313,6 +314,7 @@ class H3SparseRingAttention(torch.nn.Module):
             value, projected_gate = projector()
             return value[:, :length], projected_gate[:, :length] if projected_gate is not None else None
 
+        diagnostics: dict = {}
         program = vsa_program(q[:, :length],
                               k[:, :length],
                               v[:, :length] if v is not None else None,
@@ -323,9 +325,12 @@ class H3SparseRingAttention(torch.nn.Module):
                               group.world_size,
                               self.attn_impl.layer_idx,
                               variant=self.variant,
-                              projector=local_projector if projector is not None else None)
+                              projector=local_projector if projector is not None else None,
+                              runtime=self.runtime,
+                              diagnostics=diagnostics)
         self.last_stats = dict(bytes_sent=0, bytes_recv=0)
         output = run_nccl(program, group.device_group, self.last_stats)
+        self.last_stats.update(diagnostics)
         result = torch.zeros_like(q)
         result[:, :length] = output
         return result, None

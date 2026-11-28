@@ -258,6 +258,8 @@ class MiniMaxH3Attention(nn.Module):
             from fastvideo.attention.ring_attention import H3SparseRingAttention
             attention_cls = H3SparseRingAttention
         if not use_vsa and get_ring_size() > 1 and get_ring_size() == get_sp_world_size():
+            if resolved_backend.get_name() != 'FLASH_ATTN':
+                raise NotImplementedError('Dense H3 pure Ring currently requires FLASH_ATTN')
             from fastvideo.attention.ring_attention import H3DenseRingAttention
             attention_cls = H3DenseRingAttention
         self.distributed_attention = attention_cls(
@@ -382,7 +384,7 @@ class MiniMaxH3Attention(nn.Module):
                 with STAGES.span("out_proj"):
                     hidden_states, _ = self.to_out(hidden_states)
                 return hidden_states
-        deferred_projection = getattr(self.distributed_attention, 'variant', None) == 'overlap'
+        deferred_projection = getattr(self.distributed_attention, 'variant', None) in ('overlap', 'planned')
         with STAGES.span("qkv_proj"):
             # All three projections see the same activations. Reuse their FP8
             # quantization when the loaded methods have identical granularity.
@@ -808,8 +810,8 @@ class MiniMaxH3Transformer3DModel(BaseDiT):
         arch = config.arch_config
         self.heterosp = dict(config.heterosp)
         if self.heterosp:
-            if self.heterosp.get('variant', 'balanced') not in ('naive', 'balanced', 'lockstep', 'direct', 'alltoallv', 'overlap'):
-                raise ValueError('Unknown HeteroSP variant')
+            from fastvideo.attention.heterosp.runtime import Runtime
+            self.heterosp_runtime = Runtime(self.heterosp)
             if get_ring_size() != get_sp_world_size() or get_ring_size() <= 1:
                 raise ValueError('HeteroSP requires eager pure Ring with multiple ranks')
         self.enabled_fusions = _enabled_minimax_h3_fusions()
@@ -1234,12 +1236,12 @@ class MiniMaxH3Transformer3DModel(BaseDiT):
 
         fixed_owner = None
         if self.heterosp and self.heterosp.get('variant', 'balanced') != 'naive':
-            from fastvideo.attention.heterosp.layout import balanced_owner, select_layout
+            from fastvideo.attention.heterosp.layout import select_layout
             from fastvideo.attention.ring_attention import H3SparseRingAttention
             meta = get_forward_context().attn_metadata
             if not isinstance(meta, MiniMaxH3VSAMetadata):
                 raise ValueError('HeteroSP requires VIDEO_SPARSE_ATTN_H3 metadata')
-            fixed_owner = balanced_owner(meta, sp_world_size, packed_hidden_states.device)
+            fixed_owner = self.heterosp_runtime.owner(meta, sp_world_size, packed_hidden_states.device)
             packed_hidden_states, rotary_emb, adaln_indices, local_timestep_indices = select_layout(
                 packed_hidden_states, rotary_emb, adaln_indices, local_timestep_indices,
                 fixed_owner, get_sp_group().rank_in_group)
@@ -1248,7 +1250,8 @@ class MiniMaxH3Transformer3DModel(BaseDiT):
                 if not isinstance(adapter, H3SparseRingAttention):
                     raise ValueError('HeteroSP requires the sparse Ring adapter')
                 adapter.token_owner = fixed_owner
-                adapter.variant = self.heterosp.get('variant', 'balanced')
+                adapter.variant = self.heterosp_runtime.options.variant
+                adapter.runtime = self.heterosp_runtime
         elif sp_world_size > 1:
             packed_hidden_states, _ = sequence_model_parallel_shard(packed_hidden_states, dim=1)
             rotary_cos, _ = sequence_model_parallel_shard(rotary_emb[0], dim=0)
@@ -1278,6 +1281,13 @@ class MiniMaxH3Transformer3DModel(BaseDiT):
                     rotary_emb,
                     original_seq_len,
                 )
+
+            ring_stats = getattr(block.attn.distributed_attention, 'last_stats', None)
+            if STAGES.enabled and ring_stats is not None:
+                logger.info('H3_RING_STATS %s', json.dumps({
+                    'rank': get_sp_group().rank_in_group, 'layer': block_index,
+                    'step': int(get_forward_context().current_timestep), **ring_stats,
+                }), local_main_process_only=False)
 
         if fixed_owner is not None:
             from fastvideo.attention.heterosp.sparse import redistribute

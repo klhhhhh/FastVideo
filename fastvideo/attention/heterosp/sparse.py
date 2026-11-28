@@ -57,7 +57,8 @@ def vsa_program(q,
                 layer=0,
                 diagnostics=None,
                 variant="naive",
-                projector=None):
+                projector=None,
+                runtime=None):
     """Naive full-KV Ring. Reconstruct split tiles before pooling, not via atomics.
 
     This preserves the single-GPU reduction layout. Attention-local redistribution
@@ -69,7 +70,7 @@ def vsa_program(q,
         tile_owner[tile] = token_owner[torch.where(token_tiles == tile)[0][0]]
     owner = tile_owner[token_tiles]
     deferred = projector is not None
-    if deferred and variant != "overlap":
+    if deferred and variant not in ("overlap", "planned"):
         raise ValueError("Deferred V/gate projection requires overlap execution")
     stacked = torch.cat((q, k) if deferred else (q, k, v), dim=0)
     stacked = yield from redistribute(stacked, token_owner, owner, rank, ranks, 'tile_assembly')
@@ -78,6 +79,21 @@ def vsa_program(q,
     else:
         query, key, value = stacked.chunk(3)
     ids = torch.where(owner == rank)[0]
+    prior_routes: tuple = ()
+    prior_key_cache: dict = {}
+    prior_incoming: dict = {}
+    if variant == 'planned':
+        if runtime is None:
+            raise ValueError('Planned execution requires runtime options')
+        from .planned import cached_exchange, tile_cache, unpack, execute_plan
+        from .transport import BeginExchange, FinishExchange
+        push = runtime.push(meta, layer, ranks)
+        prior_routes = tuple((int(tile_owner[t]), dst, t) for dst in range(ranks) for t in range(len(tile_owner))
+                             if push[dst, t] and int(tile_owner[t]) != dst)
+        prior_key_cache = tile_cache(key, ids, token_tiles)
+        prior_event, prior_incoming = cached_exchange(prior_key_cache, prior_routes, rank,
+                                                      meta.variable_block_sizes.cpu().numpy(), q.shape[0], q.shape[2],
+                                                      q.shape[3], q.dtype, q.device, 'prior_key')
     local_tiles = torch.where(tile_owner == rank)[0]
     reverse = torch.empty_like(tile_owner)
     reverse[local_tiles] = torch.arange(len(local_tiles), device=q.device)
@@ -90,6 +106,10 @@ def vsa_program(q,
         qp, kp = pooled.chunk(2)
     else:
         qp, kp, vp = pooled.chunk(3)
+    if variant == 'planned':
+        # Start after the summary exchange so its wait cannot serialize prior K
+        # ahead of mask computation and deferred V projection.
+        yield BeginExchange(prior_event)
     scores = qp @ kp.transpose(-1, -2) / q.shape[-1]**0.5
     sparsity = 0.0 if layer in meta.dense_layers else meta.VSA_sparsity
     mask = _build_block_mask(scores, meta.num_prefix_tiles, sparsity, meta.exempt, meta.video_tile_spans,
@@ -98,7 +118,7 @@ def vsa_program(q,
     if deferred:
         from .selective import early_key
         from .transport import BeginExchange, FinishExchange
-        if ranks > 1:
+        if ranks > 1 and variant == "overlap":
             yield BeginExchange(early_key(key, ids, owner, token_tiles, meta.num_prefix_tiles, mask, rank, ranks))
         v, gate = projector()
         value = yield from redistribute(v, token_owner, owner, rank, ranks, 'value_assembly')
@@ -106,11 +126,32 @@ def vsa_program(q,
         value_buffer[:, local_slot] = value
         vs = _pool_tiles(value_buffer, meta.variable_block_sizes[local_tiles], meta.tile_elems)
         vp = yield from gather_tiles(vs, tile_owner, rank, ranks, 'pooled_value')
-        if ranks > 1:
+        if ranks > 1 and variant == 'overlap':
             early = yield FinishExchange('early_key')
     if diagnostics is not None:
         diagnostics['mask_sha256'] = hashlib.sha256(mask.cpu().numpy().tobytes()).hexdigest()
-    if variant in ('balanced', 'lockstep', 'direct', 'alltoallv', 'overlap'):
+    if variant == 'planned':
+        sizes = meta.variable_block_sizes.cpu().numpy()
+        prior_value_cache = tile_cache(value, ids, token_tiles)
+        prior_value_event, value_incoming = cached_exchange(prior_value_cache, prior_routes, rank, sizes, q.shape[0],
+                                                            q.shape[2], q.shape[3], q.dtype, q.device, 'prior_value')
+        yield BeginExchange(prior_value_event)
+        plan, plan_stats = runtime.plan(mask, meta, layer, tile_owner, token_owner, ranks, q.shape[-1],
+                                        q.element_size())
+        if diagnostics is not None:
+            diagnostics.update(plan_stats)
+        received = yield FinishExchange('prior_key')
+        unpack(prior_key_cache, received, prior_incoming, sizes)
+        received = yield FinishExchange('prior_value')
+        unpack(prior_value_cache, received, value_incoming, sizes)
+        preloaded = {
+            tile: torch.cat((prior_key_cache[tile], prior_value_cache[tile]))
+            for ts in prior_incoming.values()
+            for tile in ts
+        }
+        output = yield from execute_plan(query, key, value, ids, owner, token_tiles, tile_owner, mask, rank, plan,
+                                         sizes, preloaded)
+    elif variant in ('balanced', 'lockstep', 'direct', 'alltoallv', 'overlap'):
         from .balanced import balanced_attention
         output = yield from balanced_attention(query, key, value, ids, owner, token_tiles, meta.num_prefix_tiles, mask,
                                                rank, ranks, variant, early)

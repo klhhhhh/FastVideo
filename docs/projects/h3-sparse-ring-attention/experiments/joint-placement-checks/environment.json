@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "tests": 22,
+  "skipped": 0,
+  "torch": "2.12.0+cu130",
+  "device": "NVIDIA GB10",
+  "gpu_count": 1,
+  "git_head": "37af430ed968f950156cf521a0e6688c1572ae55",
+  "worktree": " M docs/projects/h3-sparse-ring-attention/README.md\n M docs/projects/h3-sparse-ring-attention/experiments/README.md\n M docs/projects/h3-sparse-ring-attention/reports/planner-prototype.md\n M fastvideo/attention/heterosp/capture.py\n M fastvideo/attention/heterosp/executor.py\n M fastvideo/attention/heterosp/planner.py\n M fastvideo/attention/heterosp/sparse.py\n M fastvideo/attention/heterosp/transport.py\n M fastvideo/attention/ring_attention.py\n M fastvideo/models/dits/minimax_h3.py\n M scripts/analysis/heterosp/plan_mask.py\n M tests/local_tests/heterosp/test_sparse_execution.py\n M tests/local_tests/heterosp/test_transport.py\n?? docs/projects/h3-sparse-ring-attention/experiments/component-replay-final/\n?? docs/projects/h3-sparse-ring-attention/experiments/component-replay/\n?? docs/projects/h3-sparse-ring-attention/experiments/joint-placement-checks/\n?? docs/projects/h3-sparse-ring-attention/reports/joint-placement.md\n?? docs/projects/h3-sparse-ring-attention/runtime.md\n?? fastvideo/attention/heterosp/offline.py\n?? fastvideo/attention/heterosp/planned.py\n?? fastvideo/attention/heterosp/runtime.py\n?? scripts/analysis/heterosp/fit_placement.py\n?? scripts/analysis/heterosp/replay_attention.py\n?? scripts/analysis/heterosp/validate_attention.py\n?? scripts/benchmarks/h3_baseline/run_heterosp.py\n?? tests/local_tests/heterosp/test_offline_workflow.py\n?? tests/local_tests/heterosp/test_placement_execution.py\n?? tests/local_tests/heterosp/test_projection_schedule.py\n",
+  "source_sha256": {
+    "fastvideo/attention/heterosp/capture.py": "bbdcd0f86883bc937caf23068cb7416bddce0c781941505cccdf1ced770bf9f4",
+    "fastvideo/attention/heterosp/planned.py": "1f86468f75f8163a302dafdee319af1791f9c8209218d7481301523ea9bb520b",
+    "fastvideo/attention/heterosp/planner.py": "f3efc46d2b9711dd49dc63f57ac3aee093e2d50586f29100a3fbc48a5267d3e3",
+    "fastvideo/attention/heterosp/sparse_kernel.py": "8e925c5d1b58f529fd8b099e15c21e53882e6746cafff6b97007d78fd9f3b909",
+    "fastvideo/attention/heterosp/sparse.py": "c8a58b16ea39ef0724ca725044a92346a2866dec08715f0241644ed31577e43f",
+    "fastvideo/attention/heterosp/layout.py": "370c01ef462b9a4dfaf3f8e9b88576b0cb3c6ee768da558afcec39fb71de6a60",
+    "fastvideo/attention/heterosp/__init__.py": "44bd5be9f1c8a921db3758ccdea9f0439c8ff8fa611fa87cceacaf8b774a00b8",
+    "fastvideo/attention/heterosp/analysis.py": "befc716cfabd8943520de1adac05aa7a375900b03ad2c4c356a21b05f712319d",
+    "fastvideo/attention/heterosp/runtime.py": "1561b86503de6941b1d9561748db93049fa3638f4efa478ddf035be569513fe0",
+    "fastvideo/attention/heterosp/placement.py": "54cdeaf9df20456074f7ae7ef1987a3a8af742ff73062d637d48dd512e61a494",
+    "fastvideo/attention/heterosp/executor.py": "c81c2e263b11d9d8cd89d1c38d2b26bab4a80d918a8a13c5d0caa898365fe28e",
+    "fastvideo/attention/heterosp/transport.py": "11f8b92610e03a3f5a908a50a98182ddd333e0fd6335113d2f70619f0595fc93",
+    "fastvideo/attention/heterosp/selective.py": "285b9551ef663dda6128ea0b84fa9a37dd34e93ade54aaa948bc103199c7eb32",
+    "fastvideo/attention/heterosp/offline.py": "91326cdae913d68f102b8dc6bbd67031c1afcea6a9f7fc68db80befe07c1e8a9",
+    "fastvideo/attention/heterosp/balanced.py": "a6c24cd1217f9cc47e06b56fe9c9cab8f3514231d9d7c10a69efc1f91985e107",
+    "fastvideo/models/dits/minimax_h3.py": "b1069e7e6de06a7dd380e212eb90735bd7faf2d07940bc43edee2bcb1096be59",
+    "fastvideo/attention/ring_attention.py": "a5792c26812112e2dea985baba5d76d46958407a48a3259dc65181f3c724ebe9"
+  },
+  "evidence_scope": "component correctness; no multi-GPU performance or generated-video quality claims"
+}

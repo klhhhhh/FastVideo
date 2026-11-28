@@ -100,7 +100,9 @@ class MaskRecorder:
                              for name, value in zip(('q', 'k', 'v'), qkv, strict=True)
                          },
                          source_dtype=str(qkv[0].dtype),
-                         layout='padded_tile_bshd')
+                         layout='padded_tile_bshd',
+                         mask_sha256=values['mask_sha256'],
+                         geometry_sha256=values['geometry_sha256'])
 
 
 @contextmanager

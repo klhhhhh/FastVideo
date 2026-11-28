@@ -1,0 +1,26 @@
+test_csr_roundtrip_dense_and_variable_rows (test_capture.CaptureTests.test_csr_roundtrip_dense_and_variable_rows) ... ok
+test_capture_fit_replay_cli (test_offline_workflow.OfflineWorkflowTests.test_capture_fit_replay_cli) ... ok
+test_component_configuration_roundtrip_and_strict_options (test_offline_workflow.OfflineWorkflowTests.test_component_configuration_roundtrip_and_strict_options) ... ok
+test_infeasible_layout_is_rejected (test_offline_workflow.OfflineWorkflowTests.test_infeasible_layout_is_rejected) ... ok
+test_moved_queries_and_kv_relays_match_exact_mask_and_byte_model (test_placement_execution.PlacementExecutionTests.test_moved_queries_and_kv_relays_match_exact_mask_and_byte_model) ... ok
+test_wrong_prior_only_changes_traffic_not_attention (test_placement_execution.PlacementExecutionTests.test_wrong_prior_only_changes_traffic_not_attention) ... ok
+test_incorrect_prior_cannot_delete_exact_dependencies (test_planner.PlannerTests.test_incorrect_prior_cannot_delete_exact_dependencies) ... ok
+test_modes_preserve_tokens_and_edges (test_planner.PlannerTests.test_modes_preserve_tokens_and_edges) ... ok
+test_prefix_split_kv_has_one_worker_per_edge (test_planner.PlannerTests.test_prefix_split_kv_has_one_worker_per_edge) ... ok
+test_cover_matches_exhaustive_minimum (test_planning.PlanningTests.test_cover_matches_exhaustive_minimum) ... ok
+test_demand_is_union_not_edge_sum (test_planning.PlanningTests.test_demand_is_union_not_edge_sum) ... ok
+test_partition_preserves_true_tokens (test_planning.PlanningTests.test_partition_preserves_true_tokens) ... ok
+test_prior_all_tiles_has_overfetch (test_planning.PlanningTests.test_prior_all_tiles_has_overfetch) ... ok
+test_qk_norm_rope_precede_deferred_v_and_gate_without_changing_output (test_projection_schedule.ProjectionScheduleTests.test_qk_norm_rope_precede_deferred_v_and_gate_without_changing_output) ... ok
+test_empty_ranks_and_partial_single_video_tile (test_sparse_execution.SparseExecutionTests.test_empty_ranks_and_partial_single_video_tile) ... ok
+test_matches_real_vsa_partial_tiles_gate_and_split_owners (test_sparse_execution.SparseExecutionTests.test_matches_real_vsa_partial_tiles_gate_and_split_owners) ... ok
+test_async_buffers_survive_producer_release_and_require_consumption (test_transport.TransportTests.test_async_buffers_survive_producer_release_and_require_consumption) ... ok
+test_bad_receive_shape_is_rejected (test_transport.TransportTests.test_bad_receive_shape_is_rejected) ... ok
+test_dense_uneven_ring_matches_full_attention (test_transport.TransportTests.test_dense_uneven_ring_matches_full_attention) ... ok
+test_real_fa2_uneven_ring_matches_sdpa (test_transport.TransportTests.test_real_fa2_uneven_ring_matches_sdpa) ... ok
+test_single_rank_nccl_driver_stream_lifetime (test_transport.TransportTests.test_single_rank_nccl_driver_stream_lifetime) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 14.300s
+
+OK

@@ -3,8 +3,11 @@
 from dataclasses import dataclass
 from typing import Any
 import math
+import weakref
 import torch
 import torch.distributed as dist
+
+_INITIALIZED_GROUPS: weakref.WeakSet = weakref.WeakSet()
 
 
 @dataclass(frozen=True)
@@ -42,7 +45,7 @@ def simulate(programs):
     replies: list[Any] = [None] * world
     results, done = [None] * world, [False] * world
     pending: list[dict] = [{} for _ in programs]
-    stats = [dict(bytes_sent=0, bytes_recv=0, peak_receive_bytes=0) for _ in programs]
+    stats = [dict(bytes_sent=0, bytes_recv=0, peak_pending_receive_bytes=0) for _ in programs]
     while True:
         events = []
         for rank, program in enumerate(programs):
@@ -77,8 +80,8 @@ def simulate(programs):
             if set(replies[rank]) != set(event.receives):
                 raise ValueError('A receive has no matching send')
             buffers = list(replies[rank].values()) + [t for reply in pending[rank].values() for t in reply.values()]
-            stats[rank]['peak_receive_bytes'] = max(stats[rank]['peak_receive_bytes'],
-                                                    sum(t.numel() * t.element_size() for t in buffers))
+            stats[rank]['peak_pending_receive_bytes'] = max(stats[rank]['peak_pending_receive_bytes'],
+                                                            sum(t.numel() * t.element_size() for t in buffers))
             if asynchronous:
                 if event.label in pending[rank]:
                     raise ValueError('Duplicate asynchronous exchange label')
@@ -150,6 +153,12 @@ def run_nccl(program, group, stats=None):
     """Execute the same program using a dedicated CUDA communication stream."""
     if dist.get_backend(group) != 'nccl':
         raise ValueError('Real transport requires an NCCL process group')
+    if group not in _INITIALIZED_GROUPS:
+        # NCCL's first batched P2P call otherwise requires every rank to participate,
+        # which sparse empty-demand ranks need not do. Bootstrap once collectively.
+        bootstrap = torch.zeros(1, device='cuda')
+        dist.all_reduce(bootstrap, group=group)
+        _INITIALIZED_GROUPS.add(group)
     result = None
     if stats is None:
         stats = dict(bytes_sent=0, bytes_recv=0)
@@ -172,8 +181,8 @@ def run_nccl(program, group, stats=None):
                     raise ValueError('Duplicate asynchronous exchange label')
                 operation = post_exchange(exchange, group, stream, stats)
                 buffers = list(operation.replies.values()) + [t for p in pending.values() for t in p.replies.values()]
-                stats['peak_receive_bytes'] = max(stats.get('peak_receive_bytes', 0),
-                                                  sum(t.numel() * t.element_size() for t in buffers))
+                stats['peak_pending_receive_bytes'] = max(stats.get('peak_pending_receive_bytes', 0),
+                                                          sum(t.numel() * t.element_size() for t in buffers))
                 if asynchronous:
                     pending[exchange.label] = operation
                     result = None

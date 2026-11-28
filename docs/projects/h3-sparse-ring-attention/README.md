@@ -43,13 +43,28 @@ Keep weights, videos, large masks, and profiler traces outside Git. Record their
 locations, sizes, checksums, and access scope. Retain lightweight result tables
 needed to support the analysis in Git, rather than conclusions alone.
 
-## Current records
+## Implementation index
 
-| Functionality | Status | Report | Commit |
-| --- | --- | --- | --- |
-| H3 baseline measurements and per-layer profiling | Existing uncommitted implementation; stage assignment awaits the new design; full baseline acceptance pending | [Implementation record](reports/baseline-instrumentation.md) | Not committed |
+The branch contains separate implementation commits through stage 8. All stages
+remain pending research acceptance where full-checkpoint or multi-GPU evidence
+is required. See the [runtime guide](runtime.md) for commands and limitations.
 
-This inventory does not imply that any stage of the upcoming design is complete.
+| Stage | Implemented functionality | Report |
+| --- | --- | --- |
+| 0 | Baseline runner, profiling, communication benchmarks and cost summaries | [Baseline instrumentation](reports/baseline-instrumentation.md) |
+| 1 | Exact executed masks, CSR capture, selected QKV dumps | [Mask capture](reports/mask-capture.md) |
+| 2 | True-token partitions, demand/prior analysis, weighted cover | [Offline demand](reports/offline-demand.md) |
+| 2.5 | Deterministic cost-based planner comparisons | [Planner prototype](reports/planner-prototype.md) |
+| 3 | Shared phased simulator/NCCL transport and dense H3 Ring | [Dense execution](reports/dense-execution.md) |
+| 4 | Canonical pooling and native-selector sparse H3 Ring | [Sparse execution](reports/sparse-execution.md) |
+| 5 | Fixed ownership and prefix split-KV | [Balanced layout](reports/balanced-layout.md) |
+| 6 | Selective lockstep/direct P2P/all-to-allv | [Selective transport](reports/selective-transport.md) |
+| 7 | Deferred projection, CUDA communication stream and bounded pipeline | [Overlap scheduling](reports/overlap-scheduling.md) |
+| 8 | Offline fitting, static/online work placement, prior repair, Q/partial/relay execution | [Joint placement](reports/joint-placement.md) |
+
+Use `git log --oneline -- <report>` to locate each stage commit. Source and test
+names describe functionality; stage names are restricted to planning/commit
+records. Later reports explicitly identify follow-up fixes to earlier stages.
 
 ## Hardware acceptance
 
