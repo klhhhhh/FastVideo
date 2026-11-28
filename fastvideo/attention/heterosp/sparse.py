@@ -76,10 +76,10 @@ def vsa_program(q, k, v, gate, meta, rank, token_owner, ranks, layer=0, diagnost
                              meta.span_sparsities)
     if diagnostics is not None:
         diagnostics['mask_sha256'] = hashlib.sha256(mask.cpu().numpy().tobytes()).hexdigest()
-    if variant == 'balanced':
+    if variant in ('balanced', 'lockstep', 'direct', 'alltoallv'):
         from .balanced import balanced_attention
         output = yield from balanced_attention(query, key, value, ids, owner, token_tiles, meta.num_prefix_tiles, mask,
-                                               rank, ranks)
+                                               rank, ranks, variant)
     elif variant == 'naive':
         state, block = None, torch.stack((key, value))
         for step in range(ranks):

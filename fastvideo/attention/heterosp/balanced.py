@@ -24,8 +24,17 @@ def replicate_prefix(stacked, ids, owner, tiles, prefix, rank,
     return result, prefix_ids
 
 
-def balanced_attention(query, key, value, ids, owner, tiles, prefix, mask, rank,
-                       ranks) -> Generator[Exchange, dict[int, torch.Tensor], torch.Tensor]:
+def balanced_attention(query,
+                       key,
+                       value,
+                       ids,
+                       owner,
+                       tiles,
+                       prefix,
+                       mask,
+                       rank,
+                       ranks,
+                       variant="balanced") -> Generator[Exchange, dict[int, torch.Tensor], torch.Tensor]:
     replicated, prefix_ids = yield from replicate_prefix(torch.cat((query, key, value)), ids, owner, tiles, prefix,
                                                          rank, ranks)
     pq, pk, pv = replicated.chunk(3)
@@ -49,18 +58,22 @@ def balanced_attention(query, key, value, ids, owner, tiles, prefix, mask, rank,
     video_ids = ids[tiles[ids] >= prefix]
     vq = query[:, tiles[ids] >= prefix]
     video = sparse_partial(vq, pk, pv, tiles[video_ids], tiles[prefix_ids], mask)
-    block = torch.stack((key[:, tiles[ids] >= prefix], value[:, tiles[ids] >= prefix]))
-    for step in range(ranks):
-        source = (rank - step) % ranks
-        kid = torch.where((owner == source) & (tiles >= prefix))[0]
-        video = merge(video, sparse_partial(vq, block[0], block[1], tiles[video_ids], tiles[kid], mask))
-        if step + 1 < ranks:
-            previous, following = (rank - 1) % ranks, (rank + 1) % ranks
-            next_source = (rank - step - 1) % ranks
-            length = int(((owner == next_source) & (tiles >= prefix)).sum())
-            received = yield Exchange(
-                f'video_ring_{step}', {following: block},
-                {previous: TensorSpec((2, query.shape[0], length, *query.shape[2:]), query.dtype, query.device)})
-            block = received[previous]
+    if variant != 'balanced':
+        from .selective import selective_video
+        video = yield from selective_video(vq, key, value, ids, owner, tiles, prefix, mask, rank, ranks, video, variant)
+    else:
+        block = torch.stack((key[:, tiles[ids] >= prefix], value[:, tiles[ids] >= prefix]))
+        for step in range(ranks):
+            source = (rank - step) % ranks
+            kid = torch.where((owner == source) & (tiles >= prefix))[0]
+            video = merge(video, sparse_partial(vq, block[0], block[1], tiles[video_ids], tiles[kid], mask))
+            if step + 1 < ranks:
+                previous, following = (rank - 1) % ranks, (rank + 1) % ranks
+                next_source = (rank - step - 1) % ranks
+                length = int(((owner == next_source) & (tiles >= prefix)).sum())
+                received = yield Exchange(
+                    f'video_ring_{step}', {following: block},
+                    {previous: TensorSpec((2, query.shape[0], length, *query.shape[2:]), query.dtype, query.device)})
+                block = received[previous]
     output[:, tiles[ids] >= prefix] = video[0].transpose(1, 2).to(query.dtype)
     return output

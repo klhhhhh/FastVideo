@@ -792,7 +792,7 @@ class MiniMaxH3Transformer3DModel(BaseDiT):
         arch = config.arch_config
         self.heterosp = dict(config.heterosp)
         if self.heterosp:
-            if self.heterosp.get('variant', 'balanced') not in ('naive', 'balanced'):
+            if self.heterosp.get('variant', 'balanced') not in ('naive', 'balanced', 'lockstep', 'direct', 'alltoallv'):
                 raise ValueError('Unknown HeteroSP variant')
             if get_ring_size() != get_sp_world_size() or get_ring_size() <= 1:
                 raise ValueError('HeteroSP requires eager pure Ring with multiple ranks')

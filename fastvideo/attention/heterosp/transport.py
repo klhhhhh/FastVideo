@@ -18,6 +18,7 @@ class Exchange:
     label: str
     sends: dict[int, torch.Tensor]
     receives: dict[int, TensorSpec]
+    collective: bool = False
 
 
 def simulate(programs):
@@ -68,16 +69,36 @@ def run_nccl(program, group, stats=None):
             event = program.send(result)
         except StopIteration as stop:
             return stop.value
+        if event.collective:
+            world = dist.get_world_size(group)
+            exemplar = next(iter(event.sends.values()))
+            sent = [event.sends[p].numel() if p in event.sends else 0 for p in range(world)]
+            received_sizes = [
+                int(torch.tensor(event.receives[p].shape).prod()) if p in event.receives else 0 for p in range(world)
+            ]
+            outgoing = torch.cat([event.sends[p].reshape(-1) for p in range(world) if p in event.sends])
+            incoming = exemplar.new_empty(sum(received_sizes))
+            dist.all_to_all_single(incoming, outgoing, received_sizes, sent, group=group)
+            result, offset = {}, 0
+            for p in range(world):
+                if p in event.receives:
+                    result[p] = incoming[offset:offset + received_sizes[p]].view(event.receives[p].shape)
+                offset += received_sizes[p]
+            stats['bytes_sent'] += outgoing.numel() * outgoing.element_size()
+            stats['bytes_recv'] += incoming.numel() * incoming.element_size()
+            continue
         result, ops, storage = {}, [], []
         for peer, spec in sorted(event.receives.items()):
             tensor = torch.empty(spec.shape, dtype=spec.dtype, device=spec.device)
             result[peer] = tensor
-            ops.append(dist.P2POp(dist.irecv, tensor, dist.get_global_rank(group, peer), group))
+            if tensor.numel():
+                ops.append(dist.P2POp(dist.irecv, tensor, dist.get_global_rank(group, peer), group))
             stats['bytes_recv'] += tensor.numel() * tensor.element_size()
         for peer, tensor in sorted(event.sends.items()):
             tensor = tensor.contiguous()
             storage.append(tensor)
-            ops.append(dist.P2POp(dist.isend, tensor, dist.get_global_rank(group, peer), group))
+            if tensor.numel():
+                ops.append(dist.P2POp(dist.isend, tensor, dist.get_global_rank(group, peer), group))
             stats['bytes_sent'] += tensor.numel() * tensor.element_size()
         for request in dist.batch_isend_irecv(ops) if ops else []:
             request.wait()

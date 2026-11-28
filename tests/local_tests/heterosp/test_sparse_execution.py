@@ -21,9 +21,10 @@ class SparseExecutionTests(unittest.TestCase):
             q, k, v, gate = [torch.randn(1, n, 2, 128, device=device, dtype=torch.bfloat16) for _ in range(4)]
             tiled = [impl.tile(x, meta).clone() for x in (q, k, v, gate)]
             reference = impl.postprocess_output(impl.forward(*tiled, meta), meta)
-            for ranks, variant in ((2, "naive"), (4, "naive"), (2, "balanced"), (4, "balanced"), (8, "balanced")):
+            measured_bytes = {}
+            for ranks, variant in ((2, "naive"), (4, "naive"), (2, "balanced"), (4, "balanced"), (8, "balanced"), (4, "lockstep"), (4, "direct"), (4, "alltoallv"), (8, "direct")):
                 owner = torch.arange(n, device=device) // ((n + ranks - 1) // ranks)
-                if variant == 'balanced':
+                if variant != 'naive':
                     owner = balanced_owner(meta, ranks, device)
                     h, rope, a, t = select_layout(q, (q[0, :, 0], k[0, :, 0]), torch.arange(n, device=device),
                                                  torch.arange(n, device=device), owner, 0)
@@ -40,6 +41,10 @@ class SparseExecutionTests(unittest.TestCase):
                     joined[:, owner == r] = output[r]
                 torch.testing.assert_close(joined, reference, atol=0.032, rtol=0.02)
                 self.assertEqual(sum(s['bytes_sent'] for s in stats), sum(s['bytes_recv'] for s in stats))
+                measured_bytes[ranks, variant] = sum(s['bytes_sent'] for s in stats)
+            self.assertLess(measured_bytes[4, 'lockstep'], measured_bytes[4, 'balanced'])
+            self.assertEqual(measured_bytes[4, 'direct'], measured_bytes[4, 'lockstep'])
+            self.assertEqual(measured_bytes[4, 'alltoallv'], measured_bytes[4, 'lockstep'])
 
 
 if __name__ == '__main__':
