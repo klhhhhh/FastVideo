@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 
+from contextlib import AbstractContextManager, nullcontext
 from functools import wraps
+from collections.abc import Callable
 
 import torch
 import torch.nn as nn
@@ -291,7 +293,12 @@ class DistributedAttention_VSA(DistributedAttention):
         # Redistribute heads across sequence dimension
         # Before: [3or4*batch, shard_seq_len, num_heads, head_dim]
         # After:  [4*batch, full_seq_len, shard_num_heads, head_dim]
-        qkvg = sequence_model_parallel_all_to_all_4D(qkvg, scatter_dim=2, gather_dim=1)
+        profile_span: Callable[[], AbstractContextManager] = nullcontext
+        if self.backend == AttentionBackendEnum.VIDEO_SPARSE_ATTN_H3:
+            from fastvideo.models.dits.minimax_h3_vsa_fp4 import STAGES
+            profile_span = lambda: STAGES.span("ulysses_a2a")
+        with profile_span():
+            qkvg = sequence_model_parallel_all_to_all_4D(qkvg, scatter_dim=2, gather_dim=1)
 
         # After all-to-all, each rank has the full sequence but only a subset of heads
         pad_seq_len = qkvg.shape[1] - original_seq_len
@@ -317,7 +324,8 @@ class DistributedAttention_VSA(DistributedAttention):
 
         output = torch.nn.functional.pad(output, (0, 0, 0, 0, 0, pad_seq_len))
 
-        output = sequence_model_parallel_all_to_all_4D(output, scatter_dim=1, gather_dim=2)
+        with profile_span():
+            output = sequence_model_parallel_all_to_all_4D(output, scatter_dim=1, gather_dim=2)
         return output, replicated_output
 
 

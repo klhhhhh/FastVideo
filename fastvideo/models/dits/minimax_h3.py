@@ -1221,7 +1221,7 @@ class MiniMaxH3Transformer3DModel(BaseDiT):
             if STAGES.enabled:
                 logger.info("H3_MEMORY_BLOCK %d allocated=%.3f GiB reserved=%.3f GiB", block_index,
                             torch.cuda.memory_allocated() / 2**30, torch.cuda.memory_reserved() / 2**30)
-            with nvtx_range(f"minimax_h3.transformer_block.{block_index}"), STAGES.span("block_total"):
+            with STAGES.layer(block_index), nvtx_range(f"minimax_h3.transformer_block.{block_index}"), STAGES.span("block_total"):
                 packed_hidden_states = block(
                     packed_hidden_states,
                     temb,
@@ -1247,6 +1247,12 @@ class MiniMaxH3Transformer3DModel(BaseDiT):
             self._maybe_dump_adaln_tables()
         if STAGES.enabled:
             stages = STAGES.flush()
+            rank = get_sp_group().rank_in_group if model_parallel_is_initialized() else 0
+            for layer, timings in STAGES.last_layers.items():
+                logger.info("H3_LAYER_MS %s", json.dumps({
+                    "rank": rank, "step": int(get_forward_context().current_timestep),
+                    "layer": layer, **timings,
+                }), local_main_process_only=False)
             if not model_parallel_is_initialized() or get_sp_group().rank_in_group == 0:
                 logger.info("H3_STAGE_MS %s", json.dumps(stages))
         return video_output, audio_output

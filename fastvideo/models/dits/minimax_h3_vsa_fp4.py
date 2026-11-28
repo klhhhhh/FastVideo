@@ -53,7 +53,25 @@ class _StageTimer:
 
     def __init__(self) -> None:
         self.enabled = envs.FASTVIDEO_H3_SP_PROFILE.get()
-        self._spans: list[tuple[str, torch.cuda.Event, torch.cuda.Event]] = []
+        self._spans: list[tuple[str, int | None, torch.cuda.Event, torch.cuda.Event]] = []
+        self.layer_idx: int | None = None
+        self.last_layers: dict[int, dict[str, float]] = {}
+
+    def layer(self, index: int):
+        import contextlib
+        if not self.enabled:
+            return contextlib.nullcontext()
+
+        @contextlib.contextmanager
+        def ctx():
+            previous = self.layer_idx
+            self.layer_idx = index
+            try:
+                yield
+            finally:
+                self.layer_idx = previous
+
+        return ctx()
 
     def span(self, name: str):
         import contextlib
@@ -67,18 +85,28 @@ class _StageTimer:
         @contextlib.contextmanager
         def ctx():
             start, end = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+            layer = self.layer_idx
+            torch.cuda.nvtx.range_push(f"h3.layer.{layer}.{name}")
             start.record()
-            yield
-            end.record()
-            self._spans.append((name, start, end))
+            try:
+                yield
+            finally:
+                end.record()
+                torch.cuda.nvtx.range_pop()
+                self._spans.append((name, layer, start, end))
 
         return ctx()
 
     def flush(self) -> dict[str, float]:
         torch.cuda.synchronize()
         totals: dict[str, float] = {}
-        for name, start, end in self._spans:
-            totals[name] = totals.get(name, 0.0) + start.elapsed_time(end)
+        self.last_layers = {}
+        for name, layer, start, end in self._spans:
+            elapsed = start.elapsed_time(end)
+            totals[name] = totals.get(name, 0.0) + elapsed
+            if layer is not None:
+                stages = self.last_layers.setdefault(layer, {})
+                stages[name] = stages.get(name, 0.0) + elapsed
         self._spans.clear()
         return {k: round(v, 1) for k, v in totals.items()}
 
