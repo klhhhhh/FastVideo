@@ -790,6 +790,12 @@ class MiniMaxH3Transformer3DModel(BaseDiT):
     def __init__(self, config: MiniMaxH3Config, hf_config: dict[str, Any]) -> None:
         super().__init__(config, hf_config)
         arch = config.arch_config
+        self.heterosp = dict(config.heterosp)
+        if self.heterosp:
+            if self.heterosp.get('variant', 'balanced') not in ('naive', 'balanced'):
+                raise ValueError('Unknown HeteroSP variant')
+            if get_ring_size() != get_sp_world_size() or get_ring_size() <= 1:
+                raise ValueError('HeteroSP requires eager pure Ring with multiple ranks')
         self.enabled_fusions = _enabled_minimax_h3_fusions()
         if self.enabled_fusions:
             if HAVE_TRITON:
@@ -1210,7 +1216,24 @@ class MiniMaxH3Transformer3DModel(BaseDiT):
         local_timestep_indices = timestep_indices
         original_seq_len = sequence_length
 
-        if sp_world_size > 1:
+        fixed_owner = None
+        if self.heterosp and self.heterosp.get('variant', 'balanced') != 'naive':
+            from fastvideo.attention.heterosp.layout import balanced_owner, select_layout
+            from fastvideo.attention.ring_attention import H3SparseRingAttention
+            meta = get_forward_context().attn_metadata
+            if not isinstance(meta, MiniMaxH3VSAMetadata):
+                raise ValueError('HeteroSP requires VIDEO_SPARSE_ATTN_H3 metadata')
+            fixed_owner = balanced_owner(meta, sp_world_size, packed_hidden_states.device)
+            packed_hidden_states, rotary_emb, adaln_indices, local_timestep_indices = select_layout(
+                packed_hidden_states, rotary_emb, adaln_indices, local_timestep_indices,
+                fixed_owner, get_sp_group().rank_in_group)
+            for block in self.transformer_blocks:
+                adapter = block.attn.distributed_attention
+                if not isinstance(adapter, H3SparseRingAttention):
+                    raise ValueError('HeteroSP requires the sparse Ring adapter')
+                adapter.token_owner = fixed_owner
+                adapter.variant = self.heterosp.get('variant', 'balanced')
+        elif sp_world_size > 1:
             packed_hidden_states, _ = sequence_model_parallel_shard(packed_hidden_states, dim=1)
             rotary_cos, _ = sequence_model_parallel_shard(rotary_emb[0], dim=0)
             rotary_sin, _ = sequence_model_parallel_shard(rotary_emb[1], dim=0)
@@ -1240,6 +1263,17 @@ class MiniMaxH3Transformer3DModel(BaseDiT):
                     original_seq_len,
                 )
 
+        if fixed_owner is not None:
+            from fastvideo.attention.heterosp.sparse import redistribute
+            from fastvideo.attention.heterosp.transport import run_nccl
+            from fastvideo.distributed import get_ring_group
+            group = get_ring_group()
+            shard_length = (sequence_length + sp_world_size - 1) // sp_world_size
+            contiguous_owner = torch.arange(sequence_length, device=fixed_owner.device) // shard_length
+            restored = run_nccl(redistribute(packed_hidden_states, fixed_owner, contiguous_owner,
+                                             group.rank_in_group, sp_world_size, 'restore_hidden'), group.device_group)
+            packed_hidden_states = F.pad(restored, (0, 0, 0, shard_length - restored.shape[1]))
+            local_timestep_indices, _ = sequence_model_parallel_shard(timestep_indices, dim=0)
         packed_hidden_states = self.norm_out(
             packed_hidden_states,
             temb,

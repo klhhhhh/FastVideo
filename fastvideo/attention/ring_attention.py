@@ -287,6 +287,8 @@ class H3SparseRingAttention(torch.nn.Module):
         self.attn_impl = MiniMaxH3VSAImpl(num_heads, head_size, False, head_size**-0.5, prefix=prefix)
         self.use_ring_attention = True
         self.last_stats = {}
+        self.token_owner = None
+        self.variant = "naive"
 
     @torch.compiler.disable
     def forward(self, q, k, v, original_seq_len=None, freqs_cis=None, gate_compress=None):
@@ -301,11 +303,21 @@ class H3SparseRingAttention(torch.nn.Module):
         group = get_ring_group()
         if group is None:
             raise RuntimeError('Ring group is not initialized')
-        owner = torch.arange(original_seq_len, device=q.device) // q.shape[1]
+        owner = self.token_owner
+        if owner is None:
+            owner = torch.arange(original_seq_len, device=q.device) // q.shape[1]
         length = int((owner == group.rank_in_group).sum())
         gate = gate_compress[:, :length] if gate_compress is not None else None
-        program = vsa_program(q[:, :length], k[:, :length], v[:, :length], gate, meta, group.rank_in_group, owner,
-                              group.world_size, self.attn_impl.layer_idx)
+        program = vsa_program(q[:, :length],
+                              k[:, :length],
+                              v[:, :length],
+                              gate,
+                              meta,
+                              group.rank_in_group,
+                              owner,
+                              group.world_size,
+                              self.attn_impl.layer_idx,
+                              variant=self.variant)
         self.last_stats = dict(bytes_sent=0, bytes_recv=0)
         output = run_nccl(program, group.device_group, self.last_stats)
         result = torch.zeros_like(q)

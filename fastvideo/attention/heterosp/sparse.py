@@ -46,7 +46,7 @@ def gather_tiles(local, tile_owner, rank, ranks, label) -> Generator[Exchange, d
     return output
 
 
-def vsa_program(q, k, v, gate, meta, rank, token_owner, ranks, layer=0, diagnostics=None):
+def vsa_program(q, k, v, gate, meta, rank, token_owner, ranks, layer=0, diagnostics=None, variant="naive"):
     """Naive full-KV Ring. Reconstruct split tiles before pooling, not via atomics.
 
     This preserves the single-GPU reduction layout. Attention-local redistribution
@@ -76,20 +76,27 @@ def vsa_program(q, k, v, gate, meta, rank, token_owner, ranks, layer=0, diagnost
                              meta.span_sparsities)
     if diagnostics is not None:
         diagnostics['mask_sha256'] = hashlib.sha256(mask.cpu().numpy().tobytes()).hexdigest()
-    state, block = None, torch.stack((key, value))
-    for step in range(ranks):
-        source = (rank - step) % ranks
-        kid = torch.where(owner == source)[0]
-        state = merge(state, sparse_partial(query, block[0], block[1], token_tiles[ids], token_tiles[kid], mask))
-        if step + 1 < ranks:
-            previous, following = (rank - 1) % ranks, (rank + 1) % ranks
-            next_source = (rank - step - 1) % ranks
-            shape = (2, q.shape[0], int((owner == next_source).sum()), q.shape[2], q.shape[3])
-            received = yield Exchange(f'sparse_ring_{step}', {following: block},
-                                      {previous: TensorSpec(shape, q.dtype, q.device)})
-            block = received[previous]
-    assert state is not None
-    output = state[0].transpose(1, 2).to(q.dtype)
+    if variant == 'balanced':
+        from .balanced import balanced_attention
+        output = yield from balanced_attention(query, key, value, ids, owner, token_tiles, meta.num_prefix_tiles, mask,
+                                               rank, ranks)
+    elif variant == 'naive':
+        state, block = None, torch.stack((key, value))
+        for step in range(ranks):
+            source = (rank - step) % ranks
+            kid = torch.where(owner == source)[0]
+            state = merge(state, sparse_partial(query, block[0], block[1], token_tiles[ids], token_tiles[kid], mask))
+            if step + 1 < ranks:
+                previous, following = (rank - 1) % ranks, (rank + 1) % ranks
+                next_source = (rank - step - 1) % ranks
+                shape = (2, q.shape[0], int((owner == next_source).sum()), q.shape[2], q.shape[3])
+                received = yield Exchange(f'sparse_ring_{step}', {following: block},
+                                          {previous: TensorSpec(shape, q.dtype, q.device)})
+                block = received[previous]
+        assert state is not None
+        output = state[0].transpose(1, 2).to(q.dtype)
+    else:
+        raise ValueError(f'Unknown sparse execution variant: {variant}')
     output = yield from redistribute(output, owner, token_owner, rank, ranks, 'restore_attention')
     if gate is not None:
         original_ids = torch.where(token_owner == rank)[0]

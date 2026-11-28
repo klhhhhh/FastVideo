@@ -4,6 +4,7 @@ import torch
 from fastvideo.attention.backends.video_sparse_attn_h3 import MiniMaxH3VSAImpl, MiniMaxH3VSAMetadataBuilder
 from fastvideo.attention.heterosp.transport import simulate
 from fastvideo.attention.heterosp.sparse import vsa_program
+from fastvideo.attention.heterosp.layout import balanced_owner, select_layout
 
 
 class SparseExecutionTests(unittest.TestCase):
@@ -20,11 +21,18 @@ class SparseExecutionTests(unittest.TestCase):
             q, k, v, gate = [torch.randn(1, n, 2, 128, device=device, dtype=torch.bfloat16) for _ in range(4)]
             tiled = [impl.tile(x, meta).clone() for x in (q, k, v, gate)]
             reference = impl.postprocess_output(impl.forward(*tiled, meta), meta)
-            for ranks in (2, 4):
+            for ranks, variant in ((2, "naive"), (4, "naive"), (2, "balanced"), (4, "balanced"), (8, "balanced")):
                 owner = torch.arange(n, device=device) // ((n + ranks - 1) // ranks)
+                if variant == 'balanced':
+                    owner = balanced_owner(meta, ranks, device)
+                    h, rope, a, t = select_layout(q, (q[0, :, 0], k[0, :, 0]), torch.arange(n, device=device),
+                                                 torch.arange(n, device=device), owner, 0)
+                    torch.testing.assert_close(h, q[:, owner == 0])
+                    torch.testing.assert_close(rope[1], k[0, owner == 0, 0])
+                    torch.testing.assert_close(a, t)
                 diagnostics = [{} for _ in range(ranks)]
                 programs = [vsa_program(*[x[:, owner == r] for x in (q, k, v, gate)], meta, r,
-                                        owner, ranks, layer=0, diagnostics=diagnostics[r]) for r in range(ranks)]
+                                        owner, ranks, layer=0, diagnostics=diagnostics[r], variant=variant) for r in range(ranks)]
                 output, stats = simulate(programs)
                 self.assertEqual(len({d['mask_sha256'] for d in diagnostics}), 1)
                 joined = torch.empty_like(q)
