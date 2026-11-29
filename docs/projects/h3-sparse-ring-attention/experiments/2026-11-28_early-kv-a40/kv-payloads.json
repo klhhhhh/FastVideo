@@ -1,0 +1,203 @@
+{
+  "device": "NVIDIA A40",
+  "video_query_cases": [
+    {
+      "step": 0,
+      "layer": 0,
+      "tokens": 17163,
+      "ranks": [
+        {
+          "rank": 0,
+          "bf16_video_kv_bytes": 236716032,
+          "fp8_scale_bytes": 67200,
+          "fp8_bytes": 118425216,
+          "fp8_error": {
+            "relative_l2": 0.008195051923394203,
+            "max_abs": 0.7107257843017578,
+            "outside_tolerance": 180082
+          },
+          "grouping": {
+            "28": {
+              "payload_bytes": 212090880,
+              "tile_index_bytes": 14808,
+              "total_bytes": 212105688,
+              "error": {
+                "relative_l2": 0.0,
+                "max_abs": 0.0,
+                "outside_tolerance": 0
+              }
+            },
+            "56": {
+              "payload_bytes": 165076992,
+              "tile_index_bytes": 22656,
+              "total_bytes": 165099648,
+              "error": {
+                "relative_l2": 0.0,
+                "max_abs": 0.0,
+                "outside_tolerance": 0
+              }
+            }
+          },
+          "fp8_one_tensor": {
+            "bytes": 177570624,
+            "key_error": {
+              "relative_l2": 0.007903089746832848,
+              "max_abs": 0.7458820343017578,
+              "outside_tolerance": 163495
+            },
+            "value_error": {
+              "relative_l2": 0.0026270211674273014,
+              "max_abs": 0.140625,
+              "outside_tolerance": 1110
+            }
+          }
+        },
+        {
+          "rank": 1,
+          "bf16_video_kv_bytes": 238551040,
+          "fp8_scale_bytes": 58240,
+          "fp8_bytes": 119333760,
+          "fp8_error": {
+            "relative_l2": 0.008153419010341167,
+            "max_abs": 0.6328125,
+            "outside_tolerance": 192098
+          },
+          "grouping": {
+            "28": {
+              "payload_bytes": 204275712,
+              "tile_index_bytes": 12468,
+              "total_bytes": 204288180,
+              "error": {
+                "relative_l2": 0.0,
+                "max_abs": 0.0,
+                "outside_tolerance": 0
+              }
+            },
+            "56": {
+              "payload_bytes": 159612928,
+              "tile_index_bytes": 19484,
+              "total_bytes": 159632412,
+              "error": {
+                "relative_l2": 0.0,
+                "max_abs": 0.0,
+                "outside_tolerance": 0
+              }
+            }
+          },
+          "fp8_one_tensor": {
+            "bytes": 178942400,
+            "key_error": {
+              "relative_l2": 0.007863586768507957,
+              "max_abs": 0.6142578125,
+              "outside_tolerance": 176526
+            },
+            "value_error": {
+              "relative_l2": 0.0024894096422940493,
+              "max_abs": 0.15625,
+              "outside_tolerance": 1184
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "layer": 25,
+      "tokens": 17163,
+      "ranks": [
+        {
+          "rank": 0,
+          "bf16_video_kv_bytes": 236716032,
+          "fp8_scale_bytes": 67200,
+          "fp8_bytes": 118425216,
+          "fp8_error": {
+            "relative_l2": 0.008948392234742641,
+            "max_abs": 4.5,
+            "outside_tolerance": 3430964
+          },
+          "grouping": {
+            "28": {
+              "payload_bytes": 211402752,
+              "tile_index_bytes": 14700,
+              "total_bytes": 211417452,
+              "error": {
+                "relative_l2": 0.0,
+                "max_abs": 0.0,
+                "outside_tolerance": 0
+              }
+            },
+            "56": {
+              "payload_bytes": 161996800,
+              "tile_index_bytes": 22304,
+              "total_bytes": 162019104,
+              "error": {
+                "relative_l2": 0.0,
+                "max_abs": 0.0,
+                "outside_tolerance": 0
+              }
+            }
+          },
+          "fp8_one_tensor": {
+            "bytes": 177570624,
+            "key_error": {
+              "relative_l2": 0.00833569373935461,
+              "max_abs": 4.2578125,
+              "outside_tolerance": 3225357
+            },
+            "value_error": {
+              "relative_l2": 0.003476108890026808,
+              "max_abs": 3.0,
+              "outside_tolerance": 344097
+            }
+          }
+        },
+        {
+          "rank": 1,
+          "bf16_video_kv_bytes": 238551040,
+          "fp8_scale_bytes": 58240,
+          "fp8_bytes": 119333760,
+          "fp8_error": {
+            "relative_l2": 0.009343253448605537,
+            "max_abs": 5.75,
+            "outside_tolerance": 3287911
+          },
+          "grouping": {
+            "28": {
+              "payload_bytes": 204079104,
+              "tile_index_bytes": 12456,
+              "total_bytes": 204091560,
+              "error": {
+                "relative_l2": 0.0,
+                "max_abs": 0.0,
+                "outside_tolerance": 0
+              }
+            },
+            "56": {
+              "payload_bytes": 151388160,
+              "tile_index_bytes": 18480,
+              "total_bytes": 151406640,
+              "error": {
+                "relative_l2": 0.0,
+                "max_abs": 0.0,
+                "outside_tolerance": 0
+              }
+            }
+          },
+          "fp8_one_tensor": {
+            "bytes": 178942400,
+            "key_error": {
+              "relative_l2": 0.00866926833987236,
+              "max_abs": 5.1328125,
+              "outside_tolerance": 3079559
+            },
+            "value_error": {
+              "relative_l2": 0.003683788236230612,
+              "max_abs": 3.5,
+              "outside_tolerance": 368392
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

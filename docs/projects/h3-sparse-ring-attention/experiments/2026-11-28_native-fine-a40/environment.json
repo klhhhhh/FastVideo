@@ -1,0 +1,111 @@
+{
+  "checkout": "afaa0047da73502c06f5d6ae2857ca98f0e39e42 with working-tree changes",
+  "device": "2 \u00d7 NVIDIA A40, 46,068 MiB each, SM 8.6, SYS topology",
+  "checkpoint": "FastVideo/FastVideo-FastH3-4-step-Preview-v1-VSA-DataFree",
+  "revision": "5ea076f35b84da4c3c82217112fa733d8eea2ae1",
+  "torch": "2.12.0+cu126",
+  "nccl": "2.29.3",
+  "triton": "3.7.0",
+  "fastvideo_kernel": "0.3.5",
+  "cutlass_overlay": "4.8.1",
+  "source_sha256": {
+    "fastvideo/attention/heterosp/__init__.py": "44bd5be9f1c8a921db3758ccdea9f0439c8ff8fa611fa87cceacaf8b774a00b8",
+    "fastvideo/attention/heterosp/analysis.py": "befc716cfabd8943520de1adac05aa7a375900b03ad2c4c356a21b05f712319d",
+    "fastvideo/attention/heterosp/balanced.py": "a6c24cd1217f9cc47e06b56fe9c9cab8f3514231d9d7c10a69efc1f91985e107",
+    "fastvideo/attention/heterosp/capture.py": "bbdcd0f86883bc937caf23068cb7416bddce0c781941505cccdf1ced770bf9f4",
+    "fastvideo/attention/heterosp/executor.py": "c81c2e263b11d9d8cd89d1c38d2b26bab4a80d918a8a13c5d0caa898365fe28e",
+    "fastvideo/attention/heterosp/layout.py": "76c8eebb02a9f30674af1878276db94f9344a0b35c8c9678ff9d67a666e84c91",
+    "fastvideo/attention/heterosp/native.py": "89a4f598d02013dccc7f7c9ccf5c9b1a23076495bad8cf480c5e46d01b364797",
+    "fastvideo/attention/heterosp/offline.py": "91326cdae913d68f102b8dc6bbd67031c1afcea6a9f7fc68db80befe07c1e8a9",
+    "fastvideo/attention/heterosp/placement.py": "54cdeaf9df20456074f7ae7ef1987a3a8af742ff73062d637d48dd512e61a494",
+    "fastvideo/attention/heterosp/planned.py": "1f86468f75f8163a302dafdee319af1791f9c8209218d7481301523ea9bb520b",
+    "fastvideo/attention/heterosp/planner.py": "f3efc46d2b9711dd49dc63f57ac3aee093e2d50586f29100a3fbc48a5267d3e3",
+    "fastvideo/attention/heterosp/runtime.py": "32e43e3878a7df49ffc96405ab900522c9034f817482c0b41463ec40d0eb2ef9",
+    "fastvideo/attention/heterosp/selective.py": "285b9551ef663dda6128ea0b84fa9a37dd34e93ade54aaa948bc103199c7eb32",
+    "fastvideo/attention/heterosp/sparse.py": "321e84f810668b8bf29695409520b1ec38b1d3229763a141ff80b7de0b260f77",
+    "fastvideo/attention/heterosp/sparse_kernel.py": "139c14c404ab16a8bc4454cc6d5115ee74d7580b24a29b96c0fa119c284fa429",
+    "fastvideo/attention/heterosp/transport.py": "11f8b92610e03a3f5a908a50a98182ddd333e0fd6335113d2f70619f0595fc93",
+    "fastvideo/attention/ring_attention.py": "935ec676132ded645159336fc009aaa29118f47117b80b3e0505ba6675bcdb7d",
+    "fastvideo/models/dits/minimax_h3.py": "a82301842f1e2ce9747f30d6b7eb3089553f3066071bb9af34c4d427c37f8238",
+    "scripts/analysis/heterosp/benchmark_attention.py": "34d2d66938482e6947ed4d925bc55e96da4bd3f3ae68141eb7521b15a5c6dac2",
+    "scripts/analysis/heterosp/capture_masks.py": "fa8859d7f016039d9418f5aa1a03571b625a66a2cf18acfb88b42ed07f27f831",
+    "fastvideo/models/loader/fsdp_load.py": "07c4ea49fc22aeaa70d7c7dc4e3a6773b435d509d05f08a1136e3dfbd1854b22",
+    "fastvideo/models/loader/component_loader.py": "89bcc3801d1589945ca020b03df59a5c589c36863194254137b0cd19cfdfa7b8",
+    "fastvideo/hooks/layerwise_offload.py": "e56ee485d04ca47c425afb03ebd124af4338201862577133c61c00eb617c57d2"
+  },
+  "host_local_root": "/tmp/h3-optimization",
+  "host_local_artifacts": {
+    "captured-prompt/prompt_000/geometry.json": {
+      "bytes": 110531,
+      "sha256": "80f96f664d2cec8f4add93845ceb110ba8234cb0e7aa01b8eb57e8ade188ab7f"
+    },
+    "captured-prompt/prompt_000/output.mp4": {
+      "bytes": 2756091,
+      "sha256": "793b2249fa82cb3357ca5c2a0302be2a0a5300f130ebe5ec510490dbc5ac117d"
+    },
+    "capture-prompt.log": {
+      "bytes": 106033,
+      "sha256": "13cd8a615374da88761d392fbc8cfdb5cf41b046bd2f0cea623459fee38669be"
+    },
+    "naive.log": {
+      "bytes": 17002,
+      "sha256": "810bdfe6dedabad8345fa29c9487ef89b17183c0fe61d12c1a8134893261db18"
+    },
+    "captured-prompt/prompt_000/masks/step_000_layer_000.npz": {
+      "bytes": 501061,
+      "sha256": "44789b578609cd5744ea68e966e9a43968da47e920d417187eb520594a5f9789"
+    },
+    "captured-prompt/prompt_000/masks/step_000_layer_000.qkv.npz": {
+      "bytes": 1596459332,
+      "sha256": "7f4c48afca561384aaea3114a60f2778ac3e2cd25adaaf95d792aa36a3a9910e"
+    },
+    "captured-prompt/prompt_000/masks/step_002_layer_025.npz": {
+      "bytes": 603981,
+      "sha256": "e0b272ee66eb7708aa05d44ade66a81b944cdcad4f17f66049b9a989fcdb987a"
+    },
+    "captured-prompt/prompt_000/masks/step_002_layer_025.qkv.npz": {
+      "bytes": 1596459332,
+      "sha256": "a160346fa89062213cb2d40124b8419eb7cc39da9115179dcba613db1ac36645"
+    },
+    "replay/original-step_000_layer_000.log": {
+      "bytes": 2626,
+      "sha256": "72be1b477926ed48a1fccc863b7891450cf1921dddc16156a8ab305df5dcb5f3"
+    },
+    "replay/original-step_002_layer_025.log": {
+      "bytes": 4189,
+      "sha256": "93d03768bf3b5b5db12047e3b523bd86c4ae502ae5023cfe8813a5a930fc9873"
+    },
+    "replay/round1-step_000_layer_000.log": {
+      "bytes": 2700,
+      "sha256": "6ee9daf87499b1aae0bbdd48642715217606864515815e2ca02cbc12be3ab00e"
+    },
+    "replay/round2-step_000_layer_000.log": {
+      "bytes": 3219,
+      "sha256": "a59748206ae39586aa83ffcdd48eb6f699c853ed50978744e330e242a96b1d12"
+    },
+    "replay/original-retry-step_002_layer_025.log": {
+      "bytes": 6747,
+      "sha256": "fac99db491ebfab1f3afd7a30017a1498f8450fcea1627f2e1dcd5e2d4fcdd6b"
+    },
+    "replay/round2-step_002_layer_025.log": {
+      "bytes": 7522,
+      "sha256": "4d8b4a36f0e46df82ed58b2d537e6c2311439ced9a626aa97907922c2533fbf0"
+    },
+    "replay/round3-step_000_layer_000.log": {
+      "bytes": 2684,
+      "sha256": "72534e635605d51272b130e2dac31e0a2baed769b65af99fa9d88af30bd7d667"
+    },
+    "replay/round3-step_002_layer_025.log": {
+      "bytes": 2686,
+      "sha256": "70709a16972786a47c7d637a73782557037ec0dffabc81540f82168c06b9db45"
+    },
+    "replay/original-scored-step_002_layer_025.log": {
+      "bytes": 5426,
+      "sha256": "66fca20344e9a7f8d0cf24d737b1fcf8ab1317eccac1ed12316ba0e795dffa42"
+    },
+    "replay/final-split-step_002_layer_025.log": {
+      "bytes": 6644,
+      "sha256": "6083ad001bb1616615eba48482861660362de9289e55c3143e1a45edbdd48b8c"
+    }
+  }
+}

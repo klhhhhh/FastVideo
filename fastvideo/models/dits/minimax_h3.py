@@ -1236,7 +1236,7 @@ class MiniMaxH3Transformer3DModel(BaseDiT):
 
         fixed_owner = None
         if self.heterosp and self.heterosp.get('variant', 'balanced') != 'naive':
-            from fastvideo.attention.heterosp.layout import select_layout
+            from fastvideo.attention.heterosp.layout import LayoutCache, select_layout
             from fastvideo.attention.ring_attention import H3SparseRingAttention
             meta = get_forward_context().attn_metadata
             if not isinstance(meta, MiniMaxH3VSAMetadata):
@@ -1245,14 +1245,29 @@ class MiniMaxH3Transformer3DModel(BaseDiT):
             packed_hidden_states, rotary_emb, adaln_indices, local_timestep_indices = select_layout(
                 packed_hidden_states, rotary_emb, adaln_indices, local_timestep_indices,
                 fixed_owner, get_sp_group().rank_in_group)
+            layout = LayoutCache(meta, fixed_owner, get_sp_group().rank_in_group, sp_world_size)
             for block in self.transformer_blocks:
                 adapter = block.attn.distributed_attention
                 if not isinstance(adapter, H3SparseRingAttention):
                     raise ValueError('HeteroSP requires the sparse Ring adapter')
                 adapter.token_owner = fixed_owner
+                adapter.layout = layout
                 adapter.variant = self.heterosp_runtime.options.variant
                 adapter.runtime = self.heterosp_runtime
         elif sp_world_size > 1:
+            meta = get_forward_context().attn_metadata
+            if get_ring_size() > 1 and isinstance(meta, MiniMaxH3VSAMetadata):
+                from fastvideo.attention.heterosp.layout import LayoutCache
+                from fastvideo.attention.ring_attention import H3SparseRingAttention
+                rank = get_sp_group().rank_in_group
+                shard_length = (sequence_length + sp_world_size - 1) // sp_world_size
+                owner = torch.arange(sequence_length, device=packed_hidden_states.device) // shard_length
+                layout = LayoutCache(meta, owner, rank, sp_world_size)
+                for block in self.transformer_blocks:
+                    adapter = block.attn.distributed_attention
+                    if isinstance(adapter, H3SparseRingAttention):
+                        adapter.layout = layout
+                        adapter.runtime = getattr(self, 'heterosp_runtime', None)
             packed_hidden_states, _ = sequence_model_parallel_shard(packed_hidden_states, dim=1)
             rotary_cos, _ = sequence_model_parallel_shard(rotary_emb[0], dim=0)
             rotary_sin, _ = sequence_model_parallel_shard(rotary_emb[1], dim=0)

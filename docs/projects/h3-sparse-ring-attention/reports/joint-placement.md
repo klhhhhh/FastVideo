@@ -68,6 +68,12 @@ See [component replay](../experiments/joint-placement-checks/README.md).
 The final component run passes 22 tests. Existing Ring/H3 regressions pass 108
 with two skips. The public API-to-worker configuration smoke check also passes.
 
+A later [two-A40 experiment](../experiments/2026-11-28_two-gpu-a40/README.md)
+verified real NCCL attention and random-weight DiT parity, prior repair, and
+query movement.
+The [trained FastH3 replay](../experiments/2026-11-28_native-fine-a40/README.md)
+measured the subsequent native fine-attention and balanced-layout optimization.
+
 An additional real FA2 smoke test initially failed because the existing private
 wrapper defaulted softcap to None. The new dense executor now passes 0.0 and
 real four-shard FA2-to-SDPA regression coverage is retained.

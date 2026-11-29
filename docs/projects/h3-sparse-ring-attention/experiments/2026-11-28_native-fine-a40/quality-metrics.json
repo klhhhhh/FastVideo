@@ -1,0 +1,235 @@
+{
+  "seed_values": [
+    1000,
+    1001
+  ],
+  "files": {
+    "harbor-1000-single.mp4": {
+      "sha256": "846d4f9214bc022aedb9f381a82227370dec6cd4c33d54650e77e97286e54c23",
+      "bytes": 1766821,
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 640,
+          "height": 384,
+          "nb_read_frames": "124"
+        },
+        {
+          "codec_type": "audio",
+          "channels": 2,
+          "nb_read_frames": "162"
+        }
+      ]
+    },
+    "harbor-1000-overlap.mp4": {
+      "sha256": "a39f3c4cc4d2b3d1b0db077d0ddebce81e65976972684b5e5af8e7b349a22dea",
+      "bytes": 1763367,
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 640,
+          "height": 384,
+          "nb_read_frames": "124"
+        },
+        {
+          "codec_type": "audio",
+          "channels": 2,
+          "nb_read_frames": "162"
+        }
+      ]
+    },
+    "harbor-1001-single.mp4": {
+      "sha256": "b88c6262bc0243f5655f63769defd9df2fa58ece35bd48516cb40bb69b711240",
+      "bytes": 1640409,
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 640,
+          "height": 384,
+          "nb_read_frames": "124"
+        },
+        {
+          "codec_type": "audio",
+          "channels": 2,
+          "nb_read_frames": "162"
+        }
+      ]
+    },
+    "harbor-1001-overlap.mp4": {
+      "sha256": "18b1a4389ef5aa3c20c507042cea8ec2453cf32853da22de246a5f181cf5f4fc",
+      "bytes": 1721355,
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 640,
+          "height": 384,
+          "nb_read_frames": "124"
+        },
+        {
+          "codec_type": "audio",
+          "channels": 2,
+          "nb_read_frames": "162"
+        }
+      ]
+    },
+    "ceramics-1000-single.mp4": {
+      "sha256": "555ded91de8d799d166692e0e482d561c4b122dab9cf270890eb9e3d2b52e440",
+      "bytes": 1248828,
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 640,
+          "height": 384,
+          "nb_read_frames": "124"
+        },
+        {
+          "codec_type": "audio",
+          "channels": 2,
+          "nb_read_frames": "162"
+        }
+      ]
+    },
+    "ceramics-1000-overlap.mp4": {
+      "sha256": "3f88f91ce324e8e5a12ab68542205ad3da59c3315110f19de696d3cfe70199f4",
+      "bytes": 1217564,
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 640,
+          "height": 384,
+          "nb_read_frames": "124"
+        },
+        {
+          "codec_type": "audio",
+          "channels": 2,
+          "nb_read_frames": "162"
+        }
+      ]
+    },
+    "ceramics-1001-single.mp4": {
+      "sha256": "248e53cefd92b57e6988d5022f033557a1b40aebc4bca4307be677b1b4219331",
+      "bytes": 1279380,
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 640,
+          "height": 384,
+          "nb_read_frames": "124"
+        },
+        {
+          "codec_type": "audio",
+          "channels": 2,
+          "nb_read_frames": "162"
+        }
+      ]
+    },
+    "ceramics-1001-overlap.mp4": {
+      "sha256": "f47e146aa4034a6844435a0543d273068030f8534ea69352ae3759f9176792b8",
+      "bytes": 1286179,
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 640,
+          "height": 384,
+          "nb_read_frames": "124"
+        },
+        {
+          "codec_type": "audio",
+          "channels": 2,
+          "nb_read_frames": "162"
+        }
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "prompt": "harbor",
+      "comparison": "same_seed",
+      "reference": "harbor-1000-single.mp4",
+      "candidate": "harbor-1000-overlap.mp4",
+      "ssim": 0.661066,
+      "psnr_db": 18.697871,
+      "audio_snr_db": 7.479758643542645
+    },
+    {
+      "prompt": "harbor",
+      "comparison": "same_seed",
+      "reference": "harbor-1001-single.mp4",
+      "candidate": "harbor-1001-overlap.mp4",
+      "ssim": 0.707641,
+      "psnr_db": 19.390776,
+      "audio_snr_db": 5.781105839727802
+    },
+    {
+      "prompt": "harbor",
+      "comparison": "single_seed_change",
+      "reference": "harbor-1000-single.mp4",
+      "candidate": "harbor-1001-single.mp4",
+      "ssim": 0.602397,
+      "psnr_db": 15.318961,
+      "audio_snr_db": -1.9104508685201456
+    },
+    {
+      "prompt": "harbor",
+      "comparison": "overlap_seed_change",
+      "reference": "harbor-1000-overlap.mp4",
+      "candidate": "harbor-1001-overlap.mp4",
+      "ssim": 0.594296,
+      "psnr_db": 14.849841,
+      "audio_snr_db": -2.6740091565486352
+    },
+    {
+      "prompt": "ceramics",
+      "comparison": "same_seed",
+      "reference": "ceramics-1000-single.mp4",
+      "candidate": "ceramics-1000-overlap.mp4",
+      "ssim": 0.654232,
+      "psnr_db": 18.906761,
+      "audio_snr_db": 10.622534546995443
+    },
+    {
+      "prompt": "ceramics",
+      "comparison": "same_seed",
+      "reference": "ceramics-1001-single.mp4",
+      "candidate": "ceramics-1001-overlap.mp4",
+      "ssim": 0.593037,
+      "psnr_db": 17.329758,
+      "audio_snr_db": 10.156137258813715
+    },
+    {
+      "prompt": "ceramics",
+      "comparison": "single_seed_change",
+      "reference": "ceramics-1000-single.mp4",
+      "candidate": "ceramics-1001-single.mp4",
+      "ssim": 0.465946,
+      "psnr_db": 10.67027,
+      "audio_snr_db": -1.0694915509997767
+    },
+    {
+      "prompt": "ceramics",
+      "comparison": "overlap_seed_change",
+      "reference": "ceramics-1000-overlap.mp4",
+      "candidate": "ceramics-1001-overlap.mp4",
+      "ssim": 0.483484,
+      "psnr_db": 10.844014,
+      "audio_snr_db": -1.0837047385749774
+    }
+  ],
+  "medians": {
+    "same_seed": {
+      "ssim": 0.657649,
+      "psnr_db": 18.802315999999998,
+      "audio_snr_db": 8.81794795117818
+    },
+    "single_seed_change": {
+      "ssim": 0.5341715,
+      "psnr_db": 12.9946155,
+      "audio_snr_db": -1.4899712097599611
+    },
+    "overlap_seed_change": {
+      "ssim": 0.5388900000000001,
+      "psnr_db": 12.8469275,
+      "audio_snr_db": -1.8788569475618062
+    }
+  }
+}

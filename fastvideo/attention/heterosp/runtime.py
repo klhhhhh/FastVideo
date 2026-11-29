@@ -20,6 +20,11 @@ def geometry_digest(meta) -> str:
 @dataclass(frozen=True)
 class Options:
     variant: str = 'balanced'
+    native_fine: bool = True
+    full_kv: bool = False
+    tile_aligned_prefix: bool = False
+    early_kv: bool = False
+    early_kv_split_prefix: bool = False
     planner_mode: str = 'incremental'
     artifact: str | None = None
     cost_model: dict = field(default_factory=dict)
@@ -35,6 +40,10 @@ class Options:
     def __post_init__(self):
         if self.variant not in ('naive', 'balanced', 'lockstep', 'direct', 'alltoallv', 'overlap', 'planned'):
             raise ValueError('Unknown HeteroSP variant')
+        if self.early_kv and (self.variant != 'overlap' or not self.native_fine or not self.tile_aligned_prefix):
+            raise ValueError('Early full KV requires indexed overlap and tile-aligned ownership')
+        if self.early_kv_split_prefix and (not self.early_kv or self.full_kv):
+            raise ValueError('Early FA2 prefix requires split early KV execution')
         if self.planner_mode not in ('modality_static', 'prior_static', 'global', 'incremental'):
             raise ValueError('Unknown HeteroSP planner')
         if self.threshold is not None and not 0 <= self.threshold <= 1:
@@ -70,7 +79,7 @@ class Runtime:
             return torch.as_tensor(self.artifact['token_owner'], device=device, dtype=torch.long)
         if not self.options.modality:
             return torch.arange(meta.total_seq_length, device=device) // ((meta.total_seq_length + ranks - 1) // ranks)
-        return balanced_owner(meta, ranks, device)
+        return balanced_owner(meta, ranks, device, tile_aligned_prefix=self.options.tile_aligned_prefix)
 
     def prior(self, meta, layer: int, ranks: int) -> np.ndarray | None:
         if not self.options.use_prior or not self.artifact:

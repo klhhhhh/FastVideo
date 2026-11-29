@@ -1,0 +1,1590 @@
+{
+  "reference_experiment": "video-parity.json",
+  "denoising_step": 0,
+  "seed": 1000,
+  "sampled_packed_rows": 140,
+  "full_text_refiner_rows": 173,
+  "relative_l2": "L2(candidate - reference) / L2(reference)",
+  "mask_mismatches": "Number of individual per-head mask entries whose boolean state changed",
+  "comparisons": {
+    "balanced_vs_naive": {
+      "activations": {
+        "text.context_embedder": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.attention_input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.to_q": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.0.to_k": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.0.to_v": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.0.attention_output_pre_proj": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.final": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "dit.00.input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "dit.00.attention_input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "dit.00.to_q": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.to_k": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.to_v": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.attention_output_pre_proj": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.output": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "dit.01.output": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "dit.02.output": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "dit.49.output": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "velocity.video": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1591296
+        },
+        "velocity.audio": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 13248
+        }
+      },
+      "exact_sampled_dit_block_outputs": 50,
+      "masks": {
+        "0": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "1": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "2": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "5": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "10": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "20": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "49": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        }
+      },
+      "block0_attention_regions": {
+        "prefix": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 164864
+        },
+        "video": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 838656
+        }
+      }
+    },
+    "balanced_vs_split": {
+      "activations": {
+        "text.context_embedder": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.attention_input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.to_q": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.0.to_k": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.0.to_v": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.0.attention_output_pre_proj": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.final": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "dit.00.input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "dit.00.attention_input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "dit.00.to_q": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.to_k": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.to_v": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.attention_output_pre_proj": {
+          "max": 0.125,
+          "relative_l2": 0.0011709696846082807,
+          "mismatches": 40284,
+          "total": 1003520
+        },
+        "dit.00.output": {
+          "max": 16.0,
+          "relative_l2": 0.0007786506321281195,
+          "mismatches": 47985,
+          "total": 752640
+        },
+        "dit.01.output": {
+          "max": 256.0,
+          "relative_l2": 0.0008838174981065094,
+          "mismatches": 104018,
+          "total": 752640
+        },
+        "dit.02.output": {
+          "max": 32.0,
+          "relative_l2": 0.000758168869651854,
+          "mismatches": 293925,
+          "total": 752640
+        },
+        "dit.49.output": {
+          "max": 393216.0,
+          "relative_l2": 0.24976129829883575,
+          "mismatches": 746343,
+          "total": 752640
+        },
+        "velocity.video": {
+          "max": 4.0044755935668945,
+          "relative_l2": 0.2425326257944107,
+          "mismatches": 1591296,
+          "total": 1591296
+        },
+        "velocity.audio": {
+          "max": 0.24879688024520874,
+          "relative_l2": 0.01312452182173729,
+          "mismatches": 13248,
+          "total": 13248
+        }
+      },
+      "exact_sampled_dit_block_outputs": 0,
+      "masks": {
+        "0": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "1": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "2": {
+          "mismatches": 510,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "5": {
+          "mismatches": 2712,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "10": {
+          "mismatches": 3608,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "20": {
+          "mismatches": 4608,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "49": {
+          "mismatches": 71164,
+          "selected": 758240,
+          "total": 4709600
+        }
+      },
+      "block0_attention_regions": {
+        "prefix": {
+          "max": 0.125,
+          "relative_l2": 0.002632781630381942,
+          "mismatches": 40284,
+          "total": 164864
+        },
+        "video": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 838656
+        }
+      }
+    },
+    "balanced_vs_overlap": {
+      "activations": {
+        "text.context_embedder": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.attention_input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.to_q": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.0.to_k": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.0.to_v": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.0.attention_output_pre_proj": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.final": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "dit.00.input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "dit.00.attention_input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "dit.00.to_q": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.to_k": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.to_v": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.attention_output_pre_proj": {
+          "max": 0.125,
+          "relative_l2": 0.002306505339220166,
+          "mismatches": 202621,
+          "total": 1003520
+        },
+        "dit.00.output": {
+          "max": 16.0,
+          "relative_l2": 0.0007805649656802416,
+          "mismatches": 176042,
+          "total": 752640
+        },
+        "dit.01.output": {
+          "max": 256.0,
+          "relative_l2": 0.0013395727146416903,
+          "mismatches": 382346,
+          "total": 752640
+        },
+        "dit.02.output": {
+          "max": 64.0,
+          "relative_l2": 0.001373905106447637,
+          "mismatches": 486842,
+          "total": 752640
+        },
+        "dit.49.output": {
+          "max": 655360.0,
+          "relative_l2": 0.2589809000492096,
+          "mismatches": 746172,
+          "total": 752640
+        },
+        "velocity.video": {
+          "max": 5.085676193237305,
+          "relative_l2": 0.24670441448688507,
+          "mismatches": 1591296,
+          "total": 1591296
+        },
+        "velocity.audio": {
+          "max": 0.08091998100280762,
+          "relative_l2": 0.010499220341444016,
+          "mismatches": 13248,
+          "total": 13248
+        }
+      },
+      "exact_sampled_dit_block_outputs": 0,
+      "masks": {
+        "0": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "1": {
+          "mismatches": 752,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "2": {
+          "mismatches": 3044,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "5": {
+          "mismatches": 4906,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "10": {
+          "mismatches": 5346,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "20": {
+          "mismatches": 5742,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "49": {
+          "mismatches": 66302,
+          "selected": 758240,
+          "total": 4709600
+        }
+      },
+      "block0_attention_regions": {
+        "prefix": {
+          "max": 0.125,
+          "relative_l2": 0.002632781630381942,
+          "mismatches": 40284,
+          "total": 164864
+        },
+        "video": {
+          "max": 0.046875,
+          "relative_l2": 0.0022187151480466127,
+          "mismatches": 162337,
+          "total": 838656
+        }
+      }
+    },
+    "split_vs_overlap": {
+      "activations": {
+        "text.context_embedder": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.attention_input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.to_q": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.0.to_k": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.0.to_v": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.0.attention_output_pre_proj": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.final": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "dit.00.input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "dit.00.attention_input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "dit.00.to_q": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.to_k": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.to_v": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.attention_output_pre_proj": {
+          "max": 0.046875,
+          "relative_l2": 0.0019871406257152557,
+          "mismatches": 162337,
+          "total": 1003520
+        },
+        "dit.00.output": {
+          "max": 2.0,
+          "relative_l2": 5.5125768994912505e-05,
+          "mismatches": 128057,
+          "total": 752640
+        },
+        "dit.01.output": {
+          "max": 32.0,
+          "relative_l2": 0.0010853715939447284,
+          "mismatches": 341024,
+          "total": 752640
+        },
+        "dit.02.output": {
+          "max": 64.0,
+          "relative_l2": 0.0012753867777064443,
+          "mismatches": 450970,
+          "total": 752640
+        },
+        "dit.49.output": {
+          "max": 262144.0,
+          "relative_l2": 0.2700098156929016,
+          "mismatches": 746344,
+          "total": 752640
+        },
+        "velocity.video": {
+          "max": 4.490440368652344,
+          "relative_l2": 0.2611776292324066,
+          "mismatches": 1591294,
+          "total": 1591296
+        },
+        "velocity.audio": {
+          "max": 0.22304701805114746,
+          "relative_l2": 0.01128292828798294,
+          "mismatches": 13248,
+          "total": 13248
+        }
+      },
+      "exact_sampled_dit_block_outputs": 0,
+      "masks": {
+        "0": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "1": {
+          "mismatches": 752,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "2": {
+          "mismatches": 3068,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "5": {
+          "mismatches": 4726,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "10": {
+          "mismatches": 5056,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "20": {
+          "mismatches": 5722,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "49": {
+          "mismatches": 76144,
+          "selected": 758240,
+          "total": 4709600
+        }
+      },
+      "block0_attention_regions": {
+        "prefix": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 164864
+        },
+        "video": {
+          "max": 0.046875,
+          "relative_l2": 0.0022187151480466127,
+          "mismatches": 162337,
+          "total": 838656
+        }
+      }
+    },
+    "balanced_vs_scan-naive": {
+      "activations": {
+        "text.context_embedder": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.attention_input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.to_q": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.0.to_k": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.0.to_v": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.0.attention_output_pre_proj": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1240064
+        },
+        "text.final": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "dit.00.input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "dit.00.attention_input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "dit.00.to_q": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.to_k": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.to_v": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.attention_output_pre_proj": {
+          "max": 0.03125,
+          "relative_l2": 0.0009451177320443094,
+          "mismatches": 89677,
+          "total": 1003520
+        },
+        "dit.00.output": {
+          "max": 128.0,
+          "relative_l2": 0.0009171870187856257,
+          "mismatches": 136762,
+          "total": 752640
+        },
+        "dit.01.output": {
+          "max": 256.0,
+          "relative_l2": 0.0012675923062488437,
+          "mismatches": 356285,
+          "total": 752640
+        },
+        "dit.02.output": {
+          "max": 64.0,
+          "relative_l2": 0.0012799088144674897,
+          "mismatches": 465879,
+          "total": 752640
+        },
+        "dit.49.output": {
+          "max": 65536.0,
+          "relative_l2": 0.24835605919361115,
+          "mismatches": 746026,
+          "total": 752640
+        },
+        "velocity.video": {
+          "max": 4.47991943359375,
+          "relative_l2": 0.22973796725273132,
+          "mismatches": 1591295,
+          "total": 1591296
+        },
+        "velocity.audio": {
+          "max": 0.21971440315246582,
+          "relative_l2": 0.012972736731171608,
+          "mismatches": 13248,
+          "total": 13248
+        }
+      },
+      "exact_sampled_dit_block_outputs": 0,
+      "masks": {
+        "0": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "1": {
+          "mismatches": 712,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "2": {
+          "mismatches": 2828,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "5": {
+          "mismatches": 4890,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "10": {
+          "mismatches": 5222,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "20": {
+          "mismatches": 5598,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "49": {
+          "mismatches": 64410,
+          "selected": 758240,
+          "total": 4709600
+        }
+      },
+      "block0_attention_regions": {
+        "prefix": {
+          "max": 0.03125,
+          "relative_l2": 0.0005904622958041728,
+          "mismatches": 7866,
+          "total": 164864
+        },
+        "video": {
+          "max": 0.03125,
+          "relative_l2": 0.0010136895580217242,
+          "mismatches": 81811,
+          "total": 838656
+        }
+      }
+    },
+    "single-controlled_vs_naive": {
+      "activations": {
+        "text.context_embedder": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.attention_input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.to_q": {
+          "max": 0.25,
+          "relative_l2": 0.0024567246437072754,
+          "mismatches": 352447,
+          "total": 1240064
+        },
+        "text.0.to_k": {
+          "max": 0.25,
+          "relative_l2": 0.0024867199826985598,
+          "mismatches": 368625,
+          "total": 1240064
+        },
+        "text.0.to_v": {
+          "max": 0.5,
+          "relative_l2": 0.0024536224082112312,
+          "mismatches": 358914,
+          "total": 1240064
+        },
+        "text.0.attention_output_pre_proj": {
+          "max": 0.5,
+          "relative_l2": 0.0033564886543899775,
+          "mismatches": 544693,
+          "total": 1240064
+        },
+        "text.final": {
+          "max": 1.5,
+          "relative_l2": 0.006361844018101692,
+          "mismatches": 571572,
+          "total": 930048
+        },
+        "dit.00.input": {
+          "max": 0.5,
+          "relative_l2": 0.0024104309268295765,
+          "mismatches": 65203,
+          "total": 752640
+        },
+        "dit.00.attention_input": {
+          "max": 0.056640625,
+          "relative_l2": 0.004163897596299648,
+          "mismatches": 55557,
+          "total": 752640
+        },
+        "dit.00.to_q": {
+          "max": 0.5,
+          "relative_l2": 0.002613882999867201,
+          "mismatches": 94867,
+          "total": 1003520
+        },
+        "dit.00.to_k": {
+          "max": 0.5,
+          "relative_l2": 0.0024667445104569197,
+          "mismatches": 99011,
+          "total": 1003520
+        },
+        "dit.00.to_v": {
+          "max": 0.25,
+          "relative_l2": 0.002482727635651827,
+          "mismatches": 101455,
+          "total": 1003520
+        },
+        "dit.00.attention_output_pre_proj": {
+          "max": 0.125,
+          "relative_l2": 0.002497416688129306,
+          "mismatches": 113144,
+          "total": 1003520
+        },
+        "dit.00.output": {
+          "max": 384.0,
+          "relative_l2": 0.0036239076871424913,
+          "mismatches": 171166,
+          "total": 752640
+        },
+        "dit.01.output": {
+          "max": 384.0,
+          "relative_l2": 0.002219829009845853,
+          "mismatches": 399020,
+          "total": 752640
+        },
+        "dit.02.output": {
+          "max": 384.0,
+          "relative_l2": 0.002185045275837183,
+          "mismatches": 500980,
+          "total": 752640
+        },
+        "dit.49.output": {
+          "max": 917504.0,
+          "relative_l2": 0.27346229553222656,
+          "mismatches": 746298,
+          "total": 752640
+        },
+        "velocity.video": {
+          "max": 4.43367338180542,
+          "relative_l2": 0.22145645320415497,
+          "mismatches": 1591294,
+          "total": 1591296
+        },
+        "velocity.audio": {
+          "max": 0.17353558540344238,
+          "relative_l2": 0.011387284845113754,
+          "mismatches": 13248,
+          "total": 13248
+        }
+      },
+      "exact_sampled_dit_block_outputs": 0,
+      "masks": {
+        "0": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "1": {
+          "mismatches": 718,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "2": {
+          "mismatches": 2880,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "5": {
+          "mismatches": 4638,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "10": {
+          "mismatches": 5216,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "20": {
+          "mismatches": 5580,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "49": {
+          "mismatches": 64274,
+          "selected": 758240,
+          "total": 4709600
+        }
+      },
+      "block0_attention_regions": {
+        "prefix": {
+          "max": 0.125,
+          "relative_l2": 0.005206022411584854,
+          "mismatches": 75094,
+          "total": 164864
+        },
+        "video": {
+          "max": 0.0390625,
+          "relative_l2": 0.001043893862515688,
+          "mismatches": 38050,
+          "total": 838656
+        }
+      }
+    },
+    "single-controlled_vs_naive-fixed-text": {
+      "activations": {
+        "text.context_embedder": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.attention_input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.to_q": {
+          "max": 0.25,
+          "relative_l2": 0.0024567246437072754,
+          "mismatches": 352447,
+          "total": 1240064
+        },
+        "text.0.to_k": {
+          "max": 0.25,
+          "relative_l2": 0.0024867199826985598,
+          "mismatches": 368625,
+          "total": 1240064
+        },
+        "text.0.to_v": {
+          "max": 0.5,
+          "relative_l2": 0.0024536224082112312,
+          "mismatches": 358914,
+          "total": 1240064
+        },
+        "text.0.attention_output_pre_proj": {
+          "max": 0.5,
+          "relative_l2": 0.0033564886543899775,
+          "mismatches": 544693,
+          "total": 1240064
+        },
+        "text.final": {
+          "max": 1.5,
+          "relative_l2": 0.006361844018101692,
+          "mismatches": 571572,
+          "total": 930048
+        },
+        "dit.00.input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "dit.00.attention_input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "dit.00.to_q": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.to_k": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.to_v": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.attention_output_pre_proj": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 1003520
+        },
+        "dit.00.output": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "dit.01.output": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "dit.02.output": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "dit.49.output": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 752640
+        },
+        "velocity.video": {
+          "max": 5.245208740234375e-06,
+          "relative_l2": 4.1688821283969446e-07,
+          "mismatches": 1478444,
+          "total": 1591296
+        },
+        "velocity.audio": {
+          "max": 1.6689300537109375e-06,
+          "relative_l2": 3.3380717923137126e-07,
+          "mismatches": 11973,
+          "total": 13248
+        }
+      },
+      "exact_sampled_dit_block_outputs": 50,
+      "masks": {
+        "0": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "1": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "2": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "5": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "10": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "20": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "49": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        }
+      },
+      "block0_attention_regions": {
+        "prefix": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 164864
+        },
+        "video": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 838656
+        }
+      }
+    },
+    "single-controlled_vs_ulysses": {
+      "activations": {
+        "text.context_embedder": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.attention_input": {
+          "max": 0.0,
+          "relative_l2": 0.0,
+          "mismatches": 0,
+          "total": 930048
+        },
+        "text.0.to_q": {
+          "max": 0.25,
+          "relative_l2": 0.0024567246437072754,
+          "mismatches": 352447,
+          "total": 1240064
+        },
+        "text.0.to_k": {
+          "max": 0.25,
+          "relative_l2": 0.0024867199826985598,
+          "mismatches": 368625,
+          "total": 1240064
+        },
+        "text.0.to_v": {
+          "max": 0.5,
+          "relative_l2": 0.0024536224082112312,
+          "mismatches": 358914,
+          "total": 1240064
+        },
+        "text.0.attention_output_pre_proj": {
+          "max": 0.5,
+          "relative_l2": 0.0027522752061486244,
+          "mismatches": 473144,
+          "total": 1240064
+        },
+        "text.final": {
+          "max": 1.5,
+          "relative_l2": 0.006186523009091616,
+          "mismatches": 557616,
+          "total": 930048
+        },
+        "dit.00.input": {
+          "max": 0.5,
+          "relative_l2": 0.0022257771342992783,
+          "mismatches": 60592,
+          "total": 752640
+        },
+        "dit.00.attention_input": {
+          "max": 0.046875,
+          "relative_l2": 0.003838475327938795,
+          "mismatches": 50938,
+          "total": 752640
+        },
+        "dit.00.to_q": {
+          "max": 0.5,
+          "relative_l2": 0.0023985591251403093,
+          "mismatches": 91989,
+          "total": 1003520
+        },
+        "dit.00.to_k": {
+          "max": 0.5,
+          "relative_l2": 0.0022767740301787853,
+          "mismatches": 96700,
+          "total": 1003520
+        },
+        "dit.00.to_v": {
+          "max": 0.1875,
+          "relative_l2": 0.002273604040965438,
+          "mismatches": 99019,
+          "total": 1003520
+        },
+        "dit.00.attention_output_pre_proj": {
+          "max": 0.125,
+          "relative_l2": 0.0024212910793721676,
+          "mismatches": 109010,
+          "total": 1003520
+        },
+        "dit.00.output": {
+          "max": 256.0,
+          "relative_l2": 0.0029324113857001066,
+          "mismatches": 163588,
+          "total": 752640
+        },
+        "dit.01.output": {
+          "max": 256.0,
+          "relative_l2": 0.001500293961726129,
+          "mismatches": 385159,
+          "total": 752640
+        },
+        "dit.02.output": {
+          "max": 256.0,
+          "relative_l2": 0.0017376766772940755,
+          "mismatches": 492733,
+          "total": 752640
+        },
+        "dit.49.output": {
+          "max": 65536.0,
+          "relative_l2": 0.28730201721191406,
+          "mismatches": 746685,
+          "total": 752640
+        },
+        "velocity.video": {
+          "max": 4.637932300567627,
+          "relative_l2": 0.2675212025642395,
+          "mismatches": 1591296,
+          "total": 1591296
+        },
+        "velocity.audio": {
+          "max": 0.18577033281326294,
+          "relative_l2": 0.011170818470418453,
+          "mismatches": 13248,
+          "total": 13248
+        }
+      },
+      "exact_sampled_dit_block_outputs": 0,
+      "masks": {
+        "0": {
+          "mismatches": 0,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "1": {
+          "mismatches": 670,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "2": {
+          "mismatches": 2888,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "5": {
+          "mismatches": 4384,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "10": {
+          "mismatches": 5018,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "20": {
+          "mismatches": 5776,
+          "selected": 758240,
+          "total": 4709600
+        },
+        "49": {
+          "mismatches": 79216,
+          "selected": 758240,
+          "total": 4709600
+        }
+      },
+      "block0_attention_regions": {
+        "prefix": {
+          "max": 0.125,
+          "relative_l2": 0.00507593946531415,
+          "mismatches": 71474,
+          "total": 164864
+        },
+        "video": {
+          "max": 0.0390625,
+          "relative_l2": 0.0009761444525793195,
+          "mismatches": 37536,
+          "total": 838656
+        }
+      }
+    }
+  },
+  "text_projection_replay": {
+    "single_rows": 173,
+    "sharded_rows": 87,
+    "allow_bf16_reduced_precision_reduction": true,
+    "projections": {
+      "to_q": {
+        "single_replay_vs_trace": {
+          "mismatches": 0,
+          "total": 1240064,
+          "relative_l2": 0.0
+        },
+        "sharded_replay_vs_trace": {
+          "mismatches": 0,
+          "total": 1240064,
+          "relative_l2": 0.0
+        },
+        "sharded_replay_vs_single_replay": {
+          "mismatches": 352447,
+          "total": 1240064,
+          "relative_l2": 0.002456843154504895
+        },
+        "sharded_replay_vs_single_replay_reduced_precision_off": {
+          "mismatches": 1139,
+          "total": 1240064,
+          "relative_l2": 6.214658787939698e-05
+        },
+        "single_replay_reduced_precision_off_vs_trace": {
+          "mismatches": 0,
+          "total": 1240064,
+          "relative_l2": 0.0
+        }
+      },
+      "to_k": {
+        "single_replay_vs_trace": {
+          "mismatches": 0,
+          "total": 1240064,
+          "relative_l2": 0.0
+        },
+        "sharded_replay_vs_trace": {
+          "mismatches": 0,
+          "total": 1240064,
+          "relative_l2": 0.0
+        },
+        "sharded_replay_vs_single_replay": {
+          "mismatches": 368625,
+          "total": 1240064,
+          "relative_l2": 0.002486841520294547
+        },
+        "sharded_replay_vs_single_replay_reduced_precision_off": {
+          "mismatches": 1235,
+          "total": 1240064,
+          "relative_l2": 6.100106838857755e-05
+        },
+        "single_replay_reduced_precision_off_vs_trace": {
+          "mismatches": 0,
+          "total": 1240064,
+          "relative_l2": 0.0
+        }
+      },
+      "to_v": {
+        "single_replay_vs_trace": {
+          "mismatches": 0,
+          "total": 1240064,
+          "relative_l2": 0.0
+        },
+        "sharded_replay_vs_trace": {
+          "mismatches": 0,
+          "total": 1240064,
+          "relative_l2": 0.0
+        },
+        "sharded_replay_vs_single_replay": {
+          "mismatches": 358914,
+          "total": 1240064,
+          "relative_l2": 0.002453706692904234
+        },
+        "sharded_replay_vs_single_replay_reduced_precision_off": {
+          "mismatches": 1240,
+          "total": 1240064,
+          "relative_l2": 5.774843884864822e-05
+        },
+        "single_replay_reduced_precision_off_vs_trace": {
+          "mismatches": 0,
+          "total": 1240064,
+          "relative_l2": 0.0
+        }
+      }
+    }
+  },
+  "host_local_root": "/tmp/h3-optimization/video-parity",
+  "host_local_artifacts": {
+    "trace/balanced-rank0.pt": {
+      "bytes": 175326258,
+      "sha256": "3722a69bfd74588134516ac5115e270da37718b1c65ae2679d3b88bb0ef41a7e"
+    },
+    "trace/balanced-rank1.pt": {
+      "bytes": 145802846,
+      "sha256": "832eac45cb75ba9539aebd11386cfa8e9938eb03d392ae3501635389e8ab99b9"
+    },
+    "trace/naive-fixed-text-rank0.pt": {
+      "bytes": 178619620,
+      "sha256": "e899011beeb264a6c9bb701bbd0ed54012414beb03643646f988300d79c8f6bc"
+    },
+    "trace/naive-fixed-text-rank1.pt": {
+      "bytes": 146248176,
+      "sha256": "8e611689dd644303f0178be0956c4f1b1ed92071d835080866512cc2a5839e1b"
+    },
+    "trace/naive-rank0.pt": {
+      "bytes": 176744577,
+      "sha256": "55721a9edd397b51906104ed3c51a3efc5d8fbf467d998ad418376fc234cb01a"
+    },
+    "trace/naive-rank1.pt": {
+      "bytes": 144382649,
+      "sha256": "f98afe7cb8f023d4c25cffff4d0ba51ad4dcb598490d4c0f70e2a04d8e68df9b"
+    },
+    "trace/overlap-rank0.pt": {
+      "bytes": 175325943,
+      "sha256": "2e4d0f5d8b1c127f369b3979f34777c84c2162ef4e2349b43dc299dae34bc207"
+    },
+    "trace/overlap-rank1.pt": {
+      "bytes": 145802535,
+      "sha256": "f26af3308d60c4c86b17b4de7558a703700381dc10ff8c59b7bd95f4405f4109"
+    },
+    "trace/scan-naive-rank0.pt": {
+      "bytes": 176755560,
+      "sha256": "2e634bdd8a5a310755a75e29a55b3c2da12f6c91bc179f1db7490005241a578d"
+    },
+    "trace/scan-naive-rank1.pt": {
+      "bytes": 144384204,
+      "sha256": "ac1a67135774a667fc2b1b881a101c85e9b51801cbb3ec303419247ab4590fe9"
+    },
+    "trace/single-controlled-rank0.pt": {
+      "bytes": 284361925,
+      "sha256": "bcff87a099e63d41d9218b77f42e79b1ed6e46282344a8707fa223cb6ed6b6b4"
+    },
+    "trace/split-rank0.pt": {
+      "bytes": 175325313,
+      "sha256": "f13dc684bc093ae3832b57faa6cf1e9c454409bb96a5dd046969fd3831aa870b"
+    },
+    "trace/split-rank1.pt": {
+      "bytes": 145801913,
+      "sha256": "054d4fa5732132114cd54ae9fc73362963e806382ea015e8f7800f7bdc082f3c"
+    },
+    "trace/ulysses-rank0.pt": {
+      "bytes": 160261495,
+      "sha256": "43833068409745940db17bd96b8e7d11656221fa9b8183e98738465df4ccc076"
+    },
+    "trace/ulysses-rank1.pt": {
+      "bytes": 127899559,
+      "sha256": "2cbd0f4e411893f2d01c443e43d43acb6c2a5a3e97e8dcb221ff50ed0b1e0ae7"
+    },
+    "trace/metrics.json": {
+      "bytes": 288311,
+      "sha256": "d35a7c17bed643a0043a24a5d20ca0591a61ed25840558d310da72429221e78a"
+    },
+    "trace/projection.json": {
+      "bytes": 2313,
+      "sha256": "0684cdc6463e7c43ea79d654a02a7ec37db08ea925f41a0c5df603e0cc64718a"
+    },
+    "trace_driver.py": {
+      "bytes": 11813,
+      "sha256": "db9523443f12db0e26e447127ef08907280c21d37083432acb58f25942e204f5"
+    },
+    "summarize_trace.py": {
+      "bytes": 3219,
+      "sha256": "8827f0b8c8ee92c8207b603f03a4aa296f57f412c136562adbaa931bd3aec2fd"
+    },
+    "check_projection.py": {
+      "bytes": 3061,
+      "sha256": "ec99802686df9c68b3939e15953611a5c448203b52e86dd99fafe65d2b42ddac"
+    }
+  }
+}

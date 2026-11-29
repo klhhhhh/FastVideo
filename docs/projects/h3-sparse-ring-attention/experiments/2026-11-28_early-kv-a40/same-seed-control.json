@@ -1,0 +1,158 @@
+{
+  "rows": [
+    {
+      "prompt": "harbor",
+      "seed": 1000,
+      "comparisons": {
+        "native_to_shape": {
+          "ssim": 0.683351,
+          "psnr": 19.362116
+        },
+        "native_to_overlap": {
+          "ssim": 0.661066,
+          "psnr": 18.697871
+        },
+        "shape_to_overlap": {
+          "ssim": 0.658265,
+          "psnr": 17.874213
+        }
+      },
+      "sha256": "6412c6f6502d744efdd312493dd246d480beefbf0caedc525e4f9364f17f2bb6",
+      "path": "transport-study/single-shape/harbor-1000-single-shape.mp4"
+    },
+    {
+      "prompt": "harbor",
+      "seed": 1001,
+      "comparisons": {
+        "native_to_shape": {
+          "ssim": 0.734684,
+          "psnr": 21.30337
+        },
+        "native_to_overlap": {
+          "ssim": 0.707641,
+          "psnr": 19.390776
+        },
+        "shape_to_overlap": {
+          "ssim": 0.717872,
+          "psnr": 20.091847
+        }
+      },
+      "sha256": "474158f2a2d4c859066a1d59e026aed5a861962d7f4de500fc93dcfc20042c2a",
+      "path": "transport-study/single-shape/harbor-1001-single-shape.mp4"
+    },
+    {
+      "prompt": "ceramics",
+      "seed": 1000,
+      "comparisons": {
+        "native_to_shape": {
+          "ssim": 0.680683,
+          "psnr": 19.902906
+        },
+        "native_to_overlap": {
+          "ssim": 0.654232,
+          "psnr": 18.906761
+        },
+        "shape_to_overlap": {
+          "ssim": 0.71324,
+          "psnr": 20.376542
+        }
+      },
+      "sha256": "d71a89fd70ec7c517b301ea246f154882ed9832d19d2224c721327701a0ce021",
+      "path": "transport-study/single-shape/ceramics-1000-single-shape.mp4"
+    },
+    {
+      "prompt": "ceramics",
+      "seed": 1001,
+      "comparisons": {
+        "native_to_shape": {
+          "ssim": 0.606971,
+          "psnr": 17.689069
+        },
+        "native_to_overlap": {
+          "ssim": 0.593037,
+          "psnr": 17.329758
+        },
+        "shape_to_overlap": {
+          "ssim": 0.594669,
+          "psnr": 17.622085
+        }
+      },
+      "sha256": "3368c5c1ca8e1a1c43717f1a064d17bbd736bedccbf589a13b763b7a6f7f1079",
+      "path": "transport-study/single-shape/ceramics-1001-single-shape.mp4"
+    }
+  ],
+  "projection": [
+    {
+      "tensor": "to_q",
+      "rows": 173,
+      "shard_rows": 87,
+      "relative_l2": 0.002456843154504895
+    },
+    {
+      "tensor": "to_k",
+      "rows": 173,
+      "shard_rows": 87,
+      "relative_l2": 0.002486841520294547
+    },
+    {
+      "tensor": "to_v",
+      "rows": 173,
+      "shard_rows": 87,
+      "relative_l2": 0.002453706692904234
+    },
+    {
+      "tensor": "to_q",
+      "rows": 173,
+      "shard_rows": 87,
+      "relative_l2": 0.002456843154504895
+    },
+    {
+      "tensor": "to_k",
+      "rows": 173,
+      "shard_rows": 87,
+      "relative_l2": 0.002486841520294547
+    },
+    {
+      "tensor": "to_v",
+      "rows": 173,
+      "shard_rows": 87,
+      "relative_l2": 0.002453706692904234
+    },
+    {
+      "tensor": "to_q",
+      "rows": 145,
+      "shard_rows": 73,
+      "relative_l2": 0.0023970853071659803
+    },
+    {
+      "tensor": "to_k",
+      "rows": 145,
+      "shard_rows": 73,
+      "relative_l2": 0.002426201943308115
+    },
+    {
+      "tensor": "to_v",
+      "rows": 145,
+      "shard_rows": 73,
+      "relative_l2": 0.002388270338997245
+    },
+    {
+      "tensor": "to_q",
+      "rows": 145,
+      "shard_rows": 73,
+      "relative_l2": 0.0023970853071659803
+    },
+    {
+      "tensor": "to_k",
+      "rows": 145,
+      "shard_rows": 73,
+      "relative_l2": 0.002426201943308115
+    },
+    {
+      "tensor": "to_v",
+      "rows": 145,
+      "shard_rows": 73,
+      "relative_l2": 0.002388270338997245
+    }
+  ]
+}

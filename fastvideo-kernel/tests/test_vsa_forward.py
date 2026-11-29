@@ -207,5 +207,25 @@ def test_video_sparse_attention_forward():
     print(f"QK diff:  avg |ΔO| = {avg_err_diff:.6e}, max rel ΔO = {max_rel_diff:.6e}")
 
 
+def test_triton_fp32_partial_keeps_precision_and_empty_rows():
+    if not torch.cuda.is_available():
+        pytest.skip("CUDA is required")
+    from fastvideo_kernel.triton_kernels.block_sparse_attn_triton import triton_block_sparse_attn_forward_fp32
+
+    query = torch.zeros((1, 1, 128, 128), device="cuda", dtype=torch.bfloat16)
+    key = torch.zeros_like(query[:, :, :64])
+    value = torch.zeros_like(key)
+    value[:, :, :2] = 1
+    indices = torch.zeros((1, 1, 2, 1), device="cuda", dtype=torch.int32)
+    counts = torch.tensor([[[1, 0]]], device="cuda", dtype=torch.int32)
+    sizes = torch.tensor([3], device="cuda", dtype=torch.int32)
+    output, lse = triton_block_sparse_attn_forward_fp32(query, key, value, indices, counts, sizes)
+
+    assert output.dtype == torch.float32
+    torch.testing.assert_close(output[:, :, :64], torch.full_like(output[:, :, :64], 2 / 3), atol=1e-6, rtol=0)
+    assert torch.count_nonzero(output[:, :, 64:]) == 0
+    assert torch.isneginf(lse[:, :, 64:]).all()
+
+
 if __name__ == "__main__":
     test_video_sparse_attention_forward()

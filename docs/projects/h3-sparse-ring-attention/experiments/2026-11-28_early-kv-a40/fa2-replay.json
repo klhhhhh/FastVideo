@@ -1,0 +1,1402 @@
+[
+  {
+    "prompt_id": "harbor_tracking_shot",
+    "seed": 1000,
+    "step": 0,
+    "layer": 0,
+    "heads": 56,
+    "tokens": 17163,
+    "prefix_tiles": 10,
+    "video_tiles": 280,
+    "native_single": [
+      {
+        "wall_ms": [
+          25.990117923356593,
+          26.28506103064865,
+          25.750022963620722,
+          25.966903078369796,
+          25.992222013883293,
+          25.907656061463058,
+          25.962437968701124
+        ],
+        "event_ms": [
+          25.947263717651367,
+          26.24553680419922,
+          25.711807250976562,
+          25.92742347717285,
+          25.9550724029541,
+          25.87068748474121,
+          25.925535202026367
+        ]
+      },
+      {
+        "wall_ms": [
+          26.011217036284506,
+          26.215143967419863,
+          25.795586057938635,
+          25.957204052247107,
+          25.978315039537847,
+          25.967943016439676,
+          25.963137042708695
+        ],
+        "event_ms": [
+          25.89142417907715,
+          26.16979217529297,
+          25.756288528442383,
+          25.918399810791016,
+          25.938560485839844,
+          25.927711486816406,
+          25.925504684448242
+        ]
+      }
+    ],
+    "demand": [
+      {
+        "rank": 0,
+        "remote_tiles": 150,
+        "union_tiles": 150,
+        "whole_tile_token_heads": 462336,
+        "per_head_token_heads": 322416
+      },
+      {
+        "rank": 1,
+        "remote_tiles": 130,
+        "union_tiles": 130,
+        "whole_tile_token_heads": 465920,
+        "per_head_token_heads": 311744
+      }
+    ],
+    "modes": [
+      {
+        "mode": "tile-overlap",
+        "ranks": [
+          {
+            "rank": 0,
+            "local_tokens": 8621,
+            "wall_ms": [
+              43.10216999147087,
+              38.69144001509994,
+              38.57484192121774,
+              38.51158090401441,
+              38.39385195169598,
+              38.44184905756265,
+              38.4281319566071
+            ],
+            "event_ms": [
+              43.05913543701172,
+              38.65331268310547,
+              38.53577423095703,
+              38.47359848022461,
+              38.35481643676758,
+              38.40304183959961,
+              38.38995361328125
+            ],
+            "stages_ms": [
+              {
+                "ring_assembly": 0.9396799802780151,
+                "ring_pool": 2.8741759061813354,
+                "ring_pool_gather": 9.333504319190979,
+                "ring_score_mask": 0.8067200183868408,
+                "ring_demand_sync": 0.16886399686336517,
+                "ring_early_key_wait": 0.0018560000462457538,
+                "ring_prefix_exchange": 1.8134719729423523,
+                "ring_fine_fa2": 1.6193280220031738,
+                "ring_merge": 1.3414079770445824,
+                "ring_workspace": 4.8512959480285645,
+                "ring_fine_native": 9.012768030166626,
+                "ring_unpack": 1.8145280480384827,
+                "ring_kv_exchange": 0.31007999181747437
+              },
+              {
+                "ring_assembly": 0.95004802942276,
+                "ring_pool": 2.9125760793685913,
+                "ring_pool_gather": 9.19721633195877,
+                "ring_score_mask": 0.806879997253418,
+                "ring_demand_sync": 0.16543999314308167,
+                "ring_early_key_wait": 0.0019839999731630087,
+                "ring_prefix_exchange": 1.783680021762848,
+                "ring_fine_fa2": 1.620352029800415,
+                "ring_merge": 1.354240007698536,
+                "ring_workspace": 4.846496105194092,
+                "ring_fine_native": 9.015552043914795,
+                "ring_unpack": 1.8157439827919006,
+                "ring_kv_exchange": 0.22918400168418884
+              },
+              {
+                "ring_assembly": 0.9523199796676636,
+                "ring_pool": 2.884063959121704,
+                "ring_pool_gather": 9.399168193340302,
+                "ring_score_mask": 0.8068479895591736,
+                "ring_demand_sync": 0.16547200083732605,
+                "ring_early_key_wait": 0.0019519999623298645,
+                "ring_prefix_exchange": 1.785632073879242,
+                "ring_fine_fa2": 1.620479941368103,
+                "ring_merge": 1.3380479849874973,
+                "ring_workspace": 4.818495988845825,
+                "ring_fine_native": 9.01695966720581,
+                "ring_unpack": 1.811839997768402,
+                "ring_kv_exchange": 0.3343679904937744
+              }
+            ],
+            "transport": {
+              "bytes_sent": 271372864,
+              "bytes_recv": 271046496,
+              "phases": [
+                {
+                  "label": "pooled_qkv",
+                  "bytes_sent": 7741440,
+                  "bytes_recv": 8888320
+                },
+                {
+                  "label": "early_key",
+                  "bytes_sent": 119275520,
+                  "bytes_recv": 118358016
+                },
+                {
+                  "label": "pooled_value",
+                  "bytes_sent": 3870720,
+                  "bytes_recv": 4444160
+                },
+                {
+                  "label": "prefix_qkv",
+                  "bytes_sent": 12945408,
+                  "bytes_recv": 12300288
+                },
+                {
+                  "label": "prefix_partial_return",
+                  "bytes_sent": 8264256,
+                  "bytes_recv": 8697696
+                },
+                {
+                  "label": "overlap_video_1",
+                  "bytes_sent": 119275520,
+                  "bytes_recv": 118358016
+                }
+              ],
+              "peak_pending_receive_bytes": 122802176
+            },
+            "max_abs": 0.125,
+            "rel_l2": 0.0007625166326761246,
+            "mismatches": 0
+          },
+          {
+            "rank": 1,
+            "local_tokens": 8542,
+            "wall_ms": [
+              44.404393061995506,
+              39.868348045274615,
+              39.837596006691456,
+              39.80968100950122,
+              39.79132208041847,
+              39.82627298682928,
+              39.635797031223774
+            ],
+            "event_ms": [
+              44.37305450439453,
+              39.829246520996094,
+              39.79827117919922,
+              39.78566360473633,
+              39.76780700683594,
+              39.801761627197266,
+              39.59721755981445
+            ],
+            "stages_ms": [
+              {
+                "ring_assembly": 0.9366400241851807,
+                "ring_pool": 3.0909759998321533,
+                "ring_pool_gather": 9.307072103023529,
+                "ring_score_mask": 0.8089920282363892,
+                "ring_demand_sync": 0.16889600455760956,
+                "ring_early_key_wait": 0.002047999994829297,
+                "ring_prefix_exchange": 1.7502080202102661,
+                "ring_fine_fa2": 1.621343970298767,
+                "ring_merge": 1.3440640047192574,
+                "ring_workspace": 4.952415943145752,
+                "ring_fine_native": 10.47315239906311,
+                "ring_unpack": 1.754368007183075,
+                "ring_kv_exchange": 0.002015999983996153
+              },
+              {
+                "ring_assembly": 0.9404159784317017,
+                "ring_pool": 3.086880087852478,
+                "ring_pool_gather": 9.25625604391098,
+                "ring_score_mask": 0.8075199723243713,
+                "ring_demand_sync": 0.16291199624538422,
+                "ring_early_key_wait": 0.002047999994829297,
+                "ring_prefix_exchange": 1.7404160499572754,
+                "ring_fine_fa2": 1.6223039627075195,
+                "ring_merge": 1.3396159708499908,
+                "ring_workspace": 4.951776027679443,
+                "ring_fine_native": 10.470144271850586,
+                "ring_unpack": 1.758783996105194,
+                "ring_kv_exchange": 0.002015999983996153
+              },
+              {
+                "ring_assembly": 0.9494720101356506,
+                "ring_pool": 3.07750403881073,
+                "ring_pool_gather": 9.226240038871765,
+                "ring_score_mask": 0.8092799782752991,
+                "ring_demand_sync": 0.16761599481105804,
+                "ring_early_key_wait": 0.002015999983996153,
+                "ring_prefix_exchange": 1.7240960001945496,
+                "ring_fine_fa2": 1.6228480339050293,
+                "ring_merge": 1.3396800607442856,
+                "ring_workspace": 4.959392070770264,
+                "ring_fine_native": 10.468255639076233,
+                "ring_unpack": 1.7540479898452759,
+                "ring_kv_exchange": 0.002015999983996153
+              }
+            ],
+            "transport": {
+              "bytes_sent": 271046496,
+              "bytes_recv": 271372864,
+              "phases": [
+                {
+                  "label": "pooled_qkv",
+                  "bytes_sent": 8888320,
+                  "bytes_recv": 7741440
+                },
+                {
+                  "label": "early_key",
+                  "bytes_sent": 118358016,
+                  "bytes_recv": 119275520
+                },
+                {
+                  "label": "pooled_value",
+                  "bytes_sent": 4444160,
+                  "bytes_recv": 3870720
+                },
+                {
+                  "label": "prefix_qkv",
+                  "bytes_sent": 12300288,
+                  "bytes_recv": 12945408
+                },
+                {
+                  "label": "prefix_partial_return",
+                  "bytes_sent": 8697696,
+                  "bytes_recv": 8264256
+                },
+                {
+                  "label": "overlap_video_1",
+                  "bytes_sent": 118358016,
+                  "bytes_recv": 119275520
+                }
+              ],
+              "peak_pending_receive_bytes": 123146240
+            },
+            "max_abs": 0.03125,
+            "rel_l2": 0.0006619243649765849,
+            "mismatches": 0
+          }
+        ],
+        "max_rank_ms": [
+          44.404393061995506,
+          39.868348045274615,
+          39.837596006691456,
+          39.80968100950122,
+          39.79132208041847,
+          39.82627298682928,
+          39.635797031223774
+        ]
+      },
+      {
+        "mode": "early-tile-overlap",
+        "ranks": [
+          {
+            "rank": 0,
+            "local_tokens": 8621,
+            "wall_ms": [
+              35.49491299781948,
+              35.32293997704983,
+              35.59046390000731,
+              35.3003490017727,
+              35.25120299309492,
+              35.40887590497732,
+              35.31053604092449
+            ],
+            "event_ms": [
+              35.4422721862793,
+              35.28464126586914,
+              35.546142578125,
+              35.25836944580078,
+              35.21219253540039,
+              35.369407653808594,
+              35.271934509277344
+            ],
+            "stages_ms": [
+              {
+                "ring_assembly": 0.9335359930992126,
+                "ring_pool": 1.8524800539016724,
+                "ring_early_key_post": 0.0019199999514967203,
+                "ring_early_value_post": 0.0027199999894946814,
+                "ring_pool_gather": 0.695743978023529,
+                "ring_score_mask": 0.9213119745254517,
+                "ring_demand_sync": 0.00848000030964613,
+                "ring_workspace": 5.012063980102539,
+                "ring_fine_native": 11.773056030273438,
+                "ring_unpack": 1.827232003211975,
+                "ring_kv_exchange": 9.874655723571777,
+                "ring_merge": 2.012223958969116
+              },
+              {
+                "ring_assembly": 0.9391679763793945,
+                "ring_pool": 1.855679988861084,
+                "ring_early_key_post": 0.0018560000462457538,
+                "ring_early_value_post": 0.0018560000462457538,
+                "ring_pool_gather": 0.8489599823951721,
+                "ring_score_mask": 0.8791679739952087,
+                "ring_demand_sync": 0.014495999552309513,
+                "ring_workspace": 4.939840078353882,
+                "ring_fine_native": 11.75494384765625,
+                "ring_unpack": 1.8351359963417053,
+                "ring_kv_exchange": 10.256287574768066,
+                "ring_merge": 2.0207679271698
+              },
+              {
+                "ring_assembly": 0.9327359795570374,
+                "ring_pool": 1.85590398311615,
+                "ring_early_key_post": 0.0019199999514967203,
+                "ring_early_value_post": 0.0027840000111609697,
+                "ring_pool_gather": 0.7975360155105591,
+                "ring_score_mask": 0.8761600255966187,
+                "ring_demand_sync": 0.009119999594986439,
+                "ring_workspace": 4.885056018829346,
+                "ring_fine_native": 11.764768123626709,
+                "ring_unpack": 1.8382399678230286,
+                "ring_kv_exchange": 10.175135612487793,
+                "ring_merge": 2.009727954864502
+              }
+            ],
+            "transport": {
+              "bytes_sent": 254922752,
+              "bytes_recv": 253804544,
+              "phases": [
+                {
+                  "label": "pooled_qkv",
+                  "bytes_sent": 7741440,
+                  "bytes_recv": 8888320
+                },
+                {
+                  "label": "full_key",
+                  "bytes_sent": 123590656,
+                  "bytes_recv": 122458112
+                },
+                {
+                  "label": "full_value",
+                  "bytes_sent": 123590656,
+                  "bytes_recv": 122458112
+                }
+              ],
+              "peak_pending_receive_bytes": 253804544
+            },
+            "max_abs": 0.0625,
+            "rel_l2": 0.000572722521610558,
+            "mismatches": 0
+          },
+          {
+            "rank": 1,
+            "local_tokens": 8542,
+            "wall_ms": [
+              35.228901891969144,
+              34.94984796270728,
+              35.203262930735946,
+              35.09305801708251,
+              35.14421090949327,
+              35.04522901494056,
+              35.083302995190024
+            ],
+            "event_ms": [
+              35.185089111328125,
+              34.91059112548828,
+              35.16400146484375,
+              35.05353546142578,
+              35.1190071105957,
+              35.005889892578125,
+              35.04457473754883
+            ],
+            "stages_ms": [
+              {
+                "ring_assembly": 0.9256960153579712,
+                "ring_pool": 1.9744960069656372,
+                "ring_early_key_post": 0.002015999983996153,
+                "ring_early_value_post": 0.0019839999731630087,
+                "ring_pool_gather": 0.6863679885864258,
+                "ring_score_mask": 0.8831999897956848,
+                "ring_demand_sync": 0.012992000207304955,
+                "ring_workspace": 5.007519960403442,
+                "ring_fine_native": 13.104351997375488,
+                "ring_unpack": 1.8736000061035156,
+                "ring_kv_exchange": 8.29206371307373,
+                "ring_merge": 2.006335973739624
+              },
+              {
+                "ring_assembly": 0.9239360094070435,
+                "ring_pool": 1.9796479940414429,
+                "ring_early_key_post": 0.0021120000164955854,
+                "ring_early_value_post": 0.002047999994829297,
+                "ring_pool_gather": 0.6442559957504272,
+                "ring_score_mask": 0.9496319890022278,
+                "ring_demand_sync": 0.009759999811649323,
+                "ring_workspace": 5.156735897064209,
+                "ring_fine_native": 13.114272594451904,
+                "ring_unpack": 1.8637440204620361,
+                "ring_kv_exchange": 8.374655723571777,
+                "ring_merge": 2.000607967376709
+              },
+              {
+                "ring_assembly": 0.9226559996604919,
+                "ring_pool": 1.9776959419250488,
+                "ring_early_key_post": 0.0023360000923275948,
+                "ring_early_value_post": 0.002015999983996153,
+                "ring_pool_gather": 0.6377919912338257,
+                "ring_score_mask": 0.8784000277519226,
+                "ring_demand_sync": 0.011807999573647976,
+                "ring_workspace": 5.002655982971191,
+                "ring_fine_native": 13.093056201934814,
+                "ring_unpack": 1.8782399892807007,
+                "ring_kv_exchange": 8.474752426147461,
+                "ring_merge": 1.9855040311813354
+              }
+            ],
+            "transport": {
+              "bytes_sent": 253804544,
+              "bytes_recv": 254922752,
+              "phases": [
+                {
+                  "label": "pooled_qkv",
+                  "bytes_sent": 8888320,
+                  "bytes_recv": 7741440
+                },
+                {
+                  "label": "full_key",
+                  "bytes_sent": 122458112,
+                  "bytes_recv": 123590656
+                },
+                {
+                  "label": "full_value",
+                  "bytes_sent": 122458112,
+                  "bytes_recv": 123590656
+                }
+              ],
+              "peak_pending_receive_bytes": 254922752
+            },
+            "max_abs": 0.03125,
+            "rel_l2": 0.00048044585855677724,
+            "mismatches": 0
+          }
+        ],
+        "max_rank_ms": [
+          35.49491299781948,
+          35.32293997704983,
+          35.59046390000731,
+          35.3003490017727,
+          35.25120299309492,
+          35.40887590497732,
+          35.31053604092449
+        ]
+      },
+      {
+        "mode": "early-fa2-tile-overlap",
+        "ranks": [
+          {
+            "rank": 0,
+            "local_tokens": 8621,
+            "wall_ms": [
+              42.55266394466162,
+              34.78149394504726,
+              35.442510969005525,
+              34.7099129576236,
+              34.55571900121868,
+              35.28868895955384,
+              34.4753609970212
+            ],
+            "event_ms": [
+              42.50688171386719,
+              34.73539352416992,
+              35.40288162231445,
+              34.670654296875,
+              34.5164794921875,
+              35.249855041503906,
+              34.436702728271484
+            ],
+            "stages_ms": [
+              {
+                "ring_assembly": 0.9334080219268799,
+                "ring_pool": 1.8520959615707397,
+                "ring_early_key_post": 0.001888000057078898,
+                "ring_early_value_post": 0.0027840000111609697,
+                "ring_pool_gather": 0.8356159925460815,
+                "ring_score_mask": 0.9066240191459656,
+                "ring_demand_sync": 0.008128000423312187,
+                "ring_workspace": 4.90118408203125,
+                "ring_fine_native": 9.000127792358398,
+                "ring_unpack": 1.8265920281410217,
+                "ring_fine_fa2": 2.1185280084609985,
+                "ring_kv_exchange": 9.003007888793945,
+                "ring_merge": 2.0113600343465805
+              },
+              {
+                "ring_assembly": 0.9329599738121033,
+                "ring_pool": 1.8524800539016724,
+                "ring_early_key_post": 0.0018560000462457538,
+                "ring_early_value_post": 0.0024319998919963837,
+                "ring_pool_gather": 0.8196799755096436,
+                "ring_score_mask": 0.9183040261268616,
+                "ring_demand_sync": 0.0063680000603199005,
+                "ring_workspace": 4.963039875030518,
+                "ring_fine_native": 9.001664161682129,
+                "ring_unpack": 1.8391680121421814,
+                "ring_fine_fa2": 2.0786240100860596,
+                "ring_kv_exchange": 9.072480201721191,
+                "ring_merge": 2.0102400332689285
+              },
+              {
+                "ring_assembly": 0.9444479942321777,
+                "ring_pool": 1.8508800268173218,
+                "ring_early_key_post": 0.001888000057078898,
+                "ring_early_value_post": 0.002816000021994114,
+                "ring_pool_gather": 0.701632022857666,
+                "ring_score_mask": 0.8824319839477539,
+                "ring_demand_sync": 0.014751999638974667,
+                "ring_workspace": 4.815903902053833,
+                "ring_fine_native": 8.98041582107544,
+                "ring_unpack": 1.8055039644241333,
+                "ring_fine_fa2": 2.0399680137634277,
+                "ring_kv_exchange": 9.644960403442383,
+                "ring_merge": 1.9887040182948112
+              }
+            ],
+            "transport": {
+              "bytes_sent": 254922752,
+              "bytes_recv": 253804544,
+              "phases": [
+                {
+                  "label": "pooled_qkv",
+                  "bytes_sent": 7741440,
+                  "bytes_recv": 8888320
+                },
+                {
+                  "label": "full_key",
+                  "bytes_sent": 123590656,
+                  "bytes_recv": 122458112
+                },
+                {
+                  "label": "full_value",
+                  "bytes_sent": 123590656,
+                  "bytes_recv": 122458112
+                }
+              ],
+              "peak_pending_receive_bytes": 253804544
+            },
+            "max_abs": 0.125,
+            "rel_l2": 0.0007743793539702892,
+            "mismatches": 0
+          },
+          {
+            "rank": 1,
+            "local_tokens": 8542,
+            "wall_ms": [
+              43.9497260376811,
+              34.69694498926401,
+              35.23190307896584,
+              34.6893590176478,
+              34.43672496359795,
+              35.09108000434935,
+              34.480225993320346
+            ],
+            "event_ms": [
+              43.89468765258789,
+              34.651519775390625,
+              35.189056396484375,
+              34.646305084228516,
+              34.396766662597656,
+              35.05187225341797,
+              34.4400634765625
+            ],
+            "stages_ms": [
+              {
+                "ring_assembly": 0.921343982219696,
+                "ring_pool": 1.9788479804992676,
+                "ring_early_key_post": 0.002015999983996153,
+                "ring_early_value_post": 0.002047999994829297,
+                "ring_pool_gather": 0.6284160017967224,
+                "ring_score_mask": 0.8860160112380981,
+                "ring_demand_sync": 0.012896000407636166,
+                "ring_workspace": 4.954272031784058,
+                "ring_fine_native": 10.3712317943573,
+                "ring_unpack": 1.76665598154068,
+                "ring_fine_fa2": 2.0727999806404114,
+                "ring_kv_exchange": 7.815743923187256,
+                "ring_merge": 1.9955199733376503
+              },
+              {
+                "ring_assembly": 0.9485759735107422,
+                "ring_pool": 1.975648045539856,
+                "ring_early_key_post": 0.0019519999623298645,
+                "ring_early_value_post": 0.0023040000814944506,
+                "ring_pool_gather": 0.6248959898948669,
+                "ring_score_mask": 0.8895040154457092,
+                "ring_demand_sync": 0.008704000152647495,
+                "ring_workspace": 4.937727928161621,
+                "ring_fine_native": 10.367071866989136,
+                "ring_unpack": 1.7725120186805725,
+                "ring_fine_fa2": 2.06713604927063,
+                "ring_kv_exchange": 7.785408020019531,
+                "ring_merge": 1.9957119897007942
+              },
+              {
+                "ring_assembly": 0.9279040098190308,
+                "ring_pool": 1.9775359630584717,
+                "ring_early_key_post": 0.0019839999731630087,
+                "ring_early_value_post": 0.0030720001086592674,
+                "ring_pool_gather": 0.6390720009803772,
+                "ring_score_mask": 0.9327359795570374,
+                "ring_demand_sync": 0.012095999903976917,
+                "ring_workspace": 5.0996479988098145,
+                "ring_fine_native": 10.38320016860962,
+                "ring_unpack": 1.7672959566116333,
+                "ring_fine_fa2": 2.0670079588890076,
+                "ring_kv_exchange": 7.746208190917969,
+                "ring_merge": 1.990911990404129
+              }
+            ],
+            "transport": {
+              "bytes_sent": 253804544,
+              "bytes_recv": 254922752,
+              "phases": [
+                {
+                  "label": "pooled_qkv",
+                  "bytes_sent": 8888320,
+                  "bytes_recv": 7741440
+                },
+                {
+                  "label": "full_key",
+                  "bytes_sent": 122458112,
+                  "bytes_recv": 123590656
+                },
+                {
+                  "label": "full_value",
+                  "bytes_sent": 122458112,
+                  "bytes_recv": 123590656
+                }
+              ],
+              "peak_pending_receive_bytes": 254922752
+            },
+            "max_abs": 0.03125,
+            "rel_l2": 0.0006737449439242482,
+            "mismatches": 0
+          }
+        ],
+        "max_rank_ms": [
+          43.9497260376811,
+          34.78149394504726,
+          35.442510969005525,
+          34.7099129576236,
+          34.55571900121868,
+          35.28868895955384,
+          34.480225993320346
+        ]
+      }
+    ]
+  },
+  {
+    "prompt_id": "harbor_tracking_shot",
+    "seed": 1000,
+    "step": 2,
+    "layer": 25,
+    "heads": 56,
+    "tokens": 17163,
+    "prefix_tiles": 10,
+    "video_tiles": 280,
+    "native_single": [
+      {
+        "wall_ms": [
+          25.797562091611326,
+          27.08142204210162,
+          25.73913207743317,
+          25.738030904904008,
+          25.739616947248578,
+          25.75867297127843,
+          25.763644953258336
+        ],
+        "event_ms": [
+          25.752416610717773,
+          27.04230308532715,
+          25.700607299804688,
+          25.699392318725586,
+          25.701568603515625,
+          25.720767974853516,
+          25.72550392150879
+        ]
+      },
+      {
+        "wall_ms": [
+          26.382442913018167,
+          27.136108954437077,
+          25.788792059756815,
+          25.745424907654524,
+          25.738612981513143,
+          25.881994981318712,
+          25.962234940379858
+        ],
+        "event_ms": [
+          26.240447998046875,
+          27.0949764251709,
+          25.751808166503906,
+          25.708351135253906,
+          25.70147132873535,
+          25.856351852416992,
+          25.925376892089844
+        ]
+      }
+    ],
+    "demand": [
+      {
+        "rank": 0,
+        "remote_tiles": 150,
+        "union_tiles": 150,
+        "whole_tile_token_heads": 462336,
+        "per_head_token_heads": 316400
+      },
+      {
+        "rank": 1,
+        "remote_tiles": 130,
+        "union_tiles": 130,
+        "whole_tile_token_heads": 465920,
+        "per_head_token_heads": 295680
+      }
+    ],
+    "modes": [
+      {
+        "mode": "tile-overlap",
+        "ranks": [
+          {
+            "rank": 0,
+            "local_tokens": 8621,
+            "wall_ms": [
+              39.41548604052514,
+              39.699021028354764,
+              39.10561208613217,
+              40.222967974841595,
+              38.26263698283583,
+              38.25510304886848,
+              38.219516980461776
+            ],
+            "event_ms": [
+              39.33567810058594,
+              39.65852737426758,
+              39.06547164916992,
+              40.18310546875,
+              38.22345733642578,
+              38.21558380126953,
+              38.1802864074707
+            ],
+            "stages_ms": [
+              {
+                "ring_assembly": 0.9472960233688354,
+                "ring_pool": 2.8988159894943237,
+                "ring_pool_gather": 9.265568315982819,
+                "ring_score_mask": 0.7888000011444092,
+                "ring_demand_sync": 0.16780799627304077,
+                "ring_early_key_wait": 0.001888000057078898,
+                "ring_prefix_exchange": 1.7967680096626282,
+                "ring_fine_fa2": 1.6159679889678955,
+                "ring_merge": 1.349343940615654,
+                "ring_workspace": 4.861760139465332,
+                "ring_fine_native": 9.027039885520935,
+                "ring_unpack": 1.8088639974594116,
+                "ring_kv_exchange": 0.08886399865150452
+              },
+              {
+                "ring_assembly": 0.9535999894142151,
+                "ring_pool": 2.902016043663025,
+                "ring_pool_gather": 9.374368369579315,
+                "ring_score_mask": 0.7900159955024719,
+                "ring_demand_sync": 0.17497600615024567,
+                "ring_early_key_wait": 0.0018560000462457538,
+                "ring_prefix_exchange": 1.7936320304870605,
+                "ring_fine_fa2": 1.6144959926605225,
+                "ring_merge": 1.341311976313591,
+                "ring_workspace": 4.840735912322998,
+                "ring_fine_native": 9.026464223861694,
+                "ring_unpack": 1.8083200454711914,
+                "ring_kv_exchange": 0.07552000135183334
+              },
+              {
+                "ring_assembly": 0.9509119987487793,
+                "ring_pool": 2.9154880046844482,
+                "ring_pool_gather": 9.31904000043869,
+                "ring_score_mask": 0.7910400032997131,
+                "ring_demand_sync": 0.17523199319839478,
+                "ring_early_key_wait": 0.0018560000462457538,
+                "ring_prefix_exchange": 1.8220160603523254,
+                "ring_fine_fa2": 1.6179519891738892,
+                "ring_merge": 1.3403520174324512,
+                "ring_workspace": 4.849760055541992,
+                "ring_fine_native": 9.032640218734741,
+                "ring_unpack": 1.7865920066833496,
+                "ring_kv_exchange": 0.005152000114321709
+              }
+            ],
+            "transport": {
+              "bytes_sent": 271372864,
+              "bytes_recv": 271046496,
+              "phases": [
+                {
+                  "label": "pooled_qkv",
+                  "bytes_sent": 7741440,
+                  "bytes_recv": 8888320
+                },
+                {
+                  "label": "early_key",
+                  "bytes_sent": 119275520,
+                  "bytes_recv": 118358016
+                },
+                {
+                  "label": "pooled_value",
+                  "bytes_sent": 3870720,
+                  "bytes_recv": 4444160
+                },
+                {
+                  "label": "prefix_qkv",
+                  "bytes_sent": 12945408,
+                  "bytes_recv": 12300288
+                },
+                {
+                  "label": "prefix_partial_return",
+                  "bytes_sent": 8264256,
+                  "bytes_recv": 8697696
+                },
+                {
+                  "label": "overlap_video_1",
+                  "bytes_sent": 119275520,
+                  "bytes_recv": 118358016
+                }
+              ],
+              "peak_pending_receive_bytes": 122802176
+            },
+            "max_abs": 0.5,
+            "rel_l2": 0.0005327827529981732,
+            "mismatches": 3
+          },
+          {
+            "rank": 1,
+            "local_tokens": 8542,
+            "wall_ms": [
+              40.966394008137286,
+              41.221378021873534,
+              40.54835706483573,
+              41.73766798339784,
+              39.783005020581186,
+              39.723413065075874,
+              39.615084999240935
+            ],
+            "event_ms": [
+              40.92099380493164,
+              41.18364715576172,
+              40.509918212890625,
+              41.700767517089844,
+              39.744991302490234,
+              39.6995849609375,
+              39.57814407348633
+            ],
+            "stages_ms": [
+              {
+                "ring_assembly": 0.9253119826316833,
+                "ring_pool": 3.088576078414917,
+                "ring_pool_gather": 9.36435216665268,
+                "ring_score_mask": 0.790880024433136,
+                "ring_demand_sync": 0.1607999950647354,
+                "ring_early_key_wait": 0.002176000038161874,
+                "ring_prefix_exchange": 1.7226239442825317,
+                "ring_fine_fa2": 1.6335680484771729,
+                "ring_merge": 1.3289280161261559,
+                "ring_workspace": 4.963904142379761,
+                "ring_fine_native": 10.44262421131134,
+                "ring_unpack": 1.7530240416526794,
+                "ring_kv_exchange": 0.002047999994829297
+              },
+              {
+                "ring_assembly": 0.9419839978218079,
+                "ring_pool": 3.0763520002365112,
+                "ring_pool_gather": 9.293375670909882,
+                "ring_score_mask": 0.7939199805259705,
+                "ring_demand_sync": 0.1632000058889389,
+                "ring_early_key_wait": 0.002015999983996153,
+                "ring_prefix_exchange": 1.7016960382461548,
+                "ring_fine_fa2": 1.6319680213928223,
+                "ring_merge": 1.3465279787778854,
+                "ring_workspace": 4.955264091491699,
+                "ring_fine_native": 10.443327784538269,
+                "ring_unpack": 1.7551680207252502,
+                "ring_kv_exchange": 0.002047999994829297
+              },
+              {
+                "ring_assembly": 0.9317759871482849,
+                "ring_pool": 3.0832000970840454,
+                "ring_pool_gather": 9.276447653770447,
+                "ring_score_mask": 0.7925440073013306,
+                "ring_demand_sync": 0.16099199652671814,
+                "ring_early_key_wait": 0.002015999983996153,
+                "ring_prefix_exchange": 1.7272959351539612,
+                "ring_fine_fa2": 1.634559988975525,
+                "ring_merge": 1.3262400180101395,
+                "ring_workspace": 4.9843199253082275,
+                "ring_fine_native": 10.435583710670471,
+                "ring_unpack": 1.7581759691238403,
+                "ring_kv_exchange": 0.002015999983996153
+              }
+            ],
+            "transport": {
+              "bytes_sent": 271046496,
+              "bytes_recv": 271372864,
+              "phases": [
+                {
+                  "label": "pooled_qkv",
+                  "bytes_sent": 8888320,
+                  "bytes_recv": 7741440
+                },
+                {
+                  "label": "early_key",
+                  "bytes_sent": 118358016,
+                  "bytes_recv": 119275520
+                },
+                {
+                  "label": "pooled_value",
+                  "bytes_sent": 4444160,
+                  "bytes_recv": 3870720
+                },
+                {
+                  "label": "prefix_qkv",
+                  "bytes_sent": 12300288,
+                  "bytes_recv": 12945408
+                },
+                {
+                  "label": "prefix_partial_return",
+                  "bytes_sent": 8697696,
+                  "bytes_recv": 8264256
+                },
+                {
+                  "label": "overlap_video_1",
+                  "bytes_sent": 118358016,
+                  "bytes_recv": 119275520
+                }
+              ],
+              "peak_pending_receive_bytes": 123146240
+            },
+            "max_abs": 0.5,
+            "rel_l2": 0.0004184241406619549,
+            "mismatches": 0
+          }
+        ],
+        "max_rank_ms": [
+          40.966394008137286,
+          41.221378021873534,
+          40.54835706483573,
+          41.73766798339784,
+          39.783005020581186,
+          39.723413065075874,
+          39.615084999240935
+        ]
+      },
+      {
+        "mode": "early-tile-overlap",
+        "ranks": [
+          {
+            "rank": 0,
+            "local_tokens": 8621,
+            "wall_ms": [
+              41.19249794166535,
+              38.93780696671456,
+              41.87709791585803,
+              35.234655952081084,
+              35.050631035119295,
+              35.19305994268507,
+              35.04771401640028
+            ],
+            "event_ms": [
+              41.152671813964844,
+              38.89788818359375,
+              41.83769607543945,
+              35.19452667236328,
+              35.01059341430664,
+              35.1541748046875,
+              35.007774353027344
+            ],
+            "stages_ms": [
+              {
+                "ring_assembly": 0.9336640238761902,
+                "ring_pool": 1.8545600175857544,
+                "ring_early_key_post": 0.001888000057078898,
+                "ring_early_value_post": 0.0027840000111609697,
+                "ring_pool_gather": 0.7592960000038147,
+                "ring_score_mask": 0.8766720294952393,
+                "ring_demand_sync": 0.01375999953597784,
+                "ring_workspace": 4.8862080574035645,
+                "ring_fine_native": 11.73641586303711,
+                "ring_unpack": 1.8307520151138306,
+                "ring_kv_exchange": 9.970144271850586,
+                "ring_merge": 1.9954240322113037
+              },
+              {
+                "ring_assembly": 0.9462720155715942,
+                "ring_pool": 1.8520640134811401,
+                "ring_early_key_post": 0.002047999994829297,
+                "ring_early_value_post": 0.002400000113993883,
+                "ring_pool_gather": 0.6934080123901367,
+                "ring_score_mask": 0.87254399061203,
+                "ring_demand_sync": 0.009727999567985535,
+                "ring_workspace": 4.9027838706970215,
+                "ring_fine_native": 11.735104084014893,
+                "ring_unpack": 1.8275519609451294,
+                "ring_kv_exchange": 10.007871627807617,
+                "ring_merge": 2.0032958984375
+              },
+              {
+                "ring_assembly": 0.9336000084877014,
+                "ring_pool": 1.8544960021972656,
+                "ring_early_key_post": 0.001888000057078898,
+                "ring_early_value_post": 0.0027840000111609697,
+                "ring_pool_gather": 0.718783974647522,
+                "ring_score_mask": 0.8968639969825745,
+                "ring_demand_sync": 0.006688000168651342,
+                "ring_workspace": 4.985983848571777,
+                "ring_fine_native": 11.739200115203857,
+                "ring_unpack": 1.8242560029029846,
+                "ring_kv_exchange": 9.694304466247559,
+                "ring_merge": 1.9969919919967651
+              }
+            ],
+            "transport": {
+              "bytes_sent": 254922752,
+              "bytes_recv": 253804544,
+              "phases": [
+                {
+                  "label": "pooled_qkv",
+                  "bytes_sent": 7741440,
+                  "bytes_recv": 8888320
+                },
+                {
+                  "label": "full_key",
+                  "bytes_sent": 123590656,
+                  "bytes_recv": 122458112
+                },
+                {
+                  "label": "full_value",
+                  "bytes_sent": 123590656,
+                  "bytes_recv": 122458112
+                }
+              ],
+              "peak_pending_receive_bytes": 253804544
+            },
+            "max_abs": 0.5,
+            "rel_l2": 0.0004279009299352765,
+            "mismatches": 0
+          },
+          {
+            "rank": 1,
+            "local_tokens": 8542,
+            "wall_ms": [
+              41.099824011325836,
+              38.99414197076112,
+              41.71906097326428,
+              35.243113059550524,
+              34.97278899885714,
+              35.22802493534982,
+              35.09567689616233
+            ],
+            "event_ms": [
+              41.05632019042969,
+              38.955711364746094,
+              41.68191909790039,
+              35.20556640625,
+              34.935489654541016,
+              35.19062423706055,
+              35.07097625732422
+            ],
+            "stages_ms": [
+              {
+                "ring_assembly": 0.9220160245895386,
+                "ring_pool": 1.977952003479004,
+                "ring_early_key_post": 0.0021120000164955854,
+                "ring_early_value_post": 0.002015999983996153,
+                "ring_pool_gather": 0.6366400122642517,
+                "ring_score_mask": 0.8686720132827759,
+                "ring_demand_sync": 0.009088000282645226,
+                "ring_workspace": 5.031744003295898,
+                "ring_fine_native": 13.088320255279541,
+                "ring_unpack": 1.8865280151367188,
+                "ring_kv_exchange": 8.397791862487793,
+                "ring_merge": 1.9877760410308838
+              },
+              {
+                "ring_assembly": 0.9194560050964355,
+                "ring_pool": 1.9760960340499878,
+                "ring_early_key_post": 0.0019839999731630087,
+                "ring_early_value_post": 0.002623999956995249,
+                "ring_pool_gather": 0.6729599833488464,
+                "ring_score_mask": 0.9353280067443848,
+                "ring_demand_sync": 0.011487999930977821,
+                "ring_workspace": 5.105823993682861,
+                "ring_fine_native": 13.092512130737305,
+                "ring_unpack": 1.8742080330848694,
+                "ring_kv_exchange": 8.297599792480469,
+                "ring_merge": 1.993183970451355
+              },
+              {
+                "ring_assembly": 0.9168639779090881,
+                "ring_pool": 1.9795520305633545,
+                "ring_early_key_post": 0.002015999983996153,
+                "ring_early_value_post": 0.0025279999244958162,
+                "ring_pool_gather": 0.6240000128746033,
+                "ring_score_mask": 0.8642240166664124,
+                "ring_demand_sync": 0.010495999827980995,
+                "ring_workspace": 5.049567937850952,
+                "ring_fine_native": 13.076799392700195,
+                "ring_unpack": 1.8785919547080994,
+                "ring_kv_exchange": 8.284704208374023,
+                "ring_merge": 1.9949760437011719
+              }
+            ],
+            "transport": {
+              "bytes_sent": 253804544,
+              "bytes_recv": 254922752,
+              "phases": [
+                {
+                  "label": "pooled_qkv",
+                  "bytes_sent": 8888320,
+                  "bytes_recv": 7741440
+                },
+                {
+                  "label": "full_key",
+                  "bytes_sent": 122458112,
+                  "bytes_recv": 123590656
+                },
+                {
+                  "label": "full_value",
+                  "bytes_sent": 122458112,
+                  "bytes_recv": 123590656
+                }
+              ],
+              "peak_pending_receive_bytes": 254922752
+            },
+            "max_abs": 0.5,
+            "rel_l2": 0.00041518814396113157,
+            "mismatches": 0
+          }
+        ],
+        "max_rank_ms": [
+          41.19249794166535,
+          38.99414197076112,
+          41.87709791585803,
+          35.243113059550524,
+          35.050631035119295,
+          35.22802493534982,
+          35.09567689616233
+        ]
+      },
+      {
+        "mode": "early-fa2-tile-overlap",
+        "ranks": [
+          {
+            "rank": 0,
+            "local_tokens": 8621,
+            "wall_ms": [
+              42.45200101286173,
+              34.60226801689714,
+              37.194279953837395,
+              36.481054965406656,
+              37.4607490375638,
+              34.48547807056457,
+              34.50526297092438
+            ],
+            "event_ms": [
+              42.40742492675781,
+              34.56227111816406,
+              37.15526580810547,
+              36.441471099853516,
+              37.41600036621094,
+              34.4455680847168,
+              34.46623992919922
+            ],
+            "stages_ms": [
+              {
+                "ring_assembly": 0.9314879775047302,
+                "ring_pool": 1.8512639999389648,
+                "ring_early_key_post": 0.002015999983996153,
+                "ring_early_value_post": 0.002495999913662672,
+                "ring_pool_gather": 0.9215999841690063,
+                "ring_score_mask": 0.8992639780044556,
+                "ring_demand_sync": 0.003967999946326017,
+                "ring_workspace": 4.918399810791016,
+                "ring_fine_native": 9.011967897415161,
+                "ring_unpack": 1.8251519799232483,
+                "ring_fine_fa2": 1.9190080165863037,
+                "ring_kv_exchange": 9.039039611816406,
+                "ring_merge": 2.0032640397548676
+              },
+              {
+                "ring_assembly": 0.9416959881782532,
+                "ring_pool": 1.8534719944000244,
+                "ring_early_key_post": 0.0019199999514967203,
+                "ring_early_value_post": 0.001888000057078898,
+                "ring_pool_gather": 0.6912639737129211,
+                "ring_score_mask": 0.868287980556488,
+                "ring_demand_sync": 0.013952000066637993,
+                "ring_workspace": 4.850559949874878,
+                "ring_fine_native": 8.994271755218506,
+                "ring_unpack": 1.8006719946861267,
+                "ring_fine_fa2": 2.029088020324707,
+                "ring_kv_exchange": 9.100895881652832,
+                "ring_merge": 2.006880007684231
+              },
+              {
+                "ring_assembly": 0.9348480105400085,
+                "ring_pool": 1.8503680229187012,
+                "ring_early_key_post": 0.0018560000462457538,
+                "ring_early_value_post": 0.001888000057078898,
+                "ring_pool_gather": 0.7986239790916443,
+                "ring_score_mask": 0.9093120098114014,
+                "ring_demand_sync": 0.012640000320971012,
+                "ring_workspace": 4.953824043273926,
+                "ring_fine_native": 9.019039869308472,
+                "ring_unpack": 1.8300159573554993,
+                "ring_fine_fa2": 1.8508159518241882,
+                "ring_kv_exchange": 8.99846363067627,
+                "ring_merge": 1.9999679625034332
+              }
+            ],
+            "transport": {
+              "bytes_sent": 254922752,
+              "bytes_recv": 253804544,
+              "phases": [
+                {
+                  "label": "pooled_qkv",
+                  "bytes_sent": 7741440,
+                  "bytes_recv": 8888320
+                },
+                {
+                  "label": "full_key",
+                  "bytes_sent": 123590656,
+                  "bytes_recv": 122458112
+                },
+                {
+                  "label": "full_value",
+                  "bytes_sent": 123590656,
+                  "bytes_recv": 122458112
+                }
+              ],
+              "peak_pending_receive_bytes": 253804544
+            },
+            "max_abs": 0.5,
+            "rel_l2": 0.0005346302641555667,
+            "mismatches": 3
+          },
+          {
+            "rank": 1,
+            "local_tokens": 8542,
+            "wall_ms": [
+              43.851664988324046,
+              34.77837599348277,
+              37.36904403194785,
+              36.64171299897134,
+              37.72657399531454,
+              34.68088700901717,
+              34.695929964073
+            ],
+            "event_ms": [
+              43.80918502807617,
+              34.740257263183594,
+              37.3460807800293,
+              36.603904724121094,
+              37.7017936706543,
+              34.64169692993164,
+              34.65817642211914
+            ],
+            "stages_ms": [
+              {
+                "ring_assembly": 0.9266560077667236,
+                "ring_pool": 1.9772160053253174,
+                "ring_early_key_post": 0.002015999983996153,
+                "ring_early_value_post": 0.0019839999731630087,
+                "ring_pool_gather": 0.631712019443512,
+                "ring_score_mask": 0.8666239976882935,
+                "ring_demand_sync": 0.014879999682307243,
+                "ring_workspace": 4.969792127609253,
+                "ring_fine_native": 10.374399900436401,
+                "ring_unpack": 1.7728639841079712,
+                "ring_fine_fa2": 2.0704959630966187,
+                "ring_kv_exchange": 7.7599358558654785,
+                "ring_merge": 1.9742079675197601
+              },
+              {
+                "ring_assembly": 0.9196479916572571,
+                "ring_pool": 1.9795199632644653,
+                "ring_early_key_post": 0.0019839999731630087,
+                "ring_early_value_post": 0.0025279999244958162,
+                "ring_pool_gather": 0.6503999829292297,
+                "ring_score_mask": 0.8693439960479736,
+                "ring_demand_sync": 0.006912000011652708,
+                "ring_workspace": 4.968703985214233,
+                "ring_fine_native": 10.373408079147339,
+                "ring_unpack": 1.800927996635437,
+                "ring_fine_fa2": 2.1247679591178894,
+                "ring_kv_exchange": 7.723231792449951,
+                "ring_merge": 1.9870400503277779
+              },
+              {
+                "ring_assembly": 0.9211199879646301,
+                "ring_pool": 1.9756799936294556,
+                "ring_early_key_post": 0.0019839999731630087,
+                "ring_early_value_post": 0.002848000032827258,
+                "ring_pool_gather": 0.650272011756897,
+                "ring_score_mask": 0.9308159947395325,
+                "ring_demand_sync": 0.011136000044643879,
+                "ring_workspace": 5.067712068557739,
+                "ring_fine_native": 10.384032249450684,
+                "ring_unpack": 1.7772159576416016,
+                "ring_fine_fa2": 2.0801600217819214,
+                "ring_kv_exchange": 7.5851521492004395,
+                "ring_merge": 1.9802880510687828
+              }
+            ],
+            "transport": {
+              "bytes_sent": 253804544,
+              "bytes_recv": 254922752,
+              "phases": [
+                {
+                  "label": "pooled_qkv",
+                  "bytes_sent": 8888320,
+                  "bytes_recv": 7741440
+                },
+                {
+                  "label": "full_key",
+                  "bytes_sent": 122458112,
+                  "bytes_recv": 123590656
+                },
+                {
+                  "label": "full_value",
+                  "bytes_sent": 122458112,
+                  "bytes_recv": 123590656
+                }
+              ],
+              "peak_pending_receive_bytes": 254922752
+            },
+            "max_abs": 0.5,
+            "rel_l2": 0.00044173645437695086,
+            "mismatches": 0
+          }
+        ],
+        "max_rank_ms": [
+          43.851664988324046,
+          34.77837599348277,
+          37.36904403194785,
+          36.64171299897134,
+          37.72657399531454,
+          34.68088700901717,
+          34.695929964073
+        ]
+      }
+    ]
+  }
+]

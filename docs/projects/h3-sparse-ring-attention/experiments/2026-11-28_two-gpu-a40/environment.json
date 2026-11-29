@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-28",
+  "commit": "afaa0047da73502c06f5d6ae2857ca98f0e39e42",
+  "worktree_before_experiment": "",
+  "hardware": {
+    "gpus": 2,
+    "model": "NVIDIA A40",
+    "sm": "8.6",
+    "total_mib_per_gpu": 46068,
+    "topology": "SYS",
+    "driver": "595.112.07",
+    "cuda_peer_access": [
+      true,
+      true
+    ]
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "torch": "2.12.0+cu126",
+    "cuda": "12.6",
+    "nccl": [
+      2,
+      29,
+      3
+    ],
+    "triton": "3.7.0",
+    "flash_attention": "2.8.3",
+    "flashinfer": "0.7.5rc1",
+    "cutlass_overlay": "4.8.1",
+    "fastvideo_kernel": "0.3.5"
+  },
+  "preflight": "passed: BF16 Triton VSA tile64/sparsity0.9, edge padding, active gate, timer parity and cleanup",
+  "component_tests": 22,
+  "nccl_repetitions": 54,
+  "source_sha256": {
+    "fastvideo/attention/heterosp/__init__.py": "44bd5be9f1c8a921db3758ccdea9f0439c8ff8fa611fa87cceacaf8b774a00b8",
+    "fastvideo/attention/heterosp/analysis.py": "befc716cfabd8943520de1adac05aa7a375900b03ad2c4c356a21b05f712319d",
+    "fastvideo/attention/heterosp/balanced.py": "a6c24cd1217f9cc47e06b56fe9c9cab8f3514231d9d7c10a69efc1f91985e107",
+    "fastvideo/attention/heterosp/capture.py": "bbdcd0f86883bc937caf23068cb7416bddce0c781941505cccdf1ced770bf9f4",
+    "fastvideo/attention/heterosp/executor.py": "c81c2e263b11d9d8cd89d1c38d2b26bab4a80d918a8a13c5d0caa898365fe28e",
+    "fastvideo/attention/heterosp/layout.py": "370c01ef462b9a4dfaf3f8e9b88576b0cb3c6ee768da558afcec39fb71de6a60",
+    "fastvideo/attention/heterosp/offline.py": "91326cdae913d68f102b8dc6bbd67031c1afcea6a9f7fc68db80befe07c1e8a9",
+    "fastvideo/attention/heterosp/placement.py": "54cdeaf9df20456074f7ae7ef1987a3a8af742ff73062d637d48dd512e61a494",
+    "fastvideo/attention/heterosp/planned.py": "1f86468f75f8163a302dafdee319af1791f9c8209218d7481301523ea9bb520b",
+    "fastvideo/attention/heterosp/planner.py": "f3efc46d2b9711dd49dc63f57ac3aee093e2d50586f29100a3fbc48a5267d3e3",
+    "fastvideo/attention/heterosp/runtime.py": "1561b86503de6941b1d9561748db93049fa3638f4efa478ddf035be569513fe0",
+    "fastvideo/attention/heterosp/selective.py": "285b9551ef663dda6128ea0b84fa9a37dd34e93ade54aaa948bc103199c7eb32",
+    "fastvideo/attention/heterosp/sparse.py": "c8a58b16ea39ef0724ca725044a92346a2866dec08715f0241644ed31577e43f",
+    "fastvideo/attention/heterosp/sparse_kernel.py": "8e925c5d1b58f529fd8b099e15c21e53882e6746cafff6b97007d78fd9f3b909",
+    "fastvideo/attention/heterosp/transport.py": "11f8b92610e03a3f5a908a50a98182ddd333e0fd6335113d2f70619f0595fc93",
+    "fastvideo/models/dits/minimax_h3.py": "b1069e7e6de06a7dd380e212eb90735bd7faf2d07940bc43edee2bcb1096be59",
+    "fastvideo/attention/ring_attention.py": "a5792c26812112e2dea985baba5d76d46958407a48a3259dc65181f3c724ebe9"
+  },
+  "host_local_root": "/tmp/h3-sp-a40",
+  "host_local_artifacts": {
+    "ring-pytest.log": {
+      "bytes": 3557,
+      "sha256": "f498c63d58042b07c6699e64128da3ac70122912c1339f04a1a75bfb989a0ded"
+    },
+    "ring-overlay.log": {
+      "bytes": 21165,
+      "sha256": "02cb4a63fc9f7918637b4d60fa8fab15a967d8679c9f9680c3eaeee112777ab1"
+    },
+    "dense-ring-bf16.log": {
+      "bytes": 2971,
+      "sha256": "f94d6bdf45fb46b16eb6c759fe36441a953ce3cffa820d001ba70fc247bd4a1a"
+    },
+    "dense.pt": {
+      "bytes": 526781,
+      "sha256": "635735965926023be7ce7d4634a63b89b3a9d4eb1d5b45cc320a67a770f8c21d"
+    },
+    "component/tests.txt": {
+      "bytes": 3147,
+      "sha256": "8d7f3699048ecb9268c2c585d816db119e0de698951f120ede08d1ae0b3acf01"
+    },
+    "sparse-ulysses.log": {
+      "bytes": 6372,
+      "sha256": "d079ef9f4270cb1bc121ada1cdc068233437b1c5053344ba903e957cec008b67"
+    },
+    "sparse-ulysses-final.log": {
+      "bytes": 1959,
+      "sha256": "eeb2f810a5d578b9a8b64e923ea7323e14695729bba37847da9a7f0fef42e05f"
+    },
+    "sparse-ring-final.log": {
+      "bytes": 2845,
+      "sha256": "b292a8057637b05ab65d853098d62edeb748fd6fd98e75027eaa0dee4cea9a34"
+    },
+    "tiny-oracle.log": {
+      "bytes": 1475,
+      "sha256": "68590546df3e2126a51122a7498f11ba6116329c004146f458f05f618a3686f1"
+    },
+    "tiny-reference.pt": {
+      "bytes": 84893,
+      "sha256": "b57f1142ae518e5bd59e9f67f4ec88b1a6485b24db4ae4a369946b0420104a65"
+    },
+    "tiny-ulysses.log": {
+      "bytes": 2877,
+      "sha256": "8cfc368033915f5fc9104e24086308fcc868877738f983a861e4dafd87555ff7"
+    },
+    "tiny-ring.log": {
+      "bytes": 3160,
+      "sha256": "fb75e26d605ce3e5078b239f5f8cef325b7c1ab16b2b60b7742eb0be37feecd0"
+    }
+  }
+}
