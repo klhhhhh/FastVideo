@@ -47,6 +47,7 @@ class LayerwiseOffloadState:
         async_copy_stream: torch.cuda.Stream,
         device: torch.device,
         next_state: "LayerwiseOffloadState | None" = None,
+        pin_memory: bool = True,
     ) -> None:
         self.async_copy_stream = async_copy_stream
         self.next_state = next_state
@@ -54,6 +55,7 @@ class LayerwiseOffloadState:
         self.cpu_named_parameters: dict[str, torch.Tensor] = {}
         self.module_ref: nn.Module = None  # type: ignore
         self.device: torch.device = device
+        self.pin_memory = pin_memory
         self.cpu_arena: PinnedTensorArena | None = None
 
     def _will_offload(self, name: str) -> bool:
@@ -63,12 +65,16 @@ class LayerwiseOffloadState:
     def on_init(self, module: nn.Module):
         self.module_ref = module
         self.clear_cpu_storage()
-        self.cpu_arena = PinnedTensorArena(
-            (name, param) for name, param in _offload_tensors(module) if self._will_offload(name))
+        if self.pin_memory:
+            self.cpu_arena = PinnedTensorArena(
+                (name, param) for name, param in _offload_tensors(module) if self._will_offload(name))
         for name, param in _offload_tensors(self.module_ref):
             if self._will_offload(name):
-                host = self.cpu_arena.empty_like(name, param)
-                host.copy_(param.data.detach())
+                if self.cpu_arena is None:
+                    host = param.detach().to("cpu")
+                else:
+                    host = self.cpu_arena.empty_like(name, param)
+                    host.copy_(param.detach())
                 self.cpu_named_parameters[name] = host
                 param.data = _tensor_placeholder(param.data, self.device)
 
@@ -176,7 +182,8 @@ def enable_layerwise_offload(model: nn.Module,
                              is_replace: bool = False,
                              *,
                              resident_blocks: int | None = None,
-                             cyclic: bool = True):
+                             cyclic: bool = True,
+                             pin_memory: bool = True):
     if torch.cuda.is_available():
         device = torch.device("cuda", torch.cuda.current_device())
     else:
@@ -199,7 +206,7 @@ def enable_layerwise_offload(model: nn.Module,
             for idx, module_entry in enumerate(submodule):
                 if idx < resident:
                     continue
-                state = LayerwiseOffloadState(async_copy_stream=async_stream, device=device)
+                state = LayerwiseOffloadState(async_copy_stream=async_stream, device=device, pin_memory=pin_memory)
                 state_list.append(state)
                 hook_mgr = ModuleHookManager.get_from_or_default(module_entry)
                 hook = LayerwiseOffloadHook(state)

@@ -404,8 +404,8 @@ def maybe_load_fsdp_model(
     # devices. Discrete FSDP inference must stage the full source tensors on CPU
     # while each rank materializes its shard, or the full checkpoint and shards
     # peak together on the accelerator. Training keeps GPU-direct loading.
-    # A packed NVFP4 export is always staged on CPU.
-    load_weights_to_cpu = _should_stage_transformer_weights_on_cpu(
+    # CPU-resident layerwise loads and packed NVFP4 exports also stage on CPU.
+    load_weights_to_cpu = device.type == "cpu" or _should_stage_transformer_weights_on_cpu(
         cpu_offload=cpu_offload,
         fsdp_inference=fsdp_inference,
         has_unified_memory=has_unified_memory,
