@@ -700,7 +700,7 @@ def _attn_bwd_dq_kernel(
 
 
 # ──────────────────────────── SPARSE ADDITION BEGIN ───────────────────────────
-def triton_block_sparse_attn_forward(q, k, v, q2k_index, q2k_num, variable_block_sizes):
+def triton_block_sparse_attn_forward(q, k, v, q2k_index, q2k_num, variable_block_sizes, *, output_dtype=None):
     B, H, Tq, D = q.shape
     Tkv = k.shape[2]
     sm_scale = 1.0 / math.sqrt(D)
@@ -712,7 +712,7 @@ def triton_block_sparse_attn_forward(q, k, v, q2k_index, q2k_num, variable_block
     assert variable_block_sizes.numel() == Tkv // 64, (
         f"shape mismatch, variable_block_sizes must have length {Tkv // 64}, "
         f"got {variable_block_sizes.numel()}")
-    o = torch.empty_like(q)
+    o = torch.empty_like(q, dtype=output_dtype)
     M = torch.empty((B, H, Tq), dtype=torch.float32, device=q.device)
 
     grid = lambda _: (triton.cdiv(Tq, 64), B * H, 1)
@@ -750,6 +750,11 @@ def triton_block_sparse_attn_forward(q, k, v, q2k_index, q2k_num, variable_block
                            STAGE=3)
 
     return o, M
+
+
+def triton_block_sparse_attn_forward_fp32(q, k, v, q2k_index, q2k_num, variable_block_sizes):
+    """Keep the normalized partial in FP32 for forward-only split-KV merging."""
+    return triton_block_sparse_attn_forward(q, k, v, q2k_index, q2k_num, variable_block_sizes, output_dtype=torch.float32)
 
 
 def triton_block_sparse_attn_backward(do, q, k, v, o, M, q2k_index, q2k_num, k2q_index, k2q_num, variable_block_sizes):

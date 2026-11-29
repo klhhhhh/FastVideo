@@ -66,9 +66,16 @@ Use `git log --oneline -- <report>` to locate each stage commit. Source and test
 names describe functionality; stage names are restricted to planning/commit
 records. Later reports explicitly identify follow-up fixes to earlier stages.
 
+The A40 follow-ups are recorded in [pageable checkpoint capture](reports/pageable-checkpoint-capture.md)
+and [indexed Ring optimization](reports/indexed-ring-optimization.md).
+
 ## Hardware acceptance
 
-This host exposes one GB10. Real four/eight-GPU measurements and full-checkpoint
-validation remain pending unless separately recorded. Simulator timings are never
-reported as distributed performance. No stage is research-accepted solely because
-its implementation tests pass.
+The initial component validation used one GB10. A later [two-A40 run](experiments/2026-11-28_two-gpu-a40/README.md)
+validated real NCCL transport and H3 output parity on synthetic inputs. The
+[optimization results](optimization-results.md) collect trained-checkpoint
+evidence from two A40s, including real denoising, attention replay, generation
+quality controls, and offline demand. Real four/eight-GPU transport and
+full-model residency measurements remain pending. Simulator timings are never
+reported as distributed performance. No stage is research-accepted solely
+because its implementation tests pass.

@@ -1,0 +1,186 @@
+{
+  "checkpoint": "FastVideo/FastVideo-FastH3-4-step-Preview-v1-VSA-DataFree",
+  "revision": "5ea076f35b84da4c3c82217112fa733d8eea2ae1",
+  "hardware": "2 \u00d7 NVIDIA A40, SM 8.6, SYS topology",
+  "host_local_root": "/tmp/h3-optimization",
+  "host_local_artifacts": {
+    "forward-study/profile.log": {
+      "bytes": 1140503,
+      "sha256": "ea03673aa8305113b1e0133ed4f6140689c6775c99298cb07a9cdec283554a73"
+    },
+    "forward-study/timeline-rank0.jsonl": {
+      "bytes": 275183,
+      "sha256": "cd1a1b65c81288ce898db5c3b3f1d5ef2d4ad9a2d439bbb19ffd7a571676d7c3"
+    },
+    "forward-study/timeline-rank1.jsonl": {
+      "bytes": 275081,
+      "sha256": "c4171b0eaf274ea20f495a7c1f5468637f0aa167de206163fe962923f80e2990"
+    },
+    "forward-study/summary.json": {
+      "bytes": 87619,
+      "sha256": "a2585a1c4fa20b0aac200334ba3eb7a1d4da14a034a6665154a3943ae6763742"
+    },
+    "forward-study/offline-demand.json": {
+      "bytes": 7664,
+      "sha256": "ec26853e09552caf4c384a4906f20b67e4178ac7a566d25fe9166251b50f0662"
+    },
+    "forward-study/replay-step_000_layer_000.json": {
+      "bytes": 22876,
+      "sha256": "e5a1dd9dc514e35ecf486e52cb2094c8f417864e800bfd39ee3ac5cec55158e4"
+    },
+    "forward-study/replay-step_002_layer_025.json": {
+      "bytes": 22885,
+      "sha256": "ecf111cdba4dcae5a1c1623f221f9551e0b91bb590dae0dcfd27c5299b85e599"
+    },
+    "forward-study/pcie-control.json": {
+      "bytes": 13761,
+      "sha256": "3d99426074d0053f9495cf09801fa2f02038adab5a6fe8e653cded06667ea344"
+    },
+    "forward-study/pcie-control.log": {
+      "bytes": 13527,
+      "sha256": "aebcdea4258e042926a068871c72fb534db3f074d9099846dfcf88e3655c3fdb"
+    },
+    "forward-study/fp32-unit.log": {
+      "bytes": 982,
+      "sha256": "0c47c9fc8ebb91480102a5f54ef2c3693f9e49d07ad2a8e9809207fce4c7b42f"
+    },
+    "forward-study/quality-single.log": {
+      "bytes": 35901,
+      "sha256": "ee3e3adb68628d33437fb99602b0fc0630150a7e4245312c1eeee54492a49f99"
+    },
+    "forward-study/quality-overlap.log": {
+      "bytes": 39077,
+      "sha256": "dd9d07117a5ad01ff1a9e17070b89d6b8646a3df757086082abeb5719bf10d54"
+    },
+    "forward-study/quality-encode.log": {
+      "bytes": 17464,
+      "sha256": "6b2302fe1c675356dc51c745887c8afb2aeb67cd1f248b906ac376aeb7a85adf"
+    },
+    "forward-study/analyze_demand.py": {
+      "bytes": 3128,
+      "sha256": "7dddca0b53815506a406db43a6f3597c4746f1e80ace7296248b535b9f12557a"
+    },
+    "forward-study/pcie_control.py": {
+      "bytes": 3772,
+      "sha256": "b3aa93ac6f404db5af90667052b2bb5b5e2c6d230c3dfa18a6a1184dfde1a329"
+    },
+    "forward-study/quality.py": {
+      "bytes": 5573,
+      "sha256": "5675fbc35a3bdf6efbcfa67e657a05fac3695a7560e6bac5d95f2f01a75ef649"
+    },
+    "forward-study/quality_metrics.py": {
+      "bytes": 3570,
+      "sha256": "de3d63da87bb45739571398ff9326203bcd859f59b4750f666609c2fde2f49e3"
+    },
+    "forward-study/offload-balanced-0.mp4": {
+      "bytes": 2795928,
+      "sha256": "ad70f976856343cd15f9201df6483402b46f47c1d544d6c1fb63cbe0387ed579"
+    },
+    "forward-study/offload-balanced-1.mp4": {
+      "bytes": 2795928,
+      "sha256": "ad70f976856343cd15f9201df6483402b46f47c1d544d6c1fb63cbe0387ed579"
+    },
+    "forward-study/offload-naive-0.mp4": {
+      "bytes": 2795928,
+      "sha256": "ad70f976856343cd15f9201df6483402b46f47c1d544d6c1fb63cbe0387ed579"
+    },
+    "forward-study/offload-naive-1.mp4": {
+      "bytes": 2795928,
+      "sha256": "ad70f976856343cd15f9201df6483402b46f47c1d544d6c1fb63cbe0387ed579"
+    },
+    "forward-study/resident-balanced-0.mp4": {
+      "bytes": 8729405,
+      "sha256": "5b5bbc4cb01c77d57a15bd8aa86fe15a02c6a555a9dfed9d05b6ce0acbbec673"
+    },
+    "forward-study/resident-balanced-1.mp4": {
+      "bytes": 8729405,
+      "sha256": "5b5bbc4cb01c77d57a15bd8aa86fe15a02c6a555a9dfed9d05b6ce0acbbec673"
+    },
+    "forward-study/resident-balanced-2.mp4": {
+      "bytes": 8729405,
+      "sha256": "5b5bbc4cb01c77d57a15bd8aa86fe15a02c6a555a9dfed9d05b6ce0acbbec673"
+    },
+    "forward-study/resident-balanced-3.mp4": {
+      "bytes": 8729405,
+      "sha256": "5b5bbc4cb01c77d57a15bd8aa86fe15a02c6a555a9dfed9d05b6ce0acbbec673"
+    },
+    "forward-study/resident-naive-0.mp4": {
+      "bytes": 8729405,
+      "sha256": "5b5bbc4cb01c77d57a15bd8aa86fe15a02c6a555a9dfed9d05b6ce0acbbec673"
+    },
+    "forward-study/resident-naive-1.mp4": {
+      "bytes": 8729405,
+      "sha256": "5b5bbc4cb01c77d57a15bd8aa86fe15a02c6a555a9dfed9d05b6ce0acbbec673"
+    },
+    "forward-study/resident-naive-2.mp4": {
+      "bytes": 8729405,
+      "sha256": "5b5bbc4cb01c77d57a15bd8aa86fe15a02c6a555a9dfed9d05b6ce0acbbec673"
+    },
+    "forward-study/resident-naive-3.mp4": {
+      "bytes": 8729405,
+      "sha256": "5b5bbc4cb01c77d57a15bd8aa86fe15a02c6a555a9dfed9d05b6ce0acbbec673"
+    },
+    "forward-study/quality/ceramics-1000-overlap.mp4": {
+      "bytes": 1217564,
+      "sha256": "3f88f91ce324e8e5a12ab68542205ad3da59c3315110f19de696d3cfe70199f4"
+    },
+    "forward-study/quality/ceramics-1000-single.mp4": {
+      "bytes": 1248828,
+      "sha256": "555ded91de8d799d166692e0e482d561c4b122dab9cf270890eb9e3d2b52e440"
+    },
+    "forward-study/quality/ceramics-1001-overlap.mp4": {
+      "bytes": 1286179,
+      "sha256": "f47e146aa4034a6844435a0543d273068030f8534ea69352ae3759f9176792b8"
+    },
+    "forward-study/quality/ceramics-1001-single.mp4": {
+      "bytes": 1279380,
+      "sha256": "248e53cefd92b57e6988d5022f033557a1b40aebc4bca4307be677b1b4219331"
+    },
+    "forward-study/quality/harbor-1000-overlap.mp4": {
+      "bytes": 1763367,
+      "sha256": "a39f3c4cc4d2b3d1b0db077d0ddebce81e65976972684b5e5af8e7b349a22dea"
+    },
+    "forward-study/quality/harbor-1000-single.mp4": {
+      "bytes": 1766821,
+      "sha256": "846d4f9214bc022aedb9f381a82227370dec6cd4c33d54650e77e97286e54c23"
+    },
+    "forward-study/quality/harbor-1001-overlap.mp4": {
+      "bytes": 1721355,
+      "sha256": "18b1a4389ef5aa3c20c507042cea8ec2453cf32853da22de246a5f181cf5f4fc"
+    },
+    "forward-study/quality/harbor-1001-single.mp4": {
+      "bytes": 1640409,
+      "sha256": "b88c6262bc0243f5655f63769defd9df2fa58ece35bd48516cb40bb69b711240"
+    },
+    "video-parity/conditioning.pt": {
+      "bytes": 1775693,
+      "sha256": "e010a92be8b6e563bc33608fd9a8341b82caba0467806839d1c12d736cb552af"
+    },
+    "forward-study/quality/ceramics.pt": {
+      "bytes": 1488557,
+      "sha256": "0116243a9eba056a74480ce8d68e1c19043b29544377e9693c9de3b206a24096"
+    }
+  },
+  "source": {
+    "scripts/analysis/heterosp/benchmark_attention.py": {
+      "bytes": 11061,
+      "sha256": "5febe6877cb1984bac6fdb2c3965936e3c8a3bb5d42bf2350fd6fc1b4491a851"
+    },
+    "scripts/analysis/heterosp/profile_forward.py": {
+      "bytes": 9371,
+      "sha256": "43e7bc7cf5e253f7d57d502eedc8aa023bb5a2ccfdd3a056ec998ef780f81c41"
+    },
+    "scripts/analysis/heterosp/summarize_forward.py": {
+      "bytes": 6880,
+      "sha256": "e892691dac39b255cd16206e7b2937902c92281294101370eb49a43ac7495fa2"
+    },
+    "fastvideo/attention/heterosp/native.py": {
+      "bytes": 12605,
+      "sha256": "f294c816495b5990df5c82245c432ab5343913832a89d2e812438d406c10bfe1"
+    },
+    "fastvideo-kernel/python/fastvideo_kernel/triton_kernels/block_sparse_attn_triton.py": {
+      "bytes": 26342,
+      "sha256": "068d941827e984d16bb0cd894b5d75d0025ede968f4eb432aed533a8f237785e"
+    }
+  }
+}

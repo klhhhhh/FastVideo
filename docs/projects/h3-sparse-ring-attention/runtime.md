@@ -52,9 +52,10 @@ python scripts/benchmarks/h3_baseline/run_heterosp.py \
 ```
 
 The wrapper uses the official example's model, sampling, warmup and video-saving
-helpers. Repeat with three prompts; keep prompt, seed and all sampling parameters
-identical across baselines. Use a separate output directory for each run. A
-full-checkpoint run has not been performed on the current development host.
+helpers. Repeat with three prompts and keep prompt, seed and sampling parameters
+identical across baselines. Use a separate output directory for each run. The
+two-A40 full-checkpoint experiments reused recorded conditioning under the host
+memory limit. [Experiment](experiments/2026-11-28_native-fine-a40/README.md)
 
 | `variant` | Execution |
 | --- | --- |
@@ -99,6 +100,37 @@ must be readable with identical contents by every worker.
 
 ## Replay, profiling and evidence
 
+For BF16, tile-64, two-rank inference, the non-planned variants default to the
+indexed Triton block-sparse kernel on rectangular workspaces. Set
+`"native_fine": false` to exercise the scan kernel in the current checkout.
+The `naive` variant still sends full KV. For balanced layouts without an offline
+artifact, `"tile_aligned_prefix": true` assigns whole prefix tiles by valid token
+count and removes per-layer ownership exchanges. With `"full_kv": true`,
+`balanced` uses one combined KV exchange and native call. `direct` uses that
+route only when both directions need all remote video tiles. The default
+prefix split-KV route uses FA2 for prefix queries.
+
+Capture from the trained checkpoint and replay captured BF16 QKV on two GPUs
+with the same exact mask:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 FASTVIDEO_H3_ENCODER_LAYERWISE=1 FASTVIDEO_VSA_TRITON=1 \
+  python scripts/analysis/heterosp/capture_masks.py --layerwise-offload \
+  --model /data/FastH3 --prompts /data/prompts.json --output /data/h3-capture \
+  --height 512 --width 896 --num-frames 124 --dump-layers 0 25
+CUDA_VISIBLE_DEVICES=0,1 FASTVIDEO_VSA_TRITON=1 \
+  torchrun --standalone --nproc-per-node=2 scripts/analysis/heterosp/benchmark_attention.py \
+  --capture /data/h3-capture/prompt_000/masks/step_000_layer_000.npz \
+  --output /data/h3-attention.json --modes scan-naive naive balanced full-tile-balanced overlap
+```
+
+This benchmark uses one rank per GPU and reports the maximum rank's wall time.
+The timed pass leaves hashing and CUDA-event stage profiling disabled. A
+separate pass checks the mask hash and records the stage timings. The single-GPU
+reference times the fine kernel on the already-tiled captured tensors. The
+capture format stores QKV without gate or projection inputs. Overlap replay
+uses precomputed V. The measurements describe attention replay.
+
 ```bash
 python scripts/analysis/heterosp/replay_attention.py \
   --mask /data/h3-captures/prompt_p5/masks/step_000_layer_000.npz \
@@ -132,6 +164,57 @@ receive allocation is not total CUDA peak memory. Use existing H3 NVTX stage
 ranges and Nsight on real peer execution to measure exposed communication.
 For overlap/planned runs the `attention` span contains deferred `v_gate_proj`;
 these nested spans are not disjoint timings.
+
+To profile all 50 DiT blocks under pageable offload and compare a control with
+the first 10 trained blocks resident, reuse the real checkpoint and a recorded
+conditioning file containing `prompt`, `embeds` and `tags`:
+
+```bash
+torchrun --standalone --nproc-per-node=2 scripts/analysis/heterosp/profile_forward.py \
+  --model /data/FastH3 --conditioning /data/conditioning.pt \
+  --output /data/h3-forward > /data/h3-forward/profile.log 2>&1
+python scripts/analysis/heterosp/summarize_forward.py /data/h3-forward \
+  --output /data/h3-forward/summary.json
+```
+
+Create `/data/h3-forward` before redirecting the log. The summary reports
+per-rank attention, KV exchange, pageable weight prefetch, ready wait and
+intersecting event windows. An intersection locates concurrent windows. The
+timing of each window also includes host submission and stream dependencies.
+Resident-block timings characterize the truncated model on the same input.
+
+For an FP32 partial comparison, use a kernel build containing
+`triton_block_sparse_attn_forward_fp32` and pass `--modes full-tile-balanced
+bf16-tile-overlap tile-overlap --report-tolerance` to `benchmark_attention.py`.
+Mask mismatches and nonfinite outputs still fail the replay. The FA2 prefix
+path stores its kernel output in the query dtype before merging.
+
+The two-rank native `overlap` variant accepts `"early_kv": true` with
+`"tile_aligned_prefix": true`. It posts full K/V before scoring completes
+and uses local and remote indexed partials. In this mode, `"full_kv": true`
+uses one indexed workspace after both transfers. For a separate FA2 prefix
+split without a prefix exchange, set `"early_kv_split_prefix": true` and
+leave `full_kv` disabled. These are experimental options. The existing
+FP32 Overlap path was faster than the initial early paths in the resident
+forward comparison. [Transport study](experiments/2026-11-28_early-kv-a40/README.md)
+
+To compare the transport variants with real projections and resident blocks:
+
+```bash
+mkdir -p /data/h3-resident
+torchrun --standalone --nproc-per-node=2 scripts/analysis/heterosp/profile_forward.py \
+  --model /data/FastH3 --conditioning /data/conditioning.pt \
+  --output /data/h3-resident --resident-only --denoise-only --resident-repeats 4 \
+  --variants balanced split-prefix overlap early-kv early-full-kv early-kv-fa2 \
+  > /data/h3-resident/profile.log 2>&1
+python scripts/analysis/heterosp/summarize_forward.py /data/h3-resident \
+  --output /data/h3-resident/summary.json
+```
+
+Run `compare_kv_payloads.py --captures` on saved Q/K/V mask records to
+compare grouped BF16 and scaled FP8 logical payloads and attention error.
+Run `summarize_video_demand.py` on a complete prompt capture to compare
+offline video-only demand across rank counts and head groups.
 
 All current acceptance gaps are listed in the
 [joint placement report](reports/joint-placement.md). Implementation tests do

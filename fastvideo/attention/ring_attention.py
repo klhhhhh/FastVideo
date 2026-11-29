@@ -290,10 +290,16 @@ class H3SparseRingAttention(torch.nn.Module):
         self.token_owner = None
         self.variant = "naive"
         self.runtime = None
+        self.layout = None
+        self.check_mask = False
+        self.native_fine = True
+        self.full_kv = False
 
     @torch.compiler.disable
     def forward(self, q, k, v, original_seq_len=None, freqs_cis=None, gate_compress=None, projector=None):
+        from fastvideo.attention.heterosp.layout import LayoutCache
         from fastvideo.attention.heterosp.sparse import vsa_program
+        from fastvideo.models.dits.minimax_h3_vsa_fp4 import STAGES
         from fastvideo.attention.heterosp.transport import run_nccl
         from fastvideo.forward_context import get_forward_context
         if self.training or (torch.is_grad_enabled() and any(x is not None and x.requires_grad for x in (q, k, v))):
@@ -304,10 +310,16 @@ class H3SparseRingAttention(torch.nn.Module):
         group = get_ring_group()
         if group is None:
             raise RuntimeError('Ring group is not initialized')
-        owner = self.token_owner
-        if owner is None:
-            owner = torch.arange(original_seq_len, device=q.device) // q.shape[1]
-        length = int((owner == group.rank_in_group).sum())
+        layout = self.layout
+        if (layout is None or layout.meta is not meta or layout.rank != group.rank_in_group
+                or layout.ranks != group.world_size
+                or (self.token_owner is not None and layout.token_owner is not self.token_owner)):
+            owner = self.token_owner
+            if owner is None:
+                owner = torch.arange(original_seq_len, device=q.device) // q.shape[1]
+            layout = self.layout = LayoutCache(meta, owner, group.rank_in_group, group.world_size)
+        owner = layout.token_owner
+        length = layout.length
         gate = gate_compress[:, :length] if gate_compress is not None else None
 
         def local_projector():
@@ -315,22 +327,30 @@ class H3SparseRingAttention(torch.nn.Module):
             return value[:, :length], projected_gate[:, :length] if projected_gate is not None else None
 
         diagnostics: dict = {}
-        program = vsa_program(q[:, :length],
-                              k[:, :length],
-                              v[:, :length] if v is not None else None,
-                              gate,
-                              meta,
-                              group.rank_in_group,
-                              owner,
-                              group.world_size,
-                              self.attn_impl.layer_idx,
-                              variant=self.variant,
-                              projector=local_projector if projector is not None else None,
-                              runtime=self.runtime,
-                              diagnostics=diagnostics)
+        program = vsa_program(
+            q[:, :length],
+            k[:, :length],
+            v[:, :length] if v is not None else None,
+            gate,
+            meta,
+            group.rank_in_group,
+            owner,
+            group.world_size,
+            self.attn_impl.layer_idx,
+            variant=self.variant,
+            projector=local_projector if projector is not None else None,
+            runtime=self.runtime,
+            diagnostics=diagnostics,
+            layout=layout,
+            check_mask=self.check_mask,
+            native_fine=self.native_fine if self.runtime is None else self.runtime.options.native_fine,
+            full_kv=self.full_kv if self.runtime is None else self.runtime.options.full_kv,
+            span=STAGES.span)
         self.last_stats = dict(bytes_sent=0, bytes_recv=0)
         output = run_nccl(program, group.device_group, self.last_stats)
         self.last_stats.update(diagnostics)
+        if length == q.shape[1]:
+            return output, None
         result = torch.zeros_like(q)
         result[:, :length] = output
         return result, None

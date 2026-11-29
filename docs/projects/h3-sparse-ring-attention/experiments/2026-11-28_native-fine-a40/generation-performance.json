@@ -1,0 +1,234 @@
+{
+  "checkpoint_revision": "5ea076f35b84da4c3c82217112fa733d8eea2ae1",
+  "device": "2 \u00d7 NVIDIA A40",
+  "prompt_file": "prompt.json",
+  "seed": 1000,
+  "height": 512,
+  "width": 896,
+  "frames": 124,
+  "denoising_forwards": 4,
+  "scope": "Cached conditioning through MP4, with pageable DiT offload and serial VAE decode",
+  "samples": [
+    {
+      "sample": 0,
+      "variant": "naive",
+      "warmup": true,
+      "ranks": [
+        {
+          "elapsed_s": 91.506432374008,
+          "denoise_s": 65.65099839796312
+        },
+        {
+          "elapsed_s": 65.9531393799698,
+          "denoise_s": 65.65028651198372
+        }
+      ],
+      "output": "generation-performance/00-naive.mp4",
+      "max_rank": {
+        "denoise_s": 65.65099839796312,
+        "elapsed_s": 91.506432374008
+      }
+    },
+    {
+      "sample": 1,
+      "variant": "balanced",
+      "warmup": true,
+      "ranks": [
+        {
+          "elapsed_s": 72.69173066096846,
+          "denoise_s": 50.2511117819231
+        },
+        {
+          "elapsed_s": 50.28627635596786,
+          "denoise_s": 50.2507410569815
+        }
+      ],
+      "output": "generation-performance/01-balanced.mp4",
+      "max_rank": {
+        "denoise_s": 50.2511117819231,
+        "elapsed_s": 72.69173066096846
+      }
+    },
+    {
+      "sample": 2,
+      "variant": "balanced",
+      "warmup": false,
+      "ranks": [
+        {
+          "elapsed_s": 53.67708482698072,
+          "denoise_s": 32.95825398201123
+        },
+        {
+          "elapsed_s": 33.01664605201222,
+          "denoise_s": 32.957542163087055
+        }
+      ],
+      "output": "generation-performance/02-balanced.mp4",
+      "max_rank": {
+        "denoise_s": 32.95825398201123,
+        "elapsed_s": 53.67708482698072
+      }
+    },
+    {
+      "sample": 3,
+      "variant": "naive",
+      "warmup": false,
+      "ranks": [
+        {
+          "elapsed_s": 50.65204613702372,
+          "denoise_s": 30.652282124967314
+        },
+        {
+          "elapsed_s": 30.683173796045594,
+          "denoise_s": 30.649962943978608
+        }
+      ],
+      "output": "generation-performance/03-naive.mp4",
+      "max_rank": {
+        "denoise_s": 30.652282124967314,
+        "elapsed_s": 50.65204613702372
+      }
+    },
+    {
+      "sample": 4,
+      "variant": "naive",
+      "warmup": false,
+      "ranks": [
+        {
+          "elapsed_s": 51.33797508501448,
+          "denoise_s": 30.55162853805814
+        },
+        {
+          "elapsed_s": 30.5899397470057,
+          "denoise_s": 30.552933374070562
+        }
+      ],
+      "output": "generation-performance/04-naive.mp4",
+      "max_rank": {
+        "denoise_s": 30.552933374070562,
+        "elapsed_s": 51.33797508501448
+      }
+    },
+    {
+      "sample": 5,
+      "variant": "balanced",
+      "warmup": false,
+      "ranks": [
+        {
+          "elapsed_s": 50.5806702170521,
+          "denoise_s": 31.620066881994717
+        },
+        {
+          "elapsed_s": 31.664618526934646,
+          "denoise_s": 31.621946544968523
+        }
+      ],
+      "output": "generation-performance/05-balanced.mp4",
+      "max_rank": {
+        "denoise_s": 31.621946544968523,
+        "elapsed_s": 50.5806702170521
+      }
+    },
+    {
+      "sample": 6,
+      "variant": "balanced",
+      "warmup": false,
+      "ranks": [
+        {
+          "elapsed_s": 49.817055401043035,
+          "denoise_s": 30.818789753015153
+        },
+        {
+          "elapsed_s": 30.850111244013533,
+          "denoise_s": 30.81886467000004
+        }
+      ],
+      "output": "generation-performance/06-balanced.mp4",
+      "max_rank": {
+        "denoise_s": 30.81886467000004,
+        "elapsed_s": 49.817055401043035
+      }
+    },
+    {
+      "sample": 7,
+      "variant": "naive",
+      "warmup": false,
+      "ranks": [
+        {
+          "elapsed_s": 50.2642133369809,
+          "denoise_s": 31.332677653059363
+        },
+        {
+          "elapsed_s": 31.36804683599621,
+          "denoise_s": 31.33391063893214
+        }
+      ],
+      "output": "generation-performance/07-naive.mp4",
+      "max_rank": {
+        "denoise_s": 31.33391063893214,
+        "elapsed_s": 50.2642133369809
+      }
+    }
+  ],
+  "median_seconds": {
+    "naive": {
+      "denoise_s": 30.652282124967314,
+      "elapsed_s": 50.65204613702372
+    },
+    "balanced": {
+      "denoise_s": 31.621946544968523,
+      "elapsed_s": 50.5806702170521
+    }
+  },
+  "relative_latency_reduction": {
+    "denoise_s": -0.03163433039171282,
+    "elapsed_s": 0.001409141888928378
+  },
+  "host_local_root": "/tmp/h3-optimization",
+  "host_local_artifacts": {
+    "generation-performance/benchmark.log": {
+      "bytes": 64805,
+      "sha256": "e3d4385f210973bf39aee17f0bbdf253c92b1ac958ccebffd9c925bd1f5c6043"
+    },
+    "generation-performance/samples.jsonl": {
+      "bytes": 2138,
+      "sha256": "2f4ee7079f519b84755b4e60ce32c40dc49104705ffa7f3ccba13b9443b7cfde"
+    },
+    "video-parity/benchmark_generation.py": {
+      "bytes": 5605,
+      "sha256": "849cbd72db93e33d58c393c7b44e49abeec6d867bc5baf02f1b2617773523feb"
+    },
+    "generation-performance/00-naive.mp4": {
+      "bytes": 2795928,
+      "sha256": "ad70f976856343cd15f9201df6483402b46f47c1d544d6c1fb63cbe0387ed579"
+    },
+    "generation-performance/01-balanced.mp4": {
+      "bytes": 2795928,
+      "sha256": "ad70f976856343cd15f9201df6483402b46f47c1d544d6c1fb63cbe0387ed579"
+    },
+    "generation-performance/02-balanced.mp4": {
+      "bytes": 2795928,
+      "sha256": "ad70f976856343cd15f9201df6483402b46f47c1d544d6c1fb63cbe0387ed579"
+    },
+    "generation-performance/03-naive.mp4": {
+      "bytes": 2795928,
+      "sha256": "ad70f976856343cd15f9201df6483402b46f47c1d544d6c1fb63cbe0387ed579"
+    },
+    "generation-performance/04-naive.mp4": {
+      "bytes": 2795928,
+      "sha256": "ad70f976856343cd15f9201df6483402b46f47c1d544d6c1fb63cbe0387ed579"
+    },
+    "generation-performance/05-balanced.mp4": {
+      "bytes": 2795928,
+      "sha256": "ad70f976856343cd15f9201df6483402b46f47c1d544d6c1fb63cbe0387ed579"
+    },
+    "generation-performance/06-balanced.mp4": {
+      "bytes": 2795928,
+      "sha256": "ad70f976856343cd15f9201df6483402b46f47c1d544d6c1fb63cbe0387ed579"
+    },
+    "generation-performance/07-naive.mp4": {
+      "bytes": 2795928,
+      "sha256": "ad70f976856343cd15f9201df6483402b46f47c1d544d6c1fb63cbe0387ed579"
+    }
+  }
+}

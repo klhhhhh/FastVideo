@@ -1,0 +1,4441 @@
+{
+  "difference_sign": "Balanced minus indexed Naive",
+  "original_warmed_generation_pairs": [
+    {
+      "naive_sample": 3,
+      "balanced_sample": 2,
+      "denoising_delta_s": 2.305933420895599,
+      "video_decoding_delta_s": 0.7070937260286883,
+      "audio_decoding_delta_s": -0.005233217030763626,
+      "other_delta_s": 0.01724476006347686,
+      "generation_delta_s": 3.0250386899570003
+    },
+    {
+      "naive_sample": 4,
+      "balanced_sample": 5,
+      "denoising_delta_s": 1.0684073120355606,
+      "video_decoding_delta_s": -1.8368289970094338,
+      "audio_decoding_delta_s": 0.053539339918643236,
+      "other_delta_s": -0.04242252290714532,
+      "generation_delta_s": -0.7573048679623753
+    },
+    {
+      "naive_sample": 7,
+      "balanced_sample": 6,
+      "denoising_delta_s": -0.5138992670690641,
+      "video_decoding_delta_s": 0.0008211679523810744,
+      "audio_decoding_delta_s": 0.06980048702098429,
+      "other_delta_s": -0.0038803238421678543,
+      "generation_delta_s": -0.44715793593786657
+    }
+  ],
+  "original_rank_stage_profiles": {
+    "offload-balanced": [
+      {
+        "rank": 0,
+        "stage": {
+          "block_total": {
+            "median_ms": 152.23766326904297,
+            "sum_ms": 38313.67990112305,
+            "maximum": {
+              "ms": 365.07684326171875,
+              "step": 0,
+              "layer": 4
+            }
+          },
+          "attention": {
+            "median_ms": 50.73513603210449,
+            "sum_ms": 9934.939723968506,
+            "maximum": {
+              "ms": 51.80473709106445,
+              "step": 2,
+              "layer": 23
+            }
+          },
+          "ring_assembly": {
+            "median_ms": 1.3608959913253784,
+            "sum_ms": 271.65296041965485,
+            "maximum": {
+              "ms": 1.3746240139007568,
+              "step": 1,
+              "layer": 33
+            }
+          },
+          "ring_restore": {
+            "median_ms": 0.0,
+            "sum_ms": 0.0,
+            "maximum": {
+              "ms": 0.0,
+              "step": 3,
+              "layer": 49
+            }
+          },
+          "ring_pool_gather": {
+            "median_ms": 1.4798400402069092,
+            "sum_ms": 301.71686470508575,
+            "maximum": {
+              "ms": 2.505280017852783,
+              "step": 2,
+              "layer": 23
+            }
+          },
+          "ring_kv_exchange": {
+            "median_ms": 25.224160194396973,
+            "sum_ms": 4845.78630065918,
+            "maximum": {
+              "ms": 25.920991897583008,
+              "step": 2,
+              "layer": 38
+            }
+          },
+          "ring_workspace": {
+            "median_ms": 4.010240077972412,
+            "sum_ms": 800.7770528793335,
+            "maximum": {
+              "ms": 4.044288158416748,
+              "step": 1,
+              "layer": 43
+            }
+          },
+          "ring_fine_native": {
+            "median_ms": 12.833152294158936,
+            "sum_ms": 2567.14608001709,
+            "maximum": {
+              "ms": 13.044896125793457,
+              "step": 1,
+              "layer": 5
+            }
+          },
+          "qkv_proj": {
+            "median_ms": 15.66593599319458,
+            "sum_ms": 3132.023331642151,
+            "maximum": {
+              "ms": 17.35308837890625,
+              "step": 1,
+              "layer": 14
+            }
+          },
+          "feed_forward": {
+            "median_ms": 33.490718841552734,
+            "sum_ms": 6695.6708335876465,
+            "maximum": {
+              "ms": 34.2531852722168,
+              "step": 3,
+              "layer": 27
+            }
+          },
+          "out_proj": {
+            "median_ms": 5.025392055511475,
+            "sum_ms": 1005.1201610565186,
+            "maximum": {
+              "ms": 5.057983875274658,
+              "step": 1,
+              "layer": 35
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "stage": {
+          "block_total": {
+            "median_ms": 152.33273315429688,
+            "sum_ms": 38319.497009277344,
+            "maximum": {
+              "ms": 364.91339111328125,
+              "step": 0,
+              "layer": 4
+            }
+          },
+          "attention": {
+            "median_ms": 52.39460754394531,
+            "sum_ms": 12379.484680175781,
+            "maximum": {
+              "ms": 138.42941284179688,
+              "step": 0,
+              "layer": 15
+            }
+          },
+          "ring_assembly": {
+            "median_ms": 1.345903992652893,
+            "sum_ms": 268.53145575523376,
+            "maximum": {
+              "ms": 1.3543039560317993,
+              "step": 3,
+              "layer": 2
+            }
+          },
+          "ring_restore": {
+            "median_ms": 0.0,
+            "sum_ms": 0.0,
+            "maximum": {
+              "ms": 0.0,
+              "step": 3,
+              "layer": 49
+            }
+          },
+          "ring_pool_gather": {
+            "median_ms": 1.3494719862937927,
+            "sum_ms": 2446.5711987018585,
+            "maximum": {
+              "ms": 91.98297882080078,
+              "step": 0,
+              "layer": 15
+            }
+          },
+          "ring_kv_exchange": {
+            "median_ms": 25.245023727416992,
+            "sum_ms": 4851.19900894165,
+            "maximum": {
+              "ms": 25.90550422668457,
+              "step": 2,
+              "layer": 38
+            }
+          },
+          "ring_workspace": {
+            "median_ms": 4.075744152069092,
+            "sum_ms": 813.7365770339966,
+            "maximum": {
+              "ms": 4.113088130950928,
+              "step": 1,
+              "layer": 43
+            }
+          },
+          "ring_fine_native": {
+            "median_ms": 14.12339162826538,
+            "sum_ms": 2821.951901435852,
+            "maximum": {
+              "ms": 14.405344009399414,
+              "step": 1,
+              "layer": 5
+            }
+          },
+          "qkv_proj": {
+            "median_ms": 15.808640003204346,
+            "sum_ms": 3199.4056997299194,
+            "maximum": {
+              "ms": 17.710527420043945,
+              "step": 3,
+              "layer": 36
+            }
+          },
+          "feed_forward": {
+            "median_ms": 33.428863525390625,
+            "sum_ms": 6685.926963806152,
+            "maximum": {
+              "ms": 34.26710510253906,
+              "step": 2,
+              "layer": 45
+            }
+          },
+          "out_proj": {
+            "median_ms": 5.109855890274048,
+            "sum_ms": 1021.1472940444946,
+            "maximum": {
+              "ms": 5.164383888244629,
+              "step": 3,
+              "layer": 48
+            }
+          }
+        }
+      }
+    ],
+    "offload-naive": [
+      {
+        "rank": 0,
+        "stage": {
+          "block_total": {
+            "median_ms": 164.0176010131836,
+            "sum_ms": 41979.981689453125,
+            "maximum": {
+              "ms": 436.7654113769531,
+              "step": 0,
+              "layer": 0
+            }
+          },
+          "attention": {
+            "median_ms": 62.145809173583984,
+            "sum_ms": 12207.1259765625,
+            "maximum": {
+              "ms": 63.94905471801758,
+              "step": 3,
+              "layer": 38
+            }
+          },
+          "ring_assembly": {
+            "median_ms": 7.387968063354492,
+            "sum_ms": 1466.4434542655945,
+            "maximum": {
+              "ms": 10.154399871826172,
+              "step": 1,
+              "layer": 12
+            }
+          },
+          "ring_restore": {
+            "median_ms": 1.8694720268249512,
+            "sum_ms": 367.24505603313446,
+            "maximum": {
+              "ms": 1.9344639778137207,
+              "step": 1,
+              "layer": 30
+            }
+          },
+          "ring_pool_gather": {
+            "median_ms": 1.340015947818756,
+            "sum_ms": 260.2863041162491,
+            "maximum": {
+              "ms": 1.4309439659118652,
+              "step": 3,
+              "layer": 7
+            }
+          },
+          "ring_kv_exchange": {
+            "median_ms": 25.133200645446777,
+            "sum_ms": 4856.738821029663,
+            "maximum": {
+              "ms": 26.41587257385254,
+              "step": 3,
+              "layer": 38
+            }
+          },
+          "ring_workspace": {
+            "median_ms": 4.1180479526519775,
+            "sum_ms": 821.8661761283875,
+            "maximum": {
+              "ms": 4.15228796005249,
+              "step": 3,
+              "layer": 4
+            }
+          },
+          "ring_fine_native": {
+            "median_ms": 16.101167678833008,
+            "sum_ms": 3219.446108818054,
+            "maximum": {
+              "ms": 16.368288040161133,
+              "step": 3,
+              "layer": 34
+            }
+          },
+          "qkv_proj": {
+            "median_ms": 15.678304195404053,
+            "sum_ms": 3179.2369623184204,
+            "maximum": {
+              "ms": 17.663711547851562,
+              "step": 3,
+              "layer": 39
+            }
+          },
+          "feed_forward": {
+            "median_ms": 33.51286315917969,
+            "sum_ms": 6699.526504516602,
+            "maximum": {
+              "ms": 34.243167877197266,
+              "step": 2,
+              "layer": 21
+            }
+          },
+          "out_proj": {
+            "median_ms": 5.033439874649048,
+            "sum_ms": 1006.644257068634,
+            "maximum": {
+              "ms": 5.064479827880859,
+              "step": 3,
+              "layer": 33
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "stage": {
+          "block_total": {
+            "median_ms": 163.9488983154297,
+            "sum_ms": 41982.54609680176,
+            "maximum": {
+              "ms": 437.7171936035156,
+              "step": 0,
+              "layer": 0
+            }
+          },
+          "attention": {
+            "median_ms": 63.77016067504883,
+            "sum_ms": 13807.47562789917,
+            "maximum": {
+              "ms": 141.42274475097656,
+              "step": 0,
+              "layer": 13
+            }
+          },
+          "ring_assembly": {
+            "median_ms": 7.218015909194946,
+            "sum_ms": 2839.268404483795,
+            "maximum": {
+              "ms": 89.00899505615234,
+              "step": 0,
+              "layer": 13
+            }
+          },
+          "ring_restore": {
+            "median_ms": 7.984464168548584,
+            "sum_ms": 1596.786591053009,
+            "maximum": {
+              "ms": 8.344415664672852,
+              "step": 0,
+              "layer": 14
+            }
+          },
+          "ring_pool_gather": {
+            "median_ms": 2.0835840702056885,
+            "sum_ms": 406.8746248483658,
+            "maximum": {
+              "ms": 2.2176320552825928,
+              "step": 3,
+              "layer": 38
+            }
+          },
+          "ring_kv_exchange": {
+            "median_ms": 25.261871337890625,
+            "sum_ms": 4878.087293624878,
+            "maximum": {
+              "ms": 26.472288131713867,
+              "step": 3,
+              "layer": 38
+            }
+          },
+          "ring_workspace": {
+            "median_ms": 3.955440044403076,
+            "sum_ms": 789.9288957118988,
+            "maximum": {
+              "ms": 3.9897279739379883,
+              "step": 3,
+              "layer": 40
+            }
+          },
+          "ring_fine_native": {
+            "median_ms": 10.279071807861328,
+            "sum_ms": 2058.2579498291016,
+            "maximum": {
+              "ms": 10.583328247070312,
+              "step": 3,
+              "layer": 31
+            }
+          },
+          "qkv_proj": {
+            "median_ms": 15.991600036621094,
+            "sum_ms": 3240.5734033584595,
+            "maximum": {
+              "ms": 17.628704071044922,
+              "step": 2,
+              "layer": 44
+            }
+          },
+          "feed_forward": {
+            "median_ms": 33.6712646484375,
+            "sum_ms": 6735.639358520508,
+            "maximum": {
+              "ms": 34.309791564941406,
+              "step": 3,
+              "layer": 22
+            }
+          },
+          "out_proj": {
+            "median_ms": 5.1161439418792725,
+            "sum_ms": 1023.3433265686035,
+            "maximum": {
+              "ms": 5.159743785858154,
+              "step": 3,
+              "layer": 48
+            }
+          }
+        }
+      }
+    ],
+    "resident-balanced": [
+      {
+        "rank": 0,
+        "stage": {
+          "block_total": {
+            "median_ms": 121.85764694213867,
+            "sum_ms": 4869.818710327148,
+            "maximum": {
+              "ms": 122.88396453857422,
+              "step": 1,
+              "layer": 3
+            }
+          },
+          "attention": {
+            "median_ms": 45.466976165771484,
+            "sum_ms": 1825.9736213684082,
+            "maximum": {
+              "ms": 46.925758361816406,
+              "step": 3,
+              "layer": 0
+            }
+          },
+          "ring_assembly": {
+            "median_ms": 1.338047981262207,
+            "sum_ms": 53.527552008628845,
+            "maximum": {
+              "ms": 1.344831943511963,
+              "step": 0,
+              "layer": 0
+            }
+          },
+          "ring_restore": {
+            "median_ms": 0.0,
+            "sum_ms": 0.0,
+            "maximum": {
+              "ms": 0.0,
+              "step": 3,
+              "layer": 9
+            }
+          },
+          "ring_pool_gather": {
+            "median_ms": 1.6050879955291748,
+            "sum_ms": 66.42972791194916,
+            "maximum": {
+              "ms": 2.804703950881958,
+              "step": 1,
+              "layer": 3
+            }
+          },
+          "ring_kv_exchange": {
+            "median_ms": 19.445823669433594,
+            "sum_ms": 777.6400909423828,
+            "maximum": {
+              "ms": 19.61199951171875,
+              "step": 3,
+              "layer": 0
+            }
+          },
+          "ring_workspace": {
+            "median_ms": 3.985376000404358,
+            "sum_ms": 159.55833625793457,
+            "maximum": {
+              "ms": 4.030752182006836,
+              "step": 1,
+              "layer": 8
+            }
+          },
+          "ring_fine_native": {
+            "median_ms": 13.322943687438965,
+            "sum_ms": 532.9717130661011,
+            "maximum": {
+              "ms": 13.520416259765625,
+              "step": 2,
+              "layer": 9
+            }
+          },
+          "qkv_proj": {
+            "median_ms": 17.380576133728027,
+            "sum_ms": 690.6662111282349,
+            "maximum": {
+              "ms": 17.694271087646484,
+              "step": 3,
+              "layer": 2
+            }
+          },
+          "feed_forward": {
+            "median_ms": 33.59407997131348,
+            "sum_ms": 1341.9556465148926,
+            "maximum": {
+              "ms": 34.05673599243164,
+              "step": 2,
+              "layer": 6
+            }
+          },
+          "out_proj": {
+            "median_ms": 5.055024147033691,
+            "sum_ms": 202.18969678878784,
+            "maximum": {
+              "ms": 5.0775041580200195,
+              "step": 2,
+              "layer": 1
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "stage": {
+          "block_total": {
+            "median_ms": 121.82967758178711,
+            "sum_ms": 4874.147262573242,
+            "maximum": {
+              "ms": 122.83747100830078,
+              "step": 2,
+              "layer": 0
+            }
+          },
+          "attention": {
+            "median_ms": 46.59587287902832,
+            "sum_ms": 1870.745979309082,
+            "maximum": {
+              "ms": 48.8798713684082,
+              "step": 2,
+              "layer": 0
+            }
+          },
+          "ring_assembly": {
+            "median_ms": 1.3238719701766968,
+            "sum_ms": 52.951168060302734,
+            "maximum": {
+              "ms": 1.3275200128555298,
+              "step": 3,
+              "layer": 2
+            }
+          },
+          "ring_restore": {
+            "median_ms": 0.0,
+            "sum_ms": 0.0,
+            "maximum": {
+              "ms": 0.0,
+              "step": 3,
+              "layer": 9
+            }
+          },
+          "ring_pool_gather": {
+            "median_ms": 1.0931199789047241,
+            "sum_ms": 44.95430386066437,
+            "maximum": {
+              "ms": 1.7040959596633911,
+              "step": 2,
+              "layer": 0
+            }
+          },
+          "ring_kv_exchange": {
+            "median_ms": 19.592432022094727,
+            "sum_ms": 783.1033687591553,
+            "maximum": {
+              "ms": 19.723360061645508,
+              "step": 0,
+              "layer": 6
+            }
+          },
+          "ring_workspace": {
+            "median_ms": 4.055248022079468,
+            "sum_ms": 162.3616647720337,
+            "maximum": {
+              "ms": 4.097055912017822,
+              "step": 1,
+              "layer": 9
+            }
+          },
+          "ring_fine_native": {
+            "median_ms": 14.652128219604492,
+            "sum_ms": 585.3024950027466,
+            "maximum": {
+              "ms": 15.47987174987793,
+              "step": 1,
+              "layer": 2
+            }
+          },
+          "qkv_proj": {
+            "median_ms": 16.92308807373047,
+            "sum_ms": 672.8346252441406,
+            "maximum": {
+              "ms": 17.2259521484375,
+              "step": 0,
+              "layer": 7
+            }
+          },
+          "feed_forward": {
+            "median_ms": 33.237199783325195,
+            "sum_ms": 1330.3879089355469,
+            "maximum": {
+              "ms": 33.83292770385742,
+              "step": 2,
+              "layer": 6
+            }
+          },
+          "out_proj": {
+            "median_ms": 5.076047897338867,
+            "sum_ms": 203.01663970947266,
+            "maximum": {
+              "ms": 5.093696117401123,
+              "step": 3,
+              "layer": 5
+            }
+          }
+        }
+      }
+    ],
+    "resident-naive": [
+      {
+        "rank": 0,
+        "stage": {
+          "block_total": {
+            "median_ms": 132.87144470214844,
+            "sum_ms": 5640.633453369141,
+            "maximum": {
+              "ms": 466.65606689453125,
+              "step": 1,
+              "layer": 5
+            }
+          },
+          "attention": {
+            "median_ms": 56.64993667602539,
+            "sum_ms": 2604.119827270508,
+            "maximum": {
+              "ms": 390.2458190917969,
+              "step": 1,
+              "layer": 5
+            }
+          },
+          "ring_assembly": {
+            "median_ms": 6.710367918014526,
+            "sum_ms": 270.17584133148193,
+            "maximum": {
+              "ms": 7.156544208526611,
+              "step": 1,
+              "layer": 3
+            }
+          },
+          "ring_restore": {
+            "median_ms": 1.6759840250015259,
+            "sum_ms": 67.1936959028244,
+            "maximum": {
+              "ms": 1.7362879514694214,
+              "step": 1,
+              "layer": 5
+            }
+          },
+          "ring_pool_gather": {
+            "median_ms": 1.0917919874191284,
+            "sum_ms": 43.5900799036026,
+            "maximum": {
+              "ms": 1.120959997177124,
+              "step": 0,
+              "layer": 8
+            }
+          },
+          "ring_kv_exchange": {
+            "median_ms": 20.29030418395996,
+            "sum_ms": 1146.9110260009766,
+            "maximum": {
+              "ms": 354.71697998046875,
+              "step": 1,
+              "layer": 5
+            }
+          },
+          "ring_workspace": {
+            "median_ms": 4.093088150024414,
+            "sum_ms": 164.35164833068848,
+            "maximum": {
+              "ms": 4.31606388092041,
+              "step": 1,
+              "layer": 6
+            }
+          },
+          "ring_fine_native": {
+            "median_ms": 16.616687774658203,
+            "sum_ms": 663.0660161972046,
+            "maximum": {
+              "ms": 16.958879470825195,
+              "step": 0,
+              "layer": 2
+            }
+          },
+          "qkv_proj": {
+            "median_ms": 17.433664321899414,
+            "sum_ms": 696.1601285934448,
+            "maximum": {
+              "ms": 17.89299201965332,
+              "step": 2,
+              "layer": 1
+            }
+          },
+          "feed_forward": {
+            "median_ms": 33.65972900390625,
+            "sum_ms": 1345.0577507019043,
+            "maximum": {
+              "ms": 34.205406188964844,
+              "step": 1,
+              "layer": 9
+            }
+          },
+          "out_proj": {
+            "median_ms": 5.0464160442352295,
+            "sum_ms": 201.8931188583374,
+            "maximum": {
+              "ms": 5.082528114318848,
+              "step": 1,
+              "layer": 7
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "stage": {
+          "block_total": {
+            "median_ms": 132.67494201660156,
+            "sum_ms": 5641.941680908203,
+            "maximum": {
+              "ms": 465.8064880371094,
+              "step": 1,
+              "layer": 5
+            }
+          },
+          "attention": {
+            "median_ms": 57.68284797668457,
+            "sum_ms": 2647.049102783203,
+            "maximum": {
+              "ms": 391.0016174316406,
+              "step": 1,
+              "layer": 5
+            }
+          },
+          "ring_assembly": {
+            "median_ms": 6.634239912033081,
+            "sum_ms": 270.2465925216675,
+            "maximum": {
+              "ms": 8.891551971435547,
+              "step": 1,
+              "layer": 6
+            }
+          },
+          "ring_restore": {
+            "median_ms": 8.023776054382324,
+            "sum_ms": 321.28825759887695,
+            "maximum": {
+              "ms": 8.602944374084473,
+              "step": 0,
+              "layer": 2
+            }
+          },
+          "ring_pool_gather": {
+            "median_ms": 1.8241119980812073,
+            "sum_ms": 73.39951980113983,
+            "maximum": {
+              "ms": 2.0312960147857666,
+              "step": 1,
+              "layer": 8
+            }
+          },
+          "ring_kv_exchange": {
+            "median_ms": 20.364511489868164,
+            "sum_ms": 1150.136386871338,
+            "maximum": {
+              "ms": 354.8036804199219,
+              "step": 1,
+              "layer": 5
+            }
+          },
+          "ring_workspace": {
+            "median_ms": 3.9268959760665894,
+            "sum_ms": 157.0745599269867,
+            "maximum": {
+              "ms": 3.971328020095825,
+              "step": 2,
+              "layer": 3
+            }
+          },
+          "ring_fine_native": {
+            "median_ms": 10.596159934997559,
+            "sum_ms": 423.23369693756104,
+            "maximum": {
+              "ms": 11.292351722717285,
+              "step": 2,
+              "layer": 3
+            }
+          },
+          "qkv_proj": {
+            "median_ms": 16.82844829559326,
+            "sum_ms": 671.6161012649536,
+            "maximum": {
+              "ms": 17.314111709594727,
+              "step": 1,
+              "layer": 1
+            }
+          },
+          "feed_forward": {
+            "median_ms": 33.47491264343262,
+            "sum_ms": 1337.9537048339844,
+            "maximum": {
+              "ms": 33.86345672607422,
+              "step": 2,
+              "layer": 4
+            }
+          },
+          "out_proj": {
+            "median_ms": 5.085904121398926,
+            "sum_ms": 203.40569734573364,
+            "maximum": {
+              "ms": 5.1072001457214355,
+              "step": 2,
+              "layer": 2
+            }
+          }
+        }
+      }
+    ]
+  },
+  "matched_memory_denoise_only": {
+    "offload": {
+      "naive": {
+        "samples_s": {
+          "2": 6.6971478699706495,
+          "3": 7.051646652049385,
+          "4": 7.095773092005402
+        },
+        "median_s": 7.051646652049385
+      },
+      "balanced": {
+        "samples_s": {
+          "2": 6.175201204023324,
+          "3": 6.64532369794324,
+          "4": 6.674696709960699
+        },
+        "median_s": 6.64532369794324
+      }
+    },
+    "resident": {
+      "naive": {
+        "samples_s": {
+          "2": 5.413900170940906,
+          "3": 5.4138536910759285,
+          "4": 5.415964284911752
+        },
+        "median_s": 5.413900170940906
+      },
+      "balanced": {
+        "samples_s": {
+          "2": 5.016183059080504,
+          "3": 5.018819720949978,
+          "4": 5.023838617024012
+        },
+        "median_s": 5.018819720949978
+      }
+    }
+  },
+  "matched_memory_raw": [
+    {
+      "placement": "offload",
+      "repeat": 0,
+      "variant": "naive",
+      "spans": false,
+      "max_rank_denoise_s": 11.361865842016414,
+      "ranks": [
+        {
+          "variant": "naive",
+          "placement": "offload",
+          "repeat": 0,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 11.361865842016414,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        },
+        {
+          "variant": "naive",
+          "placement": "offload",
+          "repeat": 0,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 11.36143325001467,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        }
+      ],
+      "request_through_denoise_s": 11.523095022072084
+    },
+    {
+      "placement": "offload",
+      "repeat": 0,
+      "variant": "balanced",
+      "spans": false,
+      "max_rank_denoise_s": 9.02920151501894,
+      "ranks": [
+        {
+          "variant": "balanced",
+          "placement": "offload",
+          "repeat": 0,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 9.02920151501894,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        },
+        {
+          "variant": "balanced",
+          "placement": "offload",
+          "repeat": 0,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 9.024682987947017,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        }
+      ],
+      "request_through_denoise_s": 9.056694585946389
+    },
+    {
+      "placement": "offload",
+      "repeat": 1,
+      "variant": "balanced",
+      "spans": true,
+      "max_rank_denoise_s": 6.280600177007727,
+      "ranks": [
+        {
+          "variant": "balanced",
+          "placement": "offload",
+          "repeat": 1,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 6.280600177007727,
+          "prefetch_device_ms": 5330.702467918396,
+          "prefetch_host_ms": 5395.298766088672,
+          "prefetch_bytes": 54728560640,
+          "weight_ready_device_ms": 0.6675262451171875,
+          "weight_ready_host_ms": 3.905522986315191,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 942.0732421875,
+          "kv_spans_with_prefetch_overlap": 36,
+          "kv_spans": 40,
+          "kv_span_median_ms": 26.67041015625,
+          "kv_median_with_prefetch_ms": 26.6807861328125,
+          "kv_median_without_prefetch_ms": 19.2042236328125,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 1362.246657371521,
+              "prefetch_host_ms": 1394.680016906932,
+              "prefetch_bytes": 13682140160,
+              "weight_ready_device_ms": 0.1636199951171875,
+              "weight_ready_host_ms": 0.9774519130587578,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 234.173583984375,
+              "stage_ms": {
+                "qkv_proj": 156.9275827407837,
+                "ring_assembly": 13.57263994216919,
+                "ring_pool": 28.205952167510986,
+                "ring_pool_gather": 15.86899209022522,
+                "ring_score_mask": 8.51686406135559,
+                "ring_demand_sync": 1.8628159704385325,
+                "ring_kv_exchange": 257.2863349914551,
+                "ring_workspace": 40.15011239051819,
+                "ring_fine_native": 128.137375831604,
+                "ring_unpack": 4.707519978284836,
+                "attention": 513.7181167602539,
+                "out_proj": 49.89235162734985,
+                "feed_forward": 330.9496955871582,
+                "block_total": 1597.7223815917969
+              },
+              "ring_sent_bytes": 2587934720,
+              "ring_received_bytes": 2582487040
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 1306.9521484375,
+              "prefetch_host_ms": 1306.7370109492913,
+              "prefetch_bytes": 13682140160,
+              "weight_ready_device_ms": 0.15283203125,
+              "weight_ready_host_ms": 1.0007672244682908,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 236.4560546875,
+              "stage_ms": {
+                "qkv_proj": 162.15757179260254,
+                "ring_assembly": 13.628000020980835,
+                "ring_pool": 28.2805438041687,
+                "ring_pool_gather": 15.963616132736206,
+                "ring_score_mask": 8.575744032859802,
+                "ring_demand_sync": 1.8269759728573263,
+                "ring_kv_exchange": 258.6596202850342,
+                "ring_workspace": 40.224095821380615,
+                "ring_fine_native": 128.2575044631958,
+                "ring_unpack": 4.704863965511322,
+                "attention": 515.5519027709961,
+                "out_proj": 49.90924787521362,
+                "feed_forward": 331.1465606689453,
+                "block_total": 1508.6312637329102
+              },
+              "ring_sent_bytes": 2587934720,
+              "ring_received_bytes": 2582487040
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 1320.843017578125,
+              "prefetch_host_ms": 1320.6328980159014,
+              "prefetch_bytes": 13682140160,
+              "weight_ready_device_ms": 0.18896484375,
+              "weight_ready_host_ms": 0.9921598248183727,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 236.142333984375,
+              "stage_ms": {
+                "qkv_proj": 160.43647861480713,
+                "ring_assembly": 13.612576127052307,
+                "ring_pool": 28.277663707733154,
+                "ring_pool_gather": 17.147008180618286,
+                "ring_score_mask": 8.487263977527618,
+                "ring_demand_sync": 1.8517760024406016,
+                "ring_kv_exchange": 258.32656478881836,
+                "ring_workspace": 40.2126727104187,
+                "ring_fine_native": 128.3463373184204,
+                "ring_unpack": 4.718080013990402,
+                "attention": 516.4360618591309,
+                "out_proj": 49.97052812576294,
+                "feed_forward": 331.4004783630371,
+                "block_total": 1522.0280456542969
+              },
+              "ring_sent_bytes": 2587934720,
+              "ring_received_bytes": 2582487040
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 1340.66064453125,
+              "prefetch_host_ms": 1373.2488402165473,
+              "prefetch_bytes": 13682140160,
+              "weight_ready_device_ms": 0.162109375,
+              "weight_ready_host_ms": 0.9351440239697695,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 235.30126953125,
+              "stage_ms": {
+                "qkv_proj": 158.12870502471924,
+                "ring_assembly": 13.566144108772278,
+                "ring_pool": 28.227904081344604,
+                "ring_pool_gather": 15.603936076164246,
+                "ring_score_mask": 8.471743941307068,
+                "ring_demand_sync": 1.8588159936480224,
+                "ring_kv_exchange": 258.605375289917,
+                "ring_workspace": 40.17856001853943,
+                "ring_fine_native": 128.59331226348877,
+                "ring_unpack": 4.704288005828857,
+                "attention": 515.1976928710938,
+                "out_proj": 49.92249536514282,
+                "feed_forward": 332.20866775512695,
+                "block_total": 1576.314323425293
+              },
+              "ring_sent_bytes": 2587934720,
+              "ring_received_bytes": 2582487040
+            }
+          ],
+          "layer_forwards": 40,
+          "stage_ms": {
+            "qkv_proj": 637.6503381729126,
+            "ring_assembly": 54.37936019897461,
+            "ring_pool": 112.99206376075745,
+            "ring_pool_gather": 64.58355247974396,
+            "ring_score_mask": 34.05161601305008,
+            "ring_demand_sync": 7.400383939384483,
+            "ring_kv_exchange": 1032.8778953552246,
+            "ring_workspace": 160.76544094085693,
+            "ring_fine_native": 513.334529876709,
+            "ring_unpack": 18.834751963615417,
+            "attention": 2060.9037742614746,
+            "out_proj": 199.69462299346924,
+            "feed_forward": 1325.7054023742676,
+            "block_total": 6204.696014404297
+          },
+          "ring_phases": {
+            "pooled_qkv": {
+              "calls": 40,
+              "bytes_sent": 464486400,
+              "bytes_recv": 533299200
+            },
+            "full_kv_workspace": {
+              "calls": 40,
+              "bytes_sent": 9887252480,
+              "bytes_recv": 9796648960
+            }
+          },
+          "ring_sent_bytes": 10351738880,
+          "ring_received_bytes": 10329948160
+        },
+        {
+          "variant": "balanced",
+          "placement": "offload",
+          "repeat": 1,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 6.28047781297937,
+          "prefetch_device_ms": 5326.311931610107,
+          "prefetch_host_ms": 5389.916772954166,
+          "prefetch_bytes": 54728560640,
+          "weight_ready_device_ms": 0.666682243347168,
+          "weight_ready_host_ms": 3.9074800442904234,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 940.2897491455078,
+          "kv_spans_with_prefetch_overlap": 36,
+          "kv_spans": 40,
+          "kv_span_median_ms": 26.6610107421875,
+          "kv_median_with_prefetch_ms": 26.667648315429688,
+          "kv_median_without_prefetch_ms": 19.2978515625,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 1357.940715789795,
+              "prefetch_host_ms": 1389.780553872697,
+              "prefetch_bytes": 13682140160,
+              "weight_ready_device_ms": 0.18120861053466797,
+              "weight_ready_host_ms": 1.1061725672334433,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 233.5088653564453,
+              "stage_ms": {
+                "qkv_proj": 158.52112102508545,
+                "ring_assembly": 13.424063920974731,
+                "ring_pool": 30.107679843902588,
+                "ring_pool_gather": 12.997920036315918,
+                "ring_score_mask": 8.478399991989136,
+                "ring_demand_sync": 2.118880016496405,
+                "ring_kv_exchange": 256.93504333496094,
+                "ring_workspace": 40.70780849456787,
+                "ring_fine_native": 141.60918426513672,
+                "ring_unpack": 4.6457920372486115,
+                "attention": 526.3290176391602,
+                "out_proj": 50.78297567367554,
+                "feed_forward": 331.81843185424805,
+                "block_total": 1599.1300506591797
+              },
+              "ring_sent_bytes": 2582487040,
+              "ring_received_bytes": 2587934720
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 1308.1092529296875,
+              "prefetch_host_ms": 1307.8978918492794,
+              "prefetch_bytes": 13682140160,
+              "weight_ready_device_ms": 0.1405029296875,
+              "weight_ready_host_ms": 0.8947551250457764,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 236.3299560546875,
+              "stage_ms": {
+                "qkv_proj": 162.70400142669678,
+                "ring_assembly": 13.464255928993225,
+                "ring_pool": 30.22700834274292,
+                "ring_pool_gather": 15.530400037765503,
+                "ring_score_mask": 8.553120017051697,
+                "ring_demand_sync": 1.8150079962797463,
+                "ring_kv_exchange": 258.4765453338623,
+                "ring_workspace": 40.88940763473511,
+                "ring_fine_native": 142.72521495819092,
+                "ring_unpack": 4.657247960567474,
+                "attention": 531.6254386901855,
+                "out_proj": 50.9048957824707,
+                "feed_forward": 333.4622383117676,
+                "block_total": 1510.8832244873047
+              },
+              "ring_sent_bytes": 2582487040,
+              "ring_received_bytes": 2587934720
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 1321.717041015625,
+              "prefetch_host_ms": 1321.5035449247807,
+              "prefetch_bytes": 13682140160,
+              "weight_ready_device_ms": 0.164306640625,
+              "weight_ready_host_ms": 0.9257110068574548,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 236.154052734375,
+              "stage_ms": {
+                "qkv_proj": 162.23295783996582,
+                "ring_assembly": 13.453311920166016,
+                "ring_pool": 30.219583988189697,
+                "ring_pool_gather": 13.70742404460907,
+                "ring_score_mask": 8.55977600812912,
+                "ring_demand_sync": 1.8330239527858794,
+                "ring_kv_exchange": 258.2679042816162,
+                "ring_workspace": 40.83571195602417,
+                "ring_fine_native": 142.25183963775635,
+                "ring_unpack": 4.639519959688187,
+                "attention": 529.0638389587402,
+                "out_proj": 50.89395189285278,
+                "feed_forward": 332.8345603942871,
+                "block_total": 1524.2991638183594
+              },
+              "ring_sent_bytes": 2582487040,
+              "ring_received_bytes": 2587934720
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 1338.544921875,
+              "prefetch_host_ms": 1370.7347823074088,
+              "prefetch_bytes": 13682140160,
+              "weight_ready_device_ms": 0.1806640625,
+              "weight_ready_host_ms": 0.980841345153749,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 234.296875,
+              "stage_ms": {
+                "qkv_proj": 158.62835216522217,
+                "ring_assembly": 13.440127968788147,
+                "ring_pool": 30.12595224380493,
+                "ring_pool_gather": 13.450976133346558,
+                "ring_score_mask": 8.533215939998627,
+                "ring_demand_sync": 2.1088639362715185,
+                "ring_kv_exchange": 258.0931205749512,
+                "ring_workspace": 40.8056321144104,
+                "ring_fine_native": 142.47577667236328,
+                "ring_unpack": 4.652607977390289,
+                "attention": 529.0047721862793,
+                "out_proj": 50.89471960067749,
+                "feed_forward": 333.492862701416,
+                "block_total": 1577.488784790039
+              },
+              "ring_sent_bytes": 2582487040,
+              "ring_received_bytes": 2587934720
+            }
+          ],
+          "layer_forwards": 40,
+          "stage_ms": {
+            "qkv_proj": 642.0864324569702,
+            "ring_assembly": 53.78175973892212,
+            "ring_pool": 120.68022441864014,
+            "ring_pool_gather": 55.68672025203705,
+            "ring_score_mask": 34.12451195716858,
+            "ring_demand_sync": 7.875775901833549,
+            "ring_kv_exchange": 1031.7726135253906,
+            "ring_workspace": 163.23856019973755,
+            "ring_fine_native": 569.0620155334473,
+            "ring_unpack": 18.59516793489456,
+            "attention": 2116.0230674743652,
+            "out_proj": 203.4765429496765,
+            "feed_forward": 1331.6080932617188,
+            "block_total": 6211.801223754883
+          },
+          "ring_phases": {
+            "pooled_qkv": {
+              "calls": 40,
+              "bytes_sent": 533299200,
+              "bytes_recv": 464486400
+            },
+            "full_kv_workspace": {
+              "calls": 40,
+              "bytes_sent": 9796648960,
+              "bytes_recv": 9887252480
+            }
+          },
+          "ring_sent_bytes": 10329948160,
+          "ring_received_bytes": 10351738880
+        }
+      ],
+      "request_through_denoise_s": 6.31755795807112
+    },
+    {
+      "placement": "offload",
+      "repeat": 1,
+      "variant": "naive",
+      "spans": true,
+      "max_rank_denoise_s": 7.101565476041287,
+      "ranks": [
+        {
+          "variant": "naive",
+          "placement": "offload",
+          "repeat": 1,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 7.099698656005785,
+          "prefetch_device_ms": 6060.623275756836,
+          "prefetch_host_ms": 6138.515837606974,
+          "prefetch_bytes": 54728560640,
+          "weight_ready_device_ms": 0.6443328857421875,
+          "weight_ready_host_ms": 5.3330829832702875,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 910.2435913085938,
+          "kv_spans_with_prefetch_overlap": 35,
+          "kv_spans": 40,
+          "kv_span_median_ms": 27.108642578125,
+          "kv_median_with_prefetch_ms": 27.20361328125,
+          "kv_median_without_prefetch_ms": 20.1138916015625,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 1422.3267669677734,
+              "prefetch_host_ms": 1422.0836666645482,
+              "prefetch_bytes": 13682140160,
+              "weight_ready_device_ms": 0.1663055419921875,
+              "weight_ready_host_ms": 1.1011139722540975,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 238.98895263671875,
+              "stage_ms": {
+                "qkv_proj": 162.38928031921387,
+                "ring_assembly": 79.83049583435059,
+                "ring_pool": 31.383968114852905,
+                "ring_pool_gather": 13.66867184638977,
+                "ring_score_mask": 8.720480024814606,
+                "ring_demand_sync": 2.03600005665794,
+                "ring_kv_exchange": 262.81971549987793,
+                "ring_workspace": 41.270431995391846,
+                "ring_fine_native": 161.23094367980957,
+                "ring_unpack": 5.188096046447754,
+                "ring_restore": 19.064000010490417,
+                "attention": 640.4310073852539,
+                "out_proj": 49.959967613220215,
+                "feed_forward": 329.6056938171387,
+                "block_total": 1652.1559295654297
+              },
+              "ring_sent_bytes": 3004682240,
+              "ring_received_bytes": 2719109120
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 1461.4063720703125,
+              "prefetch_host_ms": 1461.1762468703091,
+              "prefetch_bytes": 13682140160,
+              "weight_ready_device_ms": 0.153564453125,
+              "weight_ready_host_ms": 1.3913239818066359,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 236.845947265625,
+              "stage_ms": {
+                "qkv_proj": 160.47366428375244,
+                "ring_assembly": 78.88687896728516,
+                "ring_pool": 31.352992057800293,
+                "ring_pool_gather": 13.484384059906006,
+                "ring_score_mask": 8.639072000980377,
+                "ring_demand_sync": 1.8980159549973905,
+                "ring_kv_exchange": 259.940034866333,
+                "ring_workspace": 41.27811145782471,
+                "ring_fine_native": 161.65788459777832,
+                "ring_unpack": 5.188383936882019,
+                "ring_restore": 18.860352039337158,
+                "attention": 636.3655395507812,
+                "out_proj": 50.085567474365234,
+                "feed_forward": 330.99893951416016,
+                "block_total": 1683.7004089355469
+              },
+              "ring_sent_bytes": 3004682240,
+              "ring_received_bytes": 2719109120
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 1602.67236328125,
+              "prefetch_host_ms": 1681.2643548473716,
+              "prefetch_bytes": 13682140160,
+              "weight_ready_device_ms": 0.162841796875,
+              "weight_ready_host_ms": 1.4372719451785088,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 200.625,
+              "stage_ms": {
+                "qkv_proj": 153.21859073638916,
+                "ring_assembly": 71.25459289550781,
+                "ring_pool": 31.229248046875,
+                "ring_pool_gather": 12.839104056358337,
+                "ring_score_mask": 8.451903939247131,
+                "ring_demand_sync": 1.8242559725185856,
+                "ring_kv_exchange": 245.14387130737305,
+                "ring_workspace": 40.985952377319336,
+                "ring_fine_native": 159.92278289794922,
+                "ring_unpack": 5.162784099578857,
+                "ring_restore": 18.61132788658142,
+                "attention": 610.4501762390137,
+                "out_proj": 50.018752098083496,
+                "feed_forward": 331.4176368713379,
+                "block_total": 1904.695297241211
+              },
+              "ring_sent_bytes": 3004682240,
+              "ring_received_bytes": 2719109120
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 1574.2177734375,
+              "prefetch_host_ms": 1573.991569224745,
+              "prefetch_bytes": 13682140160,
+              "weight_ready_device_ms": 0.16162109375,
+              "weight_ready_host_ms": 1.4033730840310454,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 233.78369140625,
+              "stage_ms": {
+                "qkv_proj": 154.2084150314331,
+                "ring_assembly": 72.11059141159058,
+                "ring_pool": 31.24291181564331,
+                "ring_pool_gather": 13.157631993293762,
+                "ring_score_mask": 8.505504131317139,
+                "ring_demand_sync": 1.8463999696541578,
+                "ring_kv_exchange": 257.00134658813477,
+                "ring_workspace": 41.04508829116821,
+                "ring_fine_native": 160.31350421905518,
+                "ring_unpack": 5.182079970836639,
+                "ring_restore": 18.823487997055054,
+                "attention": 624.2909088134766,
+                "out_proj": 49.986719608306885,
+                "feed_forward": 333.5138854980469,
+                "block_total": 1797.3574676513672
+              },
+              "ring_sent_bytes": 3004682240,
+              "ring_received_bytes": 2719109120
+            }
+          ],
+          "layer_forwards": 40,
+          "stage_ms": {
+            "qkv_proj": 630.2899503707886,
+            "ring_assembly": 302.08255910873413,
+            "ring_pool": 125.20912003517151,
+            "ring_pool_gather": 53.149791955947876,
+            "ring_score_mask": 34.31696009635925,
+            "ring_demand_sync": 7.604671953828074,
+            "ring_kv_exchange": 1024.9049682617188,
+            "ring_workspace": 164.5795841217041,
+            "ring_fine_native": 643.1251153945923,
+            "ring_unpack": 20.72134405374527,
+            "ring_restore": 75.35916793346405,
+            "attention": 2511.5376319885254,
+            "out_proj": 200.05100679397583,
+            "feed_forward": 1325.5361557006836,
+            "block_total": 7037.909103393555
+          },
+          "ring_phases": {
+            "tile_assembly": {
+              "calls": 40,
+              "bytes_sent": 0,
+              "bytes_recv": 1660108800
+            },
+            "pooled_qkv": {
+              "calls": 40,
+              "bytes_sent": 516096000,
+              "bytes_recv": 481689600
+            },
+            "sparse_ring_0": {
+              "calls": 40,
+              "bytes_sent": 10949263360,
+              "bytes_recv": 8734638080
+            },
+            "restore_attention": {
+              "calls": 40,
+              "bytes_sent": 553369600,
+              "bytes_recv": 0
+            }
+          },
+          "ring_sent_bytes": 12018728960,
+          "ring_received_bytes": 10876436480
+        },
+        {
+          "variant": "naive",
+          "placement": "offload",
+          "repeat": 1,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 7.101565476041287,
+          "prefetch_device_ms": 5209.471040725708,
+          "prefetch_host_ms": 5281.6325187450275,
+          "prefetch_bytes": 54728560640,
+          "weight_ready_device_ms": 0.3845043182373047,
+          "weight_ready_host_ms": 4.516198532655835,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 785.5139770507812,
+          "kv_spans_with_prefetch_overlap": 31,
+          "kv_spans": 40,
+          "kv_span_median_ms": 27.205810546875,
+          "kv_median_with_prefetch_ms": 27.33056640625,
+          "kv_median_without_prefetch_ms": 21.189697265625,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 1307.790376663208,
+              "prefetch_host_ms": 1307.579773128964,
+              "prefetch_bytes": 13682140160,
+              "weight_ready_device_ms": 0.04917716979980469,
+              "weight_ready_host_ms": 0.889867777004838,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 224.36114501953125,
+              "stage_ms": {
+                "qkv_proj": 167.49244499206543,
+                "ring_assembly": 166.08326387405396,
+                "ring_pool": 27.149183750152588,
+                "ring_pool_gather": 21.391103863716125,
+                "ring_score_mask": 8.681056082248688,
+                "ring_demand_sync": 1.7796800108626485,
+                "ring_kv_exchange": 263.65900802612305,
+                "ring_workspace": 39.66156816482544,
+                "ring_fine_native": 103.73791885375977,
+                "ring_unpack": 4.1407680213451385,
+                "ring_restore": 80.18697547912598,
+                "attention": 738.3062362670898,
+                "out_proj": 51.04409599304199,
+                "feed_forward": 334.1171455383301,
+                "block_total": 1653.5126647949219
+              },
+              "ring_sent_bytes": 2719109120,
+              "ring_received_bytes": 3004682240
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 1296.429443359375,
+              "prefetch_host_ms": 1296.224731951952,
+              "prefetch_bytes": 13682140160,
+              "weight_ready_device_ms": 0.0899658203125,
+              "weight_ready_host_ms": 0.924927880987525,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 208.892333984375,
+              "stage_ms": {
+                "qkv_proj": 166.8167667388916,
+                "ring_assembly": 203.2751340866089,
+                "ring_pool": 27.097856044769287,
+                "ring_pool_gather": 21.03612780570984,
+                "ring_score_mask": 8.555039942264557,
+                "ring_demand_sync": 1.7399039620067924,
+                "ring_kv_exchange": 260.91785430908203,
+                "ring_workspace": 39.63033604621887,
+                "ring_fine_native": 103.45603084564209,
+                "ring_unpack": 4.144063949584961,
+                "ring_restore": 80.5948805809021,
+                "attention": 772.3276977539062,
+                "out_proj": 51.14809608459473,
+                "feed_forward": 335.3939208984375,
+                "block_total": 1685.4326477050781
+              },
+              "ring_sent_bytes": 2719109120,
+              "ring_received_bytes": 3004682240
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 1306.522705078125,
+              "prefetch_host_ms": 1379.3109309626743,
+              "prefetch_bytes": 13682140160,
+              "weight_ready_device_ms": 0.121337890625,
+              "weight_ready_host_ms": 1.3474079314619303,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 149.371826171875,
+              "stage_ms": {
+                "qkv_proj": 165.1087350845337,
+                "ring_assembly": 368.7095069885254,
+                "ring_pool": 26.863584280014038,
+                "ring_pool_gather": 20.268735885620117,
+                "ring_score_mask": 8.199488043785095,
+                "ring_demand_sync": 1.7927359628956765,
+                "ring_kv_exchange": 245.90899467468262,
+                "ring_workspace": 39.350751876831055,
+                "ring_fine_native": 101.32057571411133,
+                "ring_unpack": 4.09977599978447,
+                "ring_restore": 81.11596918106079,
+                "attention": 919.3287963867188,
+                "out_proj": 51.011168003082275,
+                "feed_forward": 335.0229797363281,
+                "block_total": 1905.9811553955078
+              },
+              "ring_sent_bytes": 2719109120,
+              "ring_received_bytes": 3004682240
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 1298.728515625,
+              "prefetch_host_ms": 1298.5170827014372,
+              "prefetch_bytes": 13682140160,
+              "weight_ready_device_ms": 0.1240234375,
+              "weight_ready_host_ms": 1.353994943201542,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 202.888671875,
+              "stage_ms": {
+                "qkv_proj": 167.16460704803467,
+                "ring_assembly": 319.64310359954834,
+                "ring_pool": 26.944032192230225,
+                "ring_pool_gather": 20.647520065307617,
+                "ring_score_mask": 8.349952042102814,
+                "ring_demand_sync": 1.774336003465578,
+                "ring_kv_exchange": 257.9336280822754,
+                "ring_workspace": 39.41427183151245,
+                "ring_fine_native": 101.98668670654297,
+                "ring_unpack": 4.129184037446976,
+                "ring_restore": 80.71363258361816,
+                "attention": 883.2536163330078,
+                "out_proj": 51.05689573287964,
+                "feed_forward": 336.6518745422363,
+                "block_total": 1798.4551086425781
+              },
+              "ring_sent_bytes": 2719109120,
+              "ring_received_bytes": 3004682240
+            }
+          ],
+          "layer_forwards": 40,
+          "stage_ms": {
+            "qkv_proj": 666.5825538635254,
+            "ring_assembly": 1057.7110085487366,
+            "ring_pool": 108.05465626716614,
+            "ring_pool_gather": 83.3434876203537,
+            "ring_score_mask": 33.785536110401154,
+            "ring_demand_sync": 7.086655939230695,
+            "ring_kv_exchange": 1028.419485092163,
+            "ring_workspace": 158.05692791938782,
+            "ring_fine_native": 410.50121212005615,
+            "ring_unpack": 16.513792008161545,
+            "ring_restore": 322.61145782470703,
+            "attention": 3313.2163467407227,
+            "out_proj": 204.26025581359863,
+            "feed_forward": 1341.185920715332,
+            "block_total": 7043.381576538086
+          },
+          "ring_phases": {
+            "tile_assembly": {
+              "calls": 40,
+              "bytes_sent": 1660108800,
+              "bytes_recv": 0
+            },
+            "pooled_qkv": {
+              "calls": 40,
+              "bytes_sent": 481689600,
+              "bytes_recv": 516096000
+            },
+            "sparse_ring_0": {
+              "calls": 40,
+              "bytes_sent": 8734638080,
+              "bytes_recv": 10949263360
+            },
+            "restore_attention": {
+              "calls": 40,
+              "bytes_sent": 0,
+              "bytes_recv": 553369600
+            }
+          },
+          "ring_sent_bytes": 10876436480,
+          "ring_received_bytes": 12018728960
+        }
+      ],
+      "request_through_denoise_s": 7.135370636940934
+    },
+    {
+      "placement": "offload",
+      "repeat": 2,
+      "variant": "naive",
+      "spans": false,
+      "max_rank_denoise_s": 6.6971478699706495,
+      "ranks": [
+        {
+          "variant": "naive",
+          "placement": "offload",
+          "repeat": 2,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 6.692136146011762,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        },
+        {
+          "variant": "naive",
+          "placement": "offload",
+          "repeat": 2,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 6.6971478699706495,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        }
+      ],
+      "request_through_denoise_s": 6.729878319078125
+    },
+    {
+      "placement": "offload",
+      "repeat": 2,
+      "variant": "balanced",
+      "spans": false,
+      "max_rank_denoise_s": 6.175201204023324,
+      "ranks": [
+        {
+          "variant": "balanced",
+          "placement": "offload",
+          "repeat": 2,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 6.173000884940848,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        },
+        {
+          "variant": "balanced",
+          "placement": "offload",
+          "repeat": 2,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 6.175201204023324,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        }
+      ],
+      "request_through_denoise_s": 6.208880056976341
+    },
+    {
+      "placement": "offload",
+      "repeat": 3,
+      "variant": "balanced",
+      "spans": false,
+      "max_rank_denoise_s": 6.64532369794324,
+      "ranks": [
+        {
+          "variant": "balanced",
+          "placement": "offload",
+          "repeat": 3,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 6.639300850103609,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        },
+        {
+          "variant": "balanced",
+          "placement": "offload",
+          "repeat": 3,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 6.64532369794324,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        }
+      ],
+      "request_through_denoise_s": 6.674966388964094
+    },
+    {
+      "placement": "offload",
+      "repeat": 3,
+      "variant": "naive",
+      "spans": false,
+      "max_rank_denoise_s": 7.051646652049385,
+      "ranks": [
+        {
+          "variant": "naive",
+          "placement": "offload",
+          "repeat": 3,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 7.051646652049385,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        },
+        {
+          "variant": "naive",
+          "placement": "offload",
+          "repeat": 3,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 7.051024719956331,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        }
+      ],
+      "request_through_denoise_s": 7.084552031010389
+    },
+    {
+      "placement": "offload",
+      "repeat": 4,
+      "variant": "naive",
+      "spans": false,
+      "max_rank_denoise_s": 7.095773092005402,
+      "ranks": [
+        {
+          "variant": "naive",
+          "placement": "offload",
+          "repeat": 4,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 7.095499148010276,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        },
+        {
+          "variant": "naive",
+          "placement": "offload",
+          "repeat": 4,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 7.095773092005402,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        }
+      ],
+      "request_through_denoise_s": 7.13184960198123
+    },
+    {
+      "placement": "offload",
+      "repeat": 4,
+      "variant": "balanced",
+      "spans": false,
+      "max_rank_denoise_s": 6.674696709960699,
+      "ranks": [
+        {
+          "variant": "balanced",
+          "placement": "offload",
+          "repeat": 4,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 6.6691525869537145,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        },
+        {
+          "variant": "balanced",
+          "placement": "offload",
+          "repeat": 4,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 6.674696709960699,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        }
+      ],
+      "request_through_denoise_s": 6.706029749009758
+    },
+    {
+      "placement": "resident",
+      "repeat": 0,
+      "variant": "naive",
+      "spans": false,
+      "max_rank_denoise_s": 5.513388926978223,
+      "ranks": [
+        {
+          "variant": "naive",
+          "placement": "resident",
+          "repeat": 0,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 5.389953969977796,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        },
+        {
+          "variant": "naive",
+          "placement": "resident",
+          "repeat": 0,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 5.513388926978223,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        }
+      ],
+      "request_through_denoise_s": 6.996302490006201
+    },
+    {
+      "placement": "resident",
+      "repeat": 0,
+      "variant": "balanced",
+      "spans": false,
+      "max_rank_denoise_s": 5.009035327006131,
+      "ranks": [
+        {
+          "variant": "balanced",
+          "placement": "resident",
+          "repeat": 0,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 5.009035327006131,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        },
+        {
+          "variant": "balanced",
+          "placement": "resident",
+          "repeat": 0,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 5.008858661050908,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        }
+      ],
+      "request_through_denoise_s": 5.040928815025836
+    },
+    {
+      "placement": "resident",
+      "repeat": 1,
+      "variant": "balanced",
+      "spans": true,
+      "max_rank_denoise_s": 5.018375109997578,
+      "ranks": [
+        {
+          "variant": "balanced",
+          "placement": "resident",
+          "repeat": 1,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 5.018375109997578,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 40,
+          "kv_span_median_ms": 19.386962890625,
+          "kv_median_with_prefetch_ms": null,
+          "kv_median_without_prefetch_ms": 19.386962890625,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0,
+              "stage_ms": {
+                "qkv_proj": 171.70697784423828,
+                "ring_assembly": 13.367199778556824,
+                "ring_pool": 28.112223863601685,
+                "ring_pool_gather": 34.436447978019714,
+                "ring_score_mask": 9.072287917137146,
+                "ring_demand_sync": 1.7272320196498185,
+                "ring_kv_exchange": 194.03404808044434,
+                "ring_workspace": 39.82591986656189,
+                "ring_fine_native": 132.2451515197754,
+                "ring_unpack": 4.641119986772537,
+                "attention": 472.6049270629883,
+                "out_proj": 50.550559520721436,
+                "feed_forward": 335.6864929199219,
+                "block_total": 1232.5202560424805
+              },
+              "ring_sent_bytes": 2587934720,
+              "ring_received_bytes": 2582487040
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0,
+              "stage_ms": {
+                "qkv_proj": 172.6665916442871,
+                "ring_assembly": 13.387807965278625,
+                "ring_pool": 28.098591804504395,
+                "ring_pool_gather": 34.636800050735474,
+                "ring_score_mask": 8.95555192232132,
+                "ring_demand_sync": 1.759071976877749,
+                "ring_kv_exchange": 194.1437110900879,
+                "ring_workspace": 39.84239959716797,
+                "ring_fine_native": 132.41430377960205,
+                "ring_unpack": 4.635711967945099,
+                "attention": 472.9916801452637,
+                "out_proj": 50.610976219177246,
+                "feed_forward": 336.54460525512695,
+                "block_total": 1235.2219848632812
+              },
+              "ring_sent_bytes": 2587934720,
+              "ring_received_bytes": 2582487040
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0,
+              "stage_ms": {
+                "qkv_proj": 173.17375946044922,
+                "ring_assembly": 13.37279987335205,
+                "ring_pool": 28.12489604949951,
+                "ring_pool_gather": 33.52304017543793,
+                "ring_score_mask": 8.980768024921417,
+                "ring_demand_sync": 1.7648319737054408,
+                "ring_kv_exchange": 193.8197422027588,
+                "ring_workspace": 39.855711936950684,
+                "ring_fine_native": 132.7233600616455,
+                "ring_unpack": 4.642431974411011,
+                "attention": 471.95999908447266,
+                "out_proj": 50.582783699035645,
+                "feed_forward": 337.4318084716797,
+                "block_total": 1235.8657913208008
+              },
+              "ring_sent_bytes": 2587934720,
+              "ring_received_bytes": 2582487040
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0,
+              "stage_ms": {
+                "qkv_proj": 173.2488307952881,
+                "ring_assembly": 13.395295977592468,
+                "ring_pool": 28.123135805130005,
+                "ring_pool_gather": 32.10524833202362,
+                "ring_score_mask": 9.034848034381866,
+                "ring_demand_sync": 1.7510080125648528,
+                "ring_kv_exchange": 193.73727989196777,
+                "ring_workspace": 39.870431900024414,
+                "ring_fine_native": 132.72156810760498,
+                "ring_unpack": 4.644383996725082,
+                "attention": 470.5310401916504,
+                "out_proj": 50.60147190093994,
+                "feed_forward": 337.40576553344727,
+                "block_total": 1234.1626586914062
+              },
+              "ring_sent_bytes": 2587934720,
+              "ring_received_bytes": 2582487040
+            }
+          ],
+          "layer_forwards": 40,
+          "stage_ms": {
+            "qkv_proj": 690.7961597442627,
+            "ring_assembly": 53.52310359477997,
+            "ring_pool": 112.4588475227356,
+            "ring_pool_gather": 134.70153653621674,
+            "ring_score_mask": 36.04345589876175,
+            "ring_demand_sync": 7.002143982797861,
+            "ring_kv_exchange": 775.7347812652588,
+            "ring_workspace": 159.39446330070496,
+            "ring_fine_native": 530.1043834686279,
+            "ring_unpack": 18.56364792585373,
+            "attention": 1888.087646484375,
+            "out_proj": 202.34579133987427,
+            "feed_forward": 1347.0686721801758,
+            "block_total": 4937.770690917969
+          },
+          "ring_phases": {
+            "pooled_qkv": {
+              "calls": 40,
+              "bytes_sent": 464486400,
+              "bytes_recv": 533299200
+            },
+            "full_kv_workspace": {
+              "calls": 40,
+              "bytes_sent": 9887252480,
+              "bytes_recv": 9796648960
+            }
+          },
+          "ring_sent_bytes": 10351738880,
+          "ring_received_bytes": 10329948160
+        },
+        {
+          "variant": "balanced",
+          "placement": "resident",
+          "repeat": 1,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 5.01793342793826,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 40,
+          "kv_span_median_ms": 19.53057861328125,
+          "kv_median_with_prefetch_ms": null,
+          "kv_median_without_prefetch_ms": 19.53057861328125,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0,
+              "stage_ms": {
+                "qkv_proj": 172.61987209320068,
+                "ring_assembly": 13.245312094688416,
+                "ring_pool": 29.985439777374268,
+                "ring_pool_gather": 10.829279899597168,
+                "ring_score_mask": 9.079519927501678,
+                "ring_demand_sync": 1.7287679412402213,
+                "ring_kv_exchange": 195.3173122406006,
+                "ring_workspace": 40.74380826950073,
+                "ring_fine_native": 148.3604154586792,
+                "ring_unpack": 4.583552002906799,
+                "attention": 468.9450492858887,
+                "out_proj": 51.72319936752319,
+                "feed_forward": 340.90690994262695,
+                "block_total": 1235.3413314819336
+              },
+              "ring_sent_bytes": 2582487040,
+              "ring_received_bytes": 2587934720
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0,
+              "stage_ms": {
+                "qkv_proj": 173.09075355529785,
+                "ring_assembly": 13.241951942443848,
+                "ring_pool": 30.013311862945557,
+                "ring_pool_gather": 10.651296019554138,
+                "ring_score_mask": 8.98879998922348,
+                "ring_demand_sync": 1.9699200009927154,
+                "ring_kv_exchange": 195.12486457824707,
+                "ring_workspace": 40.71276807785034,
+                "ring_fine_native": 148.55535984039307,
+                "ring_unpack": 4.584159970283508,
+                "attention": 468.9099807739258,
+                "out_proj": 51.75654411315918,
+                "feed_forward": 342.35308837890625,
+                "block_total": 1237.6579513549805
+              },
+              "ring_sent_bytes": 2582487040,
+              "ring_received_bytes": 2587934720
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0,
+              "stage_ms": {
+                "qkv_proj": 174.0852165222168,
+                "ring_assembly": 13.242111921310425,
+                "ring_pool": 30.00659203529358,
+                "ring_pool_gather": 10.758432149887085,
+                "ring_score_mask": 9.027519941329956,
+                "ring_demand_sync": 1.7988159947562963,
+                "ring_kv_exchange": 194.92265701293945,
+                "ring_workspace": 40.748127460479736,
+                "ring_fine_native": 148.9270715713501,
+                "ring_unpack": 4.585119992494583,
+                "attention": 469.09686279296875,
+                "out_proj": 51.72624063491821,
+                "feed_forward": 341.5556182861328,
+                "block_total": 1238.2062454223633
+              },
+              "ring_sent_bytes": 2582487040,
+              "ring_received_bytes": 2587934720
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0,
+              "stage_ms": {
+                "qkv_proj": 173.744478225708,
+                "ring_assembly": 13.24067211151123,
+                "ring_pool": 29.987040042877197,
+                "ring_pool_gather": 10.729888081550598,
+                "ring_score_mask": 9.056671977043152,
+                "ring_demand_sync": 1.8243520241230726,
+                "ring_kv_exchange": 194.8528938293457,
+                "ring_workspace": 40.75590467453003,
+                "ring_fine_native": 148.2386245727539,
+                "ring_unpack": 4.583871990442276,
+                "attention": 468.3475227355957,
+                "out_proj": 51.68588829040527,
+                "feed_forward": 341.34783935546875,
+                "block_total": 1236.519874572754
+              },
+              "ring_sent_bytes": 2582487040,
+              "ring_received_bytes": 2587934720
+            }
+          ],
+          "layer_forwards": 40,
+          "stage_ms": {
+            "qkv_proj": 693.5403203964233,
+            "ring_assembly": 52.97004806995392,
+            "ring_pool": 119.9923837184906,
+            "ring_pool_gather": 42.96889615058899,
+            "ring_score_mask": 36.15251183509827,
+            "ring_demand_sync": 7.3218559611123055,
+            "ring_kv_exchange": 780.2177276611328,
+            "ring_workspace": 162.96060848236084,
+            "ring_fine_native": 594.0814714431763,
+            "ring_unpack": 18.336703956127167,
+            "attention": 1875.299415588379,
+            "out_proj": 206.89187240600586,
+            "feed_forward": 1366.1634559631348,
+            "block_total": 4947.725402832031
+          },
+          "ring_phases": {
+            "pooled_qkv": {
+              "calls": 40,
+              "bytes_sent": 533299200,
+              "bytes_recv": 464486400
+            },
+            "full_kv_workspace": {
+              "calls": 40,
+              "bytes_sent": 9796648960,
+              "bytes_recv": 9887252480
+            }
+          },
+          "ring_sent_bytes": 10329948160,
+          "ring_received_bytes": 10351738880
+        }
+      ],
+      "request_through_denoise_s": 5.049654848990031
+    },
+    {
+      "placement": "resident",
+      "repeat": 1,
+      "variant": "naive",
+      "spans": true,
+      "max_rank_denoise_s": 5.413975379080512,
+      "ranks": [
+        {
+          "variant": "naive",
+          "placement": "resident",
+          "repeat": 1,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 5.413469689083286,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 40,
+          "kv_span_median_ms": 20.398681640625,
+          "kv_median_with_prefetch_ms": null,
+          "kv_median_without_prefetch_ms": 20.398681640625,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0,
+              "stage_ms": {
+                "qkv_proj": 172.67827129364014,
+                "ring_assembly": 78.62163066864014,
+                "ring_pool": 31.135040044784546,
+                "ring_pool_gather": 10.941856026649475,
+                "ring_score_mask": 9.011008083820343,
+                "ring_demand_sync": 1.71152004878968,
+                "ring_kv_exchange": 203.90896034240723,
+                "ring_workspace": 40.85897636413574,
+                "ring_fine_native": 165.1240634918213,
+                "ring_unpack": 5.115648031234741,
+                "ring_restore": 16.68556797504425,
+                "attention": 577.8926696777344,
+                "out_proj": 50.53126335144043,
+                "feed_forward": 337.1237449645996,
+                "block_total": 1335.743896484375
+              },
+              "ring_sent_bytes": 3004682240,
+              "ring_received_bytes": 2719109120
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0,
+              "stage_ms": {
+                "qkv_proj": 173.64387130737305,
+                "ring_assembly": 79.27552080154419,
+                "ring_pool": 31.16483163833618,
+                "ring_pool_gather": 10.900223851203918,
+                "ring_score_mask": 8.961247980594635,
+                "ring_demand_sync": 1.7506560028996319,
+                "ring_kv_exchange": 204.1147174835205,
+                "ring_workspace": 40.898207664489746,
+                "ring_fine_native": 165.32377433776855,
+                "ring_unpack": 5.11679995059967,
+                "ring_restore": 16.649152040481567,
+                "attention": 578.9437446594238,
+                "out_proj": 50.60646390914917,
+                "feed_forward": 337.12195205688477,
+                "block_total": 1337.8944396972656
+              },
+              "ring_sent_bytes": 3004682240,
+              "ring_received_bytes": 2719109120
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0,
+              "stage_ms": {
+                "qkv_proj": 173.51110458374023,
+                "ring_assembly": 79.06271886825562,
+                "ring_pool": 31.13980793952942,
+                "ring_pool_gather": 10.923455953598022,
+                "ring_score_mask": 8.962559998035431,
+                "ring_demand_sync": 1.7278720294125378,
+                "ring_kv_exchange": 203.98787117004395,
+                "ring_workspace": 40.91846323013306,
+                "ring_fine_native": 165.39052963256836,
+                "ring_unpack": 5.1182079911231995,
+                "ring_restore": 16.71446406841278,
+                "attention": 578.7264633178711,
+                "out_proj": 50.55494403839111,
+                "feed_forward": 336.9281311035156,
+                "block_total": 1337.6322479248047
+              },
+              "ring_sent_bytes": 3004682240,
+              "ring_received_bytes": 2719109120
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0,
+              "stage_ms": {
+                "qkv_proj": 174.25379371643066,
+                "ring_assembly": 78.16134452819824,
+                "ring_pool": 31.179680109024048,
+                "ring_pool_gather": 10.905856013298035,
+                "ring_score_mask": 9.022591948509216,
+                "ring_demand_sync": 1.8400960275903344,
+                "ring_kv_exchange": 203.8890552520752,
+                "ring_workspace": 40.9114556312561,
+                "ring_fine_native": 165.96598434448242,
+                "ring_unpack": 5.12089604139328,
+                "ring_restore": 16.711935997009277,
+                "attention": 578.5115203857422,
+                "out_proj": 50.58313512802124,
+                "feed_forward": 337.6866264343262,
+                "block_total": 1339.1481018066406
+              },
+              "ring_sent_bytes": 3004682240,
+              "ring_received_bytes": 2719109120
+            }
+          ],
+          "layer_forwards": 40,
+          "stage_ms": {
+            "qkv_proj": 694.0870409011841,
+            "ring_assembly": 315.1212148666382,
+            "ring_pool": 124.6193597316742,
+            "ring_pool_gather": 43.67139184474945,
+            "ring_score_mask": 35.957408010959625,
+            "ring_demand_sync": 7.030144108692184,
+            "ring_kv_exchange": 815.9006042480469,
+            "ring_workspace": 163.58710289001465,
+            "ring_fine_native": 661.8043518066406,
+            "ring_unpack": 20.47155201435089,
+            "ring_restore": 66.76112008094788,
+            "attention": 2314.0743980407715,
+            "out_proj": 202.27580642700195,
+            "feed_forward": 1348.8604545593262,
+            "block_total": 5350.418685913086
+          },
+          "ring_phases": {
+            "tile_assembly": {
+              "calls": 40,
+              "bytes_sent": 0,
+              "bytes_recv": 1660108800
+            },
+            "pooled_qkv": {
+              "calls": 40,
+              "bytes_sent": 516096000,
+              "bytes_recv": 481689600
+            },
+            "sparse_ring_0": {
+              "calls": 40,
+              "bytes_sent": 10949263360,
+              "bytes_recv": 8734638080
+            },
+            "restore_attention": {
+              "calls": 40,
+              "bytes_sent": 553369600,
+              "bytes_recv": 0
+            }
+          },
+          "ring_sent_bytes": 12018728960,
+          "ring_received_bytes": 10876436480
+        },
+        {
+          "variant": "naive",
+          "placement": "resident",
+          "repeat": 1,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 5.413975379080512,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 40,
+          "kv_span_median_ms": 20.439788818359375,
+          "kv_median_with_prefetch_ms": null,
+          "kv_median_without_prefetch_ms": 20.439788818359375,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0,
+              "stage_ms": {
+                "qkv_proj": 171.7536973953247,
+                "ring_assembly": 62.902846813201904,
+                "ring_pool": 26.93177604675293,
+                "ring_pool_gather": 18.19814395904541,
+                "ring_score_mask": 9.050943911075592,
+                "ring_demand_sync": 1.7107199835591018,
+                "ring_kv_exchange": 204.2652473449707,
+                "ring_workspace": 39.39868783950806,
+                "ring_fine_native": 107.36358261108398,
+                "ring_unpack": 4.097087979316711,
+                "ring_restore": 77.66633605957031,
+                "attention": 573.0239715576172,
+                "out_proj": 51.82435178756714,
+                "feed_forward": 343.52624130249023,
+                "block_total": 1337.2300415039062
+              },
+              "ring_sent_bytes": 2719109120,
+              "ring_received_bytes": 3004682240
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0,
+              "stage_ms": {
+                "qkv_proj": 172.84378051757812,
+                "ring_assembly": 62.87276840209961,
+                "ring_pool": 26.905951738357544,
+                "ring_pool_gather": 18.199935913085938,
+                "ring_score_mask": 8.972352027893066,
+                "ring_demand_sync": 1.9748480457346886,
+                "ring_kv_exchange": 204.38387298583984,
+                "ring_workspace": 39.43391990661621,
+                "ring_fine_native": 107.4601583480835,
+                "ring_unpack": 4.098080068826675,
+                "ring_restore": 77.64873552322388,
+                "attention": 573.4037780761719,
+                "out_proj": 51.867584228515625,
+                "feed_forward": 343.83603286743164,
+                "block_total": 1339.5690460205078
+              },
+              "ring_sent_bytes": 2719109120,
+              "ring_received_bytes": 3004682240
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0,
+              "stage_ms": {
+                "qkv_proj": 172.31788635253906,
+                "ring_assembly": 62.97324800491333,
+                "ring_pool": 26.925056219100952,
+                "ring_pool_gather": 18.15072011947632,
+                "ring_score_mask": 8.993664026260376,
+                "ring_demand_sync": 1.994912042049691,
+                "ring_kv_exchange": 204.2329616546631,
+                "ring_workspace": 39.47830367088318,
+                "ring_fine_native": 107.6599988937378,
+                "ring_unpack": 4.098208010196686,
+                "ring_restore": 77.5468168258667,
+                "attention": 573.5135955810547,
+                "out_proj": 51.84108877182007,
+                "feed_forward": 344.02681732177734,
+                "block_total": 1339.3303680419922
+              },
+              "ring_sent_bytes": 2719109120,
+              "ring_received_bytes": 3004682240
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0,
+              "stage_ms": {
+                "qkv_proj": 173.0674591064453,
+                "ring_assembly": 62.83030414581299,
+                "ring_pool": 26.893215894699097,
+                "ring_pool_gather": 18.260480046272278,
+                "ring_score_mask": 9.021728038787842,
+                "ring_demand_sync": 1.7540479726158082,
+                "ring_kv_exchange": 204.4159049987793,
+                "ring_workspace": 39.45129609107971,
+                "ring_fine_native": 107.43171310424805,
+                "ring_unpack": 4.0968000292778015,
+                "ring_restore": 78.4237117767334,
+                "attention": 574.0243148803711,
+                "out_proj": 51.85206413269043,
+                "feed_forward": 344.4001235961914,
+                "block_total": 1340.8941345214844
+              },
+              "ring_sent_bytes": 2719109120,
+              "ring_received_bytes": 3004682240
+            }
+          ],
+          "layer_forwards": 40,
+          "stage_ms": {
+            "qkv_proj": 689.9828233718872,
+            "ring_assembly": 251.57916736602783,
+            "ring_pool": 107.65599989891052,
+            "ring_pool_gather": 72.80928003787994,
+            "ring_score_mask": 36.038688004016876,
+            "ring_demand_sync": 7.43452804395929,
+            "ring_kv_exchange": 817.2979869842529,
+            "ring_workspace": 157.76220750808716,
+            "ring_fine_native": 429.9154529571533,
+            "ring_unpack": 16.390176087617874,
+            "ring_restore": 311.2856001853943,
+            "attention": 2293.965660095215,
+            "out_proj": 207.38508892059326,
+            "feed_forward": 1375.7892150878906,
+            "block_total": 5357.023590087891
+          },
+          "ring_phases": {
+            "tile_assembly": {
+              "calls": 40,
+              "bytes_sent": 1660108800,
+              "bytes_recv": 0
+            },
+            "pooled_qkv": {
+              "calls": 40,
+              "bytes_sent": 481689600,
+              "bytes_recv": 516096000
+            },
+            "sparse_ring_0": {
+              "calls": 40,
+              "bytes_sent": 8734638080,
+              "bytes_recv": 10949263360
+            },
+            "restore_attention": {
+              "calls": 40,
+              "bytes_sent": 0,
+              "bytes_recv": 553369600
+            }
+          },
+          "ring_sent_bytes": 10876436480,
+          "ring_received_bytes": 12018728960
+        }
+      ],
+      "request_through_denoise_s": 5.441453999024816
+    },
+    {
+      "placement": "resident",
+      "repeat": 2,
+      "variant": "naive",
+      "spans": false,
+      "max_rank_denoise_s": 5.413900170940906,
+      "ranks": [
+        {
+          "variant": "naive",
+          "placement": "resident",
+          "repeat": 2,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 5.413900170940906,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        },
+        {
+          "variant": "naive",
+          "placement": "resident",
+          "repeat": 2,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 5.411738882074133,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        }
+      ],
+      "request_through_denoise_s": 5.443323395913467
+    },
+    {
+      "placement": "resident",
+      "repeat": 2,
+      "variant": "balanced",
+      "spans": false,
+      "max_rank_denoise_s": 5.016183059080504,
+      "ranks": [
+        {
+          "variant": "balanced",
+          "placement": "resident",
+          "repeat": 2,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 5.0140833330806345,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        },
+        {
+          "variant": "balanced",
+          "placement": "resident",
+          "repeat": 2,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 5.016183059080504,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        }
+      ],
+      "request_through_denoise_s": 5.045892220106907
+    },
+    {
+      "placement": "resident",
+      "repeat": 3,
+      "variant": "balanced",
+      "spans": false,
+      "max_rank_denoise_s": 5.018819720949978,
+      "ranks": [
+        {
+          "variant": "balanced",
+          "placement": "resident",
+          "repeat": 3,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 5.018819720949978,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        },
+        {
+          "variant": "balanced",
+          "placement": "resident",
+          "repeat": 3,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 5.016882296069525,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        }
+      ],
+      "request_through_denoise_s": 5.046729956986383
+    },
+    {
+      "placement": "resident",
+      "repeat": 3,
+      "variant": "naive",
+      "spans": false,
+      "max_rank_denoise_s": 5.4138536910759285,
+      "ranks": [
+        {
+          "variant": "naive",
+          "placement": "resident",
+          "repeat": 3,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 5.409519077977166,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        },
+        {
+          "variant": "naive",
+          "placement": "resident",
+          "repeat": 3,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 5.4138536910759285,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        }
+      ],
+      "request_through_denoise_s": 5.443428498925641
+    },
+    {
+      "placement": "resident",
+      "repeat": 4,
+      "variant": "naive",
+      "spans": false,
+      "max_rank_denoise_s": 5.415964284911752,
+      "ranks": [
+        {
+          "variant": "naive",
+          "placement": "resident",
+          "repeat": 4,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 5.414060594048351,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        },
+        {
+          "variant": "naive",
+          "placement": "resident",
+          "repeat": 4,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 5.415964284911752,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        }
+      ],
+      "request_through_denoise_s": 5.446688888943754
+    },
+    {
+      "placement": "resident",
+      "repeat": 4,
+      "variant": "balanced",
+      "spans": false,
+      "max_rank_denoise_s": 5.023838617024012,
+      "ranks": [
+        {
+          "variant": "balanced",
+          "placement": "resident",
+          "repeat": 4,
+          "rank": 0,
+          "blocks": 10,
+          "denoise_s": 5.0236642400268465,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        },
+        {
+          "variant": "balanced",
+          "placement": "resident",
+          "repeat": 4,
+          "rank": 1,
+          "blocks": 10,
+          "denoise_s": 5.023838617024012,
+          "prefetch_device_ms": 0,
+          "prefetch_host_ms": 0,
+          "prefetch_bytes": 0,
+          "weight_ready_device_ms": 0,
+          "weight_ready_host_ms": 0,
+          "weight_ready_bytes": 0,
+          "kv_prefetch_intersection_ms": 0.0,
+          "kv_spans_with_prefetch_overlap": 0,
+          "kv_spans": 0,
+          "kv_span_median_ms": null,
+          "forwards": [
+            {
+              "step": 0,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 1,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 2,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            },
+            {
+              "step": 3,
+              "prefetch_device_ms": 0,
+              "prefetch_host_ms": 0,
+              "prefetch_bytes": 0,
+              "weight_ready_device_ms": 0,
+              "weight_ready_host_ms": 0,
+              "weight_ready_bytes": 0,
+              "kv_prefetch_intersection_ms": 0.0
+            }
+          ]
+        }
+      ],
+      "request_through_denoise_s": 5.05794170498848
+    }
+  ],
+  "host_local_root": "/tmp/h3-optimization",
+  "host_local_artifacts": {
+    "matched-memory/profile.log": {
+      "bytes": 487637,
+      "sha256": "d898a8370f62f3147a4e0e3598dd1510bcf22d1904a0f07eb403ed8502afb3c7"
+    },
+    "matched-memory/timeline-rank0.jsonl": {
+      "bytes": 40411,
+      "sha256": "b811cb06506614228aab4eaae0584cc21b5fea0d4336cef55acf9a7ce60a8186"
+    },
+    "matched-memory/timeline-rank1.jsonl": {
+      "bytes": 40438,
+      "sha256": "633001fec2e7a7680e213aed3d8364a714c9267907a4a3e96093f606bcb810ed"
+    },
+    "matched-memory/summary.json": {
+      "bytes": 117126,
+      "sha256": "5c3c882a934707ba910ef3630cd4cfdd1612f93745bab97b66e4c8bd473def43"
+    },
+    "matched-memory/matched_memory.py": {
+      "bytes": 9827,
+      "sha256": "57710a64beea9b6ed1e3fcd6ff009efd366bc7c1058e8f2420026732b0f8df10"
+    },
+    "matched-memory/attribute.py": {
+      "bytes": 4300,
+      "sha256": "b292a9774a14650ec414a542f394559c6b2dde7641f0695b50b5972d0ac83c51"
+    }
+  }
+}

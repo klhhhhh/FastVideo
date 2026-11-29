@@ -1,0 +1,200 @@
+[
+  {
+    "prompt_id": "harbor_tracking_shot",
+    "seed": 1000,
+    "step": 0,
+    "layer": 0,
+    "heads": 56,
+    "tokens": 17163,
+    "captured_mask_equal": true,
+    "modes": [
+      {
+        "mode": "full-tile-balanced",
+        "samples_ms": [
+          43.51102910004556,
+          43.53544604964554,
+          43.57523599173874,
+          43.6431480338797,
+          43.414585990831256,
+          43.483937974087894,
+          43.31921099219471
+        ],
+        "median_ms": 43.51102910004556,
+        "per_rank": [
+          {
+            "rank": 0,
+            "local_tokens": 8621,
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "mismatches": 0
+          },
+          {
+            "rank": 1,
+            "local_tokens": 8542,
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "mismatches": 0
+          }
+        ]
+      },
+      {
+        "mode": "bf16-tile-overlap",
+        "samples_ms": [
+          41.30605608224869,
+          40.97971704322845,
+          40.983547922223806,
+          40.98162904847413,
+          41.00469592958689,
+          40.89273395948112,
+          41.01498099043965
+        ],
+        "median_ms": 40.983547922223806,
+        "per_rank": [
+          {
+            "rank": 0,
+            "local_tokens": 8621,
+            "max_abs": 0.125,
+            "rel_l2": 0.002306990558281541,
+            "mismatches": 0
+          },
+          {
+            "rank": 1,
+            "local_tokens": 8542,
+            "max_abs": 0.0625,
+            "rel_l2": 0.002161165699362755,
+            "mismatches": 0
+          }
+        ]
+      },
+      {
+        "mode": "tile-overlap",
+        "samples_ms": [
+          39.94380496442318,
+          39.894412038847804,
+          39.827567990869284,
+          39.80547306127846,
+          39.8572210688144,
+          39.889014908112586,
+          39.81187101453543
+        ],
+        "median_ms": 39.8572210688144,
+        "per_rank": [
+          {
+            "rank": 0,
+            "local_tokens": 8621,
+            "max_abs": 0.125,
+            "rel_l2": 0.0007625166326761246,
+            "mismatches": 0
+          },
+          {
+            "rank": 1,
+            "local_tokens": 8542,
+            "max_abs": 0.03125,
+            "rel_l2": 0.0006619243649765849,
+            "mismatches": 0
+          }
+        ]
+      }
+    ],
+    "raw_file": "/tmp/h3-optimization/forward-study/replay-step_000_layer_000.json"
+  },
+  {
+    "prompt_id": "harbor_tracking_shot",
+    "seed": 1000,
+    "step": 2,
+    "layer": 25,
+    "heads": 56,
+    "tokens": 17163,
+    "captured_mask_equal": true,
+    "modes": [
+      {
+        "mode": "full-tile-balanced",
+        "samples_ms": [
+          43.510179966688156,
+          43.59122703317553,
+          43.60255494248122,
+          43.56769798323512,
+          43.41285501141101,
+          45.18196790013462,
+          43.44610602129251
+        ],
+        "median_ms": 43.56769798323512,
+        "per_rank": [
+          {
+            "rank": 0,
+            "local_tokens": 8621,
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "mismatches": 0
+          },
+          {
+            "rank": 1,
+            "local_tokens": 8542,
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "mismatches": 0
+          }
+        ]
+      },
+      {
+        "mode": "bf16-tile-overlap",
+        "samples_ms": [
+          41.09668103046715,
+          40.86850804742426,
+          41.10204696189612,
+          41.202611988410354,
+          40.933995973318815,
+          40.98969197366387,
+          40.88385705836117
+        ],
+        "median_ms": 40.98969197366387,
+        "per_rank": [
+          {
+            "rank": 0,
+            "local_tokens": 8621,
+            "max_abs": 0.5,
+            "rel_l2": 0.0022906125523149967,
+            "mismatches": 48
+          },
+          {
+            "rank": 1,
+            "local_tokens": 8542,
+            "max_abs": 0.5,
+            "rel_l2": 0.0023167573381215334,
+            "mismatches": 50
+          }
+        ]
+      },
+      {
+        "mode": "tile-overlap",
+        "samples_ms": [
+          39.99442595522851,
+          39.98032596427947,
+          40.11287109460682,
+          39.88582897000015,
+          39.86569796688855,
+          39.85100600402802,
+          39.74470100365579
+        ],
+        "median_ms": 39.88582897000015,
+        "per_rank": [
+          {
+            "rank": 0,
+            "local_tokens": 8621,
+            "max_abs": 0.5,
+            "rel_l2": 0.0005327827529981732,
+            "mismatches": 3
+          },
+          {
+            "rank": 1,
+            "local_tokens": 8542,
+            "max_abs": 0.5,
+            "rel_l2": 0.0004184241406619549,
+            "mismatches": 0
+          }
+        ]
+      }
+    ],
+    "raw_file": "/tmp/h3-optimization/forward-study/replay-step_002_layer_025.json"
+  }
+]

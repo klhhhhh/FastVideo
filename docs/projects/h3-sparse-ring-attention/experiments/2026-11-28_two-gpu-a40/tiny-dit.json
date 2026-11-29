@@ -1,0 +1,349 @@
+{
+  "tokens": 1315,
+  "cases": [
+    {
+      "variant": "ulysses",
+      "ranks": [
+        {
+          "rank": 0,
+          "video": {
+            "max_abs": 0.0,
+            "squared_error": 0.0,
+            "squared_reference": 77987.078125,
+            "close": true
+          },
+          "audio": {
+            "max_abs": 0.0,
+            "squared_error": 0.0,
+            "squared_reference": 74.1376953125,
+            "close": true
+          },
+          "adapters": [
+            "DistributedAttention_VSA",
+            "DistributedAttention_VSA"
+          ]
+        },
+        {
+          "rank": 1,
+          "video": {
+            "max_abs": 0.0,
+            "squared_error": 0.0,
+            "squared_reference": 77987.078125,
+            "close": true
+          },
+          "audio": {
+            "max_abs": 0.0,
+            "squared_error": 0.0,
+            "squared_reference": 74.1376953125,
+            "close": true
+          },
+          "adapters": [
+            "DistributedAttention_VSA",
+            "DistributedAttention_VSA"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "naive",
+      "ranks": [
+        {
+          "rank": 0,
+          "video": {
+            "max_abs": 0.03125,
+            "squared_error": 0.40563106536865234,
+            "squared_reference": 77987.078125,
+            "close": true
+          },
+          "audio": {
+            "max_abs": 0.0078125,
+            "squared_error": 0.0003003515303134918,
+            "squared_reference": 74.1376953125,
+            "close": true
+          },
+          "adapters": [
+            "H3SparseRingAttention",
+            "H3SparseRingAttention"
+          ]
+        },
+        {
+          "rank": 1,
+          "video": {
+            "max_abs": 0.03125,
+            "squared_error": 0.40563106536865234,
+            "squared_reference": 77987.078125,
+            "close": true
+          },
+          "audio": {
+            "max_abs": 0.0078125,
+            "squared_error": 0.0003003515303134918,
+            "squared_reference": 74.1376953125,
+            "close": true
+          },
+          "adapters": [
+            "H3SparseRingAttention",
+            "H3SparseRingAttention"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "balanced",
+      "ranks": [
+        {
+          "rank": 0,
+          "video": {
+            "max_abs": 0.03125,
+            "squared_error": 0.3749595284461975,
+            "squared_reference": 77987.078125,
+            "close": true
+          },
+          "audio": {
+            "max_abs": 0.0078125,
+            "squared_error": 0.00038487091660499573,
+            "squared_reference": 74.1376953125,
+            "close": true
+          },
+          "adapters": [
+            "H3SparseRingAttention",
+            "H3SparseRingAttention"
+          ]
+        },
+        {
+          "rank": 1,
+          "video": {
+            "max_abs": 0.03125,
+            "squared_error": 0.3749595284461975,
+            "squared_reference": 77987.078125,
+            "close": true
+          },
+          "audio": {
+            "max_abs": 0.0078125,
+            "squared_error": 0.00038487091660499573,
+            "squared_reference": 74.1376953125,
+            "close": true
+          },
+          "adapters": [
+            "H3SparseRingAttention",
+            "H3SparseRingAttention"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "lockstep",
+      "ranks": [
+        {
+          "rank": 0,
+          "video": {
+            "max_abs": 0.03125,
+            "squared_error": 0.3714650869369507,
+            "squared_reference": 77987.078125,
+            "close": true
+          },
+          "audio": {
+            "max_abs": 0.0078125,
+            "squared_error": 0.00042477622628211975,
+            "squared_reference": 74.1376953125,
+            "close": true
+          },
+          "adapters": [
+            "H3SparseRingAttention",
+            "H3SparseRingAttention"
+          ]
+        },
+        {
+          "rank": 1,
+          "video": {
+            "max_abs": 0.03125,
+            "squared_error": 0.3714650869369507,
+            "squared_reference": 77987.078125,
+            "close": true
+          },
+          "audio": {
+            "max_abs": 0.0078125,
+            "squared_error": 0.00042477622628211975,
+            "squared_reference": 74.1376953125,
+            "close": true
+          },
+          "adapters": [
+            "H3SparseRingAttention",
+            "H3SparseRingAttention"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "direct",
+      "ranks": [
+        {
+          "rank": 0,
+          "video": {
+            "max_abs": 0.03125,
+            "squared_error": 0.3714650869369507,
+            "squared_reference": 77987.078125,
+            "close": true
+          },
+          "audio": {
+            "max_abs": 0.0078125,
+            "squared_error": 0.00042477622628211975,
+            "squared_reference": 74.1376953125,
+            "close": true
+          },
+          "adapters": [
+            "H3SparseRingAttention",
+            "H3SparseRingAttention"
+          ]
+        },
+        {
+          "rank": 1,
+          "video": {
+            "max_abs": 0.03125,
+            "squared_error": 0.3714650869369507,
+            "squared_reference": 77987.078125,
+            "close": true
+          },
+          "audio": {
+            "max_abs": 0.0078125,
+            "squared_error": 0.00042477622628211975,
+            "squared_reference": 74.1376953125,
+            "close": true
+          },
+          "adapters": [
+            "H3SparseRingAttention",
+            "H3SparseRingAttention"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "alltoallv",
+      "ranks": [
+        {
+          "rank": 0,
+          "video": {
+            "max_abs": 0.03125,
+            "squared_error": 0.3714650869369507,
+            "squared_reference": 77987.078125,
+            "close": true
+          },
+          "audio": {
+            "max_abs": 0.0078125,
+            "squared_error": 0.00042477622628211975,
+            "squared_reference": 74.1376953125,
+            "close": true
+          },
+          "adapters": [
+            "H3SparseRingAttention",
+            "H3SparseRingAttention"
+          ]
+        },
+        {
+          "rank": 1,
+          "video": {
+            "max_abs": 0.03125,
+            "squared_error": 0.3714650869369507,
+            "squared_reference": 77987.078125,
+            "close": true
+          },
+          "audio": {
+            "max_abs": 0.0078125,
+            "squared_error": 0.00042477622628211975,
+            "squared_reference": 74.1376953125,
+            "close": true
+          },
+          "adapters": [
+            "H3SparseRingAttention",
+            "H3SparseRingAttention"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "overlap",
+      "ranks": [
+        {
+          "rank": 0,
+          "video": {
+            "max_abs": 0.03125,
+            "squared_error": 0.3714650869369507,
+            "squared_reference": 77987.078125,
+            "close": true
+          },
+          "audio": {
+            "max_abs": 0.0078125,
+            "squared_error": 0.00042477622628211975,
+            "squared_reference": 74.1376953125,
+            "close": true
+          },
+          "adapters": [
+            "H3SparseRingAttention",
+            "H3SparseRingAttention"
+          ]
+        },
+        {
+          "rank": 1,
+          "video": {
+            "max_abs": 0.03125,
+            "squared_error": 0.3714650869369507,
+            "squared_reference": 77987.078125,
+            "close": true
+          },
+          "audio": {
+            "max_abs": 0.0078125,
+            "squared_error": 0.00042477622628211975,
+            "squared_reference": 74.1376953125,
+            "close": true
+          },
+          "adapters": [
+            "H3SparseRingAttention",
+            "H3SparseRingAttention"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "planned",
+      "ranks": [
+        {
+          "rank": 0,
+          "video": {
+            "max_abs": 0.03125,
+            "squared_error": 0.39357686042785645,
+            "squared_reference": 77987.078125,
+            "close": true
+          },
+          "audio": {
+            "max_abs": 0.0078125,
+            "squared_error": 0.0005794772878289223,
+            "squared_reference": 74.1376953125,
+            "close": true
+          },
+          "adapters": [
+            "H3SparseRingAttention",
+            "H3SparseRingAttention"
+          ]
+        },
+        {
+          "rank": 1,
+          "video": {
+            "max_abs": 0.03125,
+            "squared_error": 0.39357686042785645,
+            "squared_reference": 77987.078125,
+            "close": true
+          },
+          "audio": {
+            "max_abs": 0.0078125,
+            "squared_error": 0.0005794772878289223,
+            "squared_reference": 74.1376953125,
+            "close": true
+          },
+          "adapters": [
+            "H3SparseRingAttention",
+            "H3SparseRingAttention"
+          ]
+        }
+      ]
+    }
+  ]
+}

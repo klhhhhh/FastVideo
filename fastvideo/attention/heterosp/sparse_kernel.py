@@ -75,3 +75,52 @@ def accumulate_cuda(q, k, v, qtiles, ktiles, mask, state, scale) -> None:
                                                                         32,
                                                                         64,
                                                                         num_warps=4)
+
+
+@triton.jit
+def _merge_partials(A, B, X, Y, OUT, LSE, N, H, D: tl.constexpr, AS0, AS1, AS2, AS3, BS0, BS1, BS2, BS3, XS0, XS1, XS2,
+                    YS0, YS1, YS2, ROWS: tl.constexpr, COLS: tl.constexpr):
+    bh = tl.program_id(1)
+    batch, head = bh // H, bh % H
+    row = tl.program_id(0) * ROWS + tl.arange(0, ROWS)
+    col = tl.arange(0, COLS)
+    x = tl.load(X + batch * XS0 + head * XS1 + row * XS2, row < N, other=-float('inf'))
+    y = tl.load(Y + batch * YS0 + head * YS1 + row * YS2, row < N, other=-float('inf'))
+    maximum = tl.maximum(x, y)
+    shift = tl.where(maximum == -float('inf'), 0., maximum)
+    wx, wy = tl.exp(x - shift), tl.exp(y - shift)
+    denominator = wx + wy
+    valid = (row[:, None] < N) & (col[None, :] < D)
+    a = tl.load(A + batch * AS0 + head * AS1 + row[:, None] * AS2 + col[None, :] * AS3, valid, other=0)
+    b = tl.load(B + batch * BS0 + head * BS1 + row[:, None] * BS2 + col[None, :] * BS3, valid, other=0)
+    out = (a * wx[:, None] + b * wy[:, None]) / tl.maximum(denominator[:, None], 1.)
+    tl.store(OUT + (bh * N + row[:, None]) * D + col[None, :], out, valid)
+    tl.store(LSE + bh * N + row, shift + tl.log(denominator), row < N)
+
+
+def merge_cuda(left, right) -> tuple:
+    """Merge BHSD partial outputs and natural-log LSE in one CUDA launch."""
+    a, x = left
+    b, y = right
+    batch, heads, rows, dim = a.shape
+    if rows == 0:
+        return left
+    out = a.new_empty(a.shape, dtype=x.dtype)
+    lse = x.new_empty(x.shape)
+    _merge_partials[(triton.cdiv(rows, 8), batch * heads)](a,
+                                                           b,
+                                                           x,
+                                                           y,
+                                                           out,
+                                                           lse,
+                                                           rows,
+                                                           heads,
+                                                           dim,
+                                                           *a.stride(),
+                                                           *b.stride(),
+                                                           *x.stride(),
+                                                           *y.stride(),
+                                                           8,
+                                                           triton.next_power_of_2(dim),
+                                                           num_warps=4)
+    return out, lse
