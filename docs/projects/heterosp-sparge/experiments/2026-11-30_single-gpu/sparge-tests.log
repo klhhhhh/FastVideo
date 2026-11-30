@@ -1,0 +1,18 @@
+INFO 11-30 01:51:52.545 [__init__.py:47] CUDA is available
+test_reject_nonresearch_inputs_and_duplicates (test_calibration.CalibrationTests.test_reject_nonresearch_inputs_and_duplicates) ... ok
+test_worst_prompt_and_coverage (test_calibration.CalibrationTests.test_worst_prompt_and_coverage) ... ok
+test_adapter_restores_dense_h3_semantics (test_components.ComponentTests.test_adapter_restores_dense_h3_semantics) ... ok
+test_hilbert_cube_adjacency_and_known_orientation (test_components.ComponentTests.test_hilbert_cube_adjacency_and_known_orientation) ... ok
+test_invalid_parameters (test_components.ComponentTests.test_invalid_parameters) ... ok
+test_masked_reference_matches_token_softmax (test_components.ComponentTests.test_masked_reference_matches_token_softmax) ... ok
+test_prefix_and_multiple_video_regions (test_components.ComponentTests.test_prefix_and_multiple_video_regions) ... ok
+test_record_tail_roundtrip_and_corruption (test_components.ComponentTests.test_record_tail_roundtrip_and_corruption) ... ok
+test_traffic_matches_independent_token_enumeration (test_components.ComponentTests.test_traffic_matches_independent_token_enumeration) ... ok
+test_dense_control (test_cuda.CUDATests.test_dense_control) ... ok
+test_installer_leaves_text_refiner_dense (test_cuda.CUDATests.test_installer_leaves_text_refiner_dense) ... ok
+test_native_adapter_and_capture_match_upstream (test_cuda.CUDATests.test_native_adapter_and_capture_match_upstream) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.765s
+
+OK

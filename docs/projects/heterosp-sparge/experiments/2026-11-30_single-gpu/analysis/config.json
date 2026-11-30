@@ -1,0 +1,14 @@
+{
+  "masks": [
+    "runs/2026-11-30_B_B0_h3_final/native/masks/step_000_layer_000.npz",
+    "runs/2026-11-30_B_B0_h3_final/native/masks/step_000_layer_001.npz"
+  ],
+  "output": "runs/2026-11-30_B_B1_final",
+  "ranks": [
+    4,
+    8
+  ],
+  "head_dim": null,
+  "element_bytes": null,
+  "interval": 1
+}

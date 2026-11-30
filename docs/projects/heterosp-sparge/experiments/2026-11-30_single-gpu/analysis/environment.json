@@ -1,0 +1,11 @@
+{
+  "python": "3.12.13 (main, Jun 11 2026, 04:03:08) [Clang 22.1.3 ]",
+  "numpy": "2.5.1",
+  "execution": "cpu_offline",
+  "gpu_used": false,
+  "git_head": "8e4d181f0824270e3671e497f052f0f95712e769",
+  "input_sha256": {
+    "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/native/masks/step_000_layer_000.npz": "1f56911d44ed91828160050365749c06b8f9fb684b8f17004aac6b35ca4dc344",
+    "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/native/masks/step_000_layer_001.npz": "4543caf125632701cb46cd63066ada51b8b1485e32f63dc8d074c48dc0c32dab"
+  }
+}

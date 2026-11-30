@@ -1,0 +1,5883 @@
+{
+  "records": [
+    {
+      "P": 4,
+      "layout": "hilbert_contiguous",
+      "interval": 1,
+      "rho": 2.4265402843601898,
+      "qk_pair_work": [
+        0,
+        216064,
+        0,
+        140104
+      ],
+      "token_counts": [
+        0,
+        128,
+        0,
+        83
+      ],
+      "token_imbalance": 2.4265402843601898,
+      "remote_demand_head": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "remote_demand_by_head": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "remote_demand_tile": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "estimated_kv_bytes_sent": [
+        0,
+        262144,
+        0,
+        169984
+      ],
+      "estimated_kv_bytes_recv": [
+        0,
+        169984,
+        0,
+        262144
+      ],
+      "estimated_tile_kv_bytes_recv": [
+        0,
+        169984,
+        0,
+        262144
+      ],
+      "compute_comm_maximizers_disjoint": false,
+      "forced_query_fraction": 1.0,
+      "forced_key_fraction": 1.0,
+      "qk_sparsity": 0.0,
+      "rows_selected_hist": [
+        {
+          "head": 0,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 0,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 0,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 1,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 1,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 1,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 2,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 2,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 2,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 3,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 3,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 3,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 4,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 4,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 4,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 5,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 5,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 5,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 6,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 6,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 6,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 7,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 7,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 7,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        }
+      ],
+      "work_model": "selected_qk_token_pairs_no_pv_skip_credit",
+      "prompt_id": "tiny_h3",
+      "seed": 2028,
+      "step": 0,
+      "layer": 0,
+      "input_source": "synthetic",
+      "mask_path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/native/masks/step_000_layer_000.npz"
+    },
+    {
+      "P": 4,
+      "layout": "interval_cyclic",
+      "interval": 1,
+      "rho": 2.4265402843601898,
+      "qk_pair_work": [
+        216064,
+        140104,
+        0,
+        0
+      ],
+      "token_counts": [
+        128,
+        83,
+        0,
+        0
+      ],
+      "token_imbalance": 2.4265402843601898,
+      "remote_demand_head": [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remote_demand_by_head": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "remote_demand_tile": [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "estimated_kv_bytes_sent": [
+        262144,
+        169984,
+        0,
+        0
+      ],
+      "estimated_kv_bytes_recv": [
+        169984,
+        262144,
+        0,
+        0
+      ],
+      "estimated_tile_kv_bytes_recv": [
+        169984,
+        262144,
+        0,
+        0
+      ],
+      "compute_comm_maximizers_disjoint": false,
+      "forced_query_fraction": 1.0,
+      "forced_key_fraction": 1.0,
+      "qk_sparsity": 0.0,
+      "rows_selected_hist": [
+        {
+          "head": 0,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 0,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 0,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 1,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 1,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 1,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 2,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 2,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 2,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 3,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 3,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 3,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 4,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 4,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 4,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 5,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 5,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 5,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 6,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 6,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 6,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 7,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 7,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 7,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        }
+      ],
+      "work_model": "selected_qk_token_pairs_no_pv_skip_credit",
+      "prompt_id": "tiny_h3",
+      "seed": 2028,
+      "step": 0,
+      "layer": 0,
+      "input_source": "synthetic",
+      "mask_path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/native/masks/step_000_layer_000.npz"
+    },
+    {
+      "P": 4,
+      "layout": "spatial_3d",
+      "interval": 1,
+      "rho": 2.4265402843601898,
+      "qk_pair_work": [
+        0,
+        216064,
+        0,
+        140104
+      ],
+      "token_counts": [
+        0,
+        128,
+        0,
+        83
+      ],
+      "token_imbalance": 2.4265402843601898,
+      "remote_demand_head": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "remote_demand_by_head": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "remote_demand_tile": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "estimated_kv_bytes_sent": [
+        0,
+        262144,
+        0,
+        169984
+      ],
+      "estimated_kv_bytes_recv": [
+        0,
+        169984,
+        0,
+        262144
+      ],
+      "estimated_tile_kv_bytes_recv": [
+        0,
+        169984,
+        0,
+        262144
+      ],
+      "compute_comm_maximizers_disjoint": false,
+      "forced_query_fraction": 1.0,
+      "forced_key_fraction": 1.0,
+      "qk_sparsity": 0.0,
+      "rows_selected_hist": [
+        {
+          "head": 0,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 0,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 0,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 1,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 1,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 1,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 2,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 2,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 2,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 3,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 3,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 3,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 4,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 4,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 4,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 5,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 5,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 5,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 6,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 6,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 6,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 7,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 7,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 7,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        }
+      ],
+      "work_model": "selected_qk_token_pairs_no_pv_skip_credit",
+      "prompt_id": "tiny_h3",
+      "seed": 2028,
+      "step": 0,
+      "layer": 0,
+      "input_source": "synthetic",
+      "mask_path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/native/masks/step_000_layer_000.npz"
+    },
+    {
+      "P": 8,
+      "layout": "hilbert_contiguous",
+      "interval": 1,
+      "rho": 4.8530805687203795,
+      "qk_pair_work": [
+        0,
+        0,
+        216064,
+        0,
+        0,
+        0,
+        140104,
+        0
+      ],
+      "token_counts": [
+        0,
+        0,
+        128,
+        0,
+        0,
+        0,
+        83,
+        0
+      ],
+      "token_imbalance": 4.8530805687203795,
+      "remote_demand_head": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "remote_demand_by_head": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "remote_demand_tile": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "estimated_kv_bytes_sent": [
+        0,
+        0,
+        262144,
+        0,
+        0,
+        0,
+        169984,
+        0
+      ],
+      "estimated_kv_bytes_recv": [
+        0,
+        0,
+        169984,
+        0,
+        0,
+        0,
+        262144,
+        0
+      ],
+      "estimated_tile_kv_bytes_recv": [
+        0,
+        0,
+        169984,
+        0,
+        0,
+        0,
+        262144,
+        0
+      ],
+      "compute_comm_maximizers_disjoint": false,
+      "forced_query_fraction": 1.0,
+      "forced_key_fraction": 1.0,
+      "qk_sparsity": 0.0,
+      "rows_selected_hist": [
+        {
+          "head": 0,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 0,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 0,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 1,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 1,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 1,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 2,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 2,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 2,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 3,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 3,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 3,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 4,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 4,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 4,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 5,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 5,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 5,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 6,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 6,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 6,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 7,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 7,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 7,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        }
+      ],
+      "work_model": "selected_qk_token_pairs_no_pv_skip_credit",
+      "prompt_id": "tiny_h3",
+      "seed": 2028,
+      "step": 0,
+      "layer": 0,
+      "input_source": "synthetic",
+      "mask_path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/native/masks/step_000_layer_000.npz"
+    },
+    {
+      "P": 8,
+      "layout": "interval_cyclic",
+      "interval": 1,
+      "rho": 4.8530805687203795,
+      "qk_pair_work": [
+        216064,
+        140104,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "token_counts": [
+        128,
+        83,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "token_imbalance": 4.8530805687203795,
+      "remote_demand_head": [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remote_demand_by_head": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "remote_demand_tile": [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated_kv_bytes_sent": [
+        262144,
+        169984,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "estimated_kv_bytes_recv": [
+        169984,
+        262144,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "estimated_tile_kv_bytes_recv": [
+        169984,
+        262144,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "compute_comm_maximizers_disjoint": false,
+      "forced_query_fraction": 1.0,
+      "forced_key_fraction": 1.0,
+      "qk_sparsity": 0.0,
+      "rows_selected_hist": [
+        {
+          "head": 0,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 0,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 0,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 1,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 1,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 1,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 2,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 2,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 2,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 3,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 3,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 3,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 4,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 4,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 4,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 5,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 5,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 5,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 6,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 6,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 6,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 7,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 7,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 7,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        }
+      ],
+      "work_model": "selected_qk_token_pairs_no_pv_skip_credit",
+      "prompt_id": "tiny_h3",
+      "seed": 2028,
+      "step": 0,
+      "layer": 0,
+      "input_source": "synthetic",
+      "mask_path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/native/masks/step_000_layer_000.npz"
+    },
+    {
+      "P": 8,
+      "layout": "spatial_3d",
+      "interval": 1,
+      "rho": 4.8530805687203795,
+      "qk_pair_work": [
+        0,
+        0,
+        216064,
+        0,
+        0,
+        0,
+        140104,
+        0
+      ],
+      "token_counts": [
+        0,
+        0,
+        128,
+        0,
+        0,
+        0,
+        83,
+        0
+      ],
+      "token_imbalance": 4.8530805687203795,
+      "remote_demand_head": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "remote_demand_by_head": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "remote_demand_tile": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "estimated_kv_bytes_sent": [
+        0,
+        0,
+        262144,
+        0,
+        0,
+        0,
+        169984,
+        0
+      ],
+      "estimated_kv_bytes_recv": [
+        0,
+        0,
+        169984,
+        0,
+        0,
+        0,
+        262144,
+        0
+      ],
+      "estimated_tile_kv_bytes_recv": [
+        0,
+        0,
+        169984,
+        0,
+        0,
+        0,
+        262144,
+        0
+      ],
+      "compute_comm_maximizers_disjoint": false,
+      "forced_query_fraction": 1.0,
+      "forced_key_fraction": 1.0,
+      "qk_sparsity": 0.0,
+      "rows_selected_hist": [
+        {
+          "head": 0,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 0,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 0,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 1,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 1,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 1,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 2,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 2,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 2,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 3,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 3,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 3,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 4,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 4,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 4,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 5,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 5,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 5,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 6,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 6,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 6,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 7,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 7,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 7,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        }
+      ],
+      "work_model": "selected_qk_token_pairs_no_pv_skip_credit",
+      "prompt_id": "tiny_h3",
+      "seed": 2028,
+      "step": 0,
+      "layer": 0,
+      "input_source": "synthetic",
+      "mask_path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/native/masks/step_000_layer_000.npz"
+    },
+    {
+      "P": 4,
+      "layout": "hilbert_contiguous",
+      "interval": 1,
+      "rho": 2.4265402843601898,
+      "qk_pair_work": [
+        0,
+        216064,
+        0,
+        140104
+      ],
+      "token_counts": [
+        0,
+        128,
+        0,
+        83
+      ],
+      "token_imbalance": 2.4265402843601898,
+      "remote_demand_head": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "remote_demand_by_head": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "remote_demand_tile": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "estimated_kv_bytes_sent": [
+        0,
+        262144,
+        0,
+        169984
+      ],
+      "estimated_kv_bytes_recv": [
+        0,
+        169984,
+        0,
+        262144
+      ],
+      "estimated_tile_kv_bytes_recv": [
+        0,
+        169984,
+        0,
+        262144
+      ],
+      "compute_comm_maximizers_disjoint": false,
+      "forced_query_fraction": 1.0,
+      "forced_key_fraction": 1.0,
+      "qk_sparsity": 0.0,
+      "rows_selected_hist": [
+        {
+          "head": 0,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 0,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 0,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 1,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 1,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 1,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 2,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 2,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 2,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 3,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 3,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 3,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 4,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 4,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 4,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 5,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 5,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 5,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 6,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 6,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 6,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 7,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 7,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 7,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        }
+      ],
+      "work_model": "selected_qk_token_pairs_no_pv_skip_credit",
+      "prompt_id": "tiny_h3",
+      "seed": 2028,
+      "step": 0,
+      "layer": 1,
+      "input_source": "synthetic",
+      "mask_path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/native/masks/step_000_layer_001.npz"
+    },
+    {
+      "P": 4,
+      "layout": "interval_cyclic",
+      "interval": 1,
+      "rho": 2.4265402843601898,
+      "qk_pair_work": [
+        216064,
+        140104,
+        0,
+        0
+      ],
+      "token_counts": [
+        128,
+        83,
+        0,
+        0
+      ],
+      "token_imbalance": 2.4265402843601898,
+      "remote_demand_head": [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "remote_demand_by_head": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "remote_demand_tile": [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "estimated_kv_bytes_sent": [
+        262144,
+        169984,
+        0,
+        0
+      ],
+      "estimated_kv_bytes_recv": [
+        169984,
+        262144,
+        0,
+        0
+      ],
+      "estimated_tile_kv_bytes_recv": [
+        169984,
+        262144,
+        0,
+        0
+      ],
+      "compute_comm_maximizers_disjoint": false,
+      "forced_query_fraction": 1.0,
+      "forced_key_fraction": 1.0,
+      "qk_sparsity": 0.0,
+      "rows_selected_hist": [
+        {
+          "head": 0,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 0,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 0,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 1,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 1,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 1,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 2,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 2,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 2,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 3,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 3,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 3,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 4,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 4,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 4,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 5,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 5,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 5,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 6,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 6,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 6,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 7,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 7,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 7,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        }
+      ],
+      "work_model": "selected_qk_token_pairs_no_pv_skip_credit",
+      "prompt_id": "tiny_h3",
+      "seed": 2028,
+      "step": 0,
+      "layer": 1,
+      "input_source": "synthetic",
+      "mask_path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/native/masks/step_000_layer_001.npz"
+    },
+    {
+      "P": 4,
+      "layout": "spatial_3d",
+      "interval": 1,
+      "rho": 2.4265402843601898,
+      "qk_pair_work": [
+        0,
+        216064,
+        0,
+        140104
+      ],
+      "token_counts": [
+        0,
+        128,
+        0,
+        83
+      ],
+      "token_imbalance": 2.4265402843601898,
+      "remote_demand_head": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "remote_demand_by_head": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "remote_demand_tile": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "estimated_kv_bytes_sent": [
+        0,
+        262144,
+        0,
+        169984
+      ],
+      "estimated_kv_bytes_recv": [
+        0,
+        169984,
+        0,
+        262144
+      ],
+      "estimated_tile_kv_bytes_recv": [
+        0,
+        169984,
+        0,
+        262144
+      ],
+      "compute_comm_maximizers_disjoint": false,
+      "forced_query_fraction": 1.0,
+      "forced_key_fraction": 1.0,
+      "qk_sparsity": 0.0,
+      "rows_selected_hist": [
+        {
+          "head": 0,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 0,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 0,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 1,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 1,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 1,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 2,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 2,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 2,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 3,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 3,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 3,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 4,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 4,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 4,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 5,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 5,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 5,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 6,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 6,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 6,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 7,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 7,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 7,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        }
+      ],
+      "work_model": "selected_qk_token_pairs_no_pv_skip_credit",
+      "prompt_id": "tiny_h3",
+      "seed": 2028,
+      "step": 0,
+      "layer": 1,
+      "input_source": "synthetic",
+      "mask_path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/native/masks/step_000_layer_001.npz"
+    },
+    {
+      "P": 8,
+      "layout": "hilbert_contiguous",
+      "interval": 1,
+      "rho": 4.8530805687203795,
+      "qk_pair_work": [
+        0,
+        0,
+        216064,
+        0,
+        0,
+        0,
+        140104,
+        0
+      ],
+      "token_counts": [
+        0,
+        0,
+        128,
+        0,
+        0,
+        0,
+        83,
+        0
+      ],
+      "token_imbalance": 4.8530805687203795,
+      "remote_demand_head": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "remote_demand_by_head": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "remote_demand_tile": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "estimated_kv_bytes_sent": [
+        0,
+        0,
+        262144,
+        0,
+        0,
+        0,
+        169984,
+        0
+      ],
+      "estimated_kv_bytes_recv": [
+        0,
+        0,
+        169984,
+        0,
+        0,
+        0,
+        262144,
+        0
+      ],
+      "estimated_tile_kv_bytes_recv": [
+        0,
+        0,
+        169984,
+        0,
+        0,
+        0,
+        262144,
+        0
+      ],
+      "compute_comm_maximizers_disjoint": false,
+      "forced_query_fraction": 1.0,
+      "forced_key_fraction": 1.0,
+      "qk_sparsity": 0.0,
+      "rows_selected_hist": [
+        {
+          "head": 0,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 0,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 0,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 1,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 1,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 1,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 2,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 2,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 2,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 3,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 3,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 3,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 4,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 4,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 4,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 5,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 5,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 5,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 6,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 6,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 6,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 7,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 7,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 7,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        }
+      ],
+      "work_model": "selected_qk_token_pairs_no_pv_skip_credit",
+      "prompt_id": "tiny_h3",
+      "seed": 2028,
+      "step": 0,
+      "layer": 1,
+      "input_source": "synthetic",
+      "mask_path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/native/masks/step_000_layer_001.npz"
+    },
+    {
+      "P": 8,
+      "layout": "interval_cyclic",
+      "interval": 1,
+      "rho": 4.8530805687203795,
+      "qk_pair_work": [
+        216064,
+        140104,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "token_counts": [
+        128,
+        83,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "token_imbalance": 4.8530805687203795,
+      "remote_demand_head": [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remote_demand_by_head": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "remote_demand_tile": [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated_kv_bytes_sent": [
+        262144,
+        169984,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "estimated_kv_bytes_recv": [
+        169984,
+        262144,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "estimated_tile_kv_bytes_recv": [
+        169984,
+        262144,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "compute_comm_maximizers_disjoint": false,
+      "forced_query_fraction": 1.0,
+      "forced_key_fraction": 1.0,
+      "qk_sparsity": 0.0,
+      "rows_selected_hist": [
+        {
+          "head": 0,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 0,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 0,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 1,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 1,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 1,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 2,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 2,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 2,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 3,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 3,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 3,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 4,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 4,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 4,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 5,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 5,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 5,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 6,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 6,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 6,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 7,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 7,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 7,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        }
+      ],
+      "work_model": "selected_qk_token_pairs_no_pv_skip_credit",
+      "prompt_id": "tiny_h3",
+      "seed": 2028,
+      "step": 0,
+      "layer": 1,
+      "input_source": "synthetic",
+      "mask_path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/native/masks/step_000_layer_001.npz"
+    },
+    {
+      "P": 8,
+      "layout": "spatial_3d",
+      "interval": 1,
+      "rho": 4.8530805687203795,
+      "qk_pair_work": [
+        0,
+        0,
+        216064,
+        0,
+        0,
+        0,
+        140104,
+        0
+      ],
+      "token_counts": [
+        0,
+        0,
+        128,
+        0,
+        0,
+        0,
+        83,
+        0
+      ],
+      "token_imbalance": 4.8530805687203795,
+      "remote_demand_head": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "remote_demand_by_head": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "remote_demand_tile": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "estimated_kv_bytes_sent": [
+        0,
+        0,
+        262144,
+        0,
+        0,
+        0,
+        169984,
+        0
+      ],
+      "estimated_kv_bytes_recv": [
+        0,
+        0,
+        169984,
+        0,
+        0,
+        0,
+        262144,
+        0
+      ],
+      "estimated_tile_kv_bytes_recv": [
+        0,
+        0,
+        169984,
+        0,
+        0,
+        0,
+        262144,
+        0
+      ],
+      "compute_comm_maximizers_disjoint": false,
+      "forced_query_fraction": 1.0,
+      "forced_key_fraction": 1.0,
+      "qk_sparsity": 0.0,
+      "rows_selected_hist": [
+        {
+          "head": 0,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 0,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 0,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 1,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 1,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 1,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 2,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 2,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 2,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 3,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 3,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 3,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 4,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 4,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 4,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 5,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 5,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 5,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 6,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 6,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 6,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        },
+        {
+          "head": 7,
+          "modality": "text",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 7,
+          "forced_key_tokens": 7
+        },
+        {
+          "head": 7,
+          "modality": "audio",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 12,
+          "forced_key_tokens": 12
+        },
+        {
+          "head": 7,
+          "modality": "video",
+          "selected_keys_hist": [
+            0,
+            0,
+            0,
+            0,
+            192
+          ],
+          "weighting": "true_query_tokens",
+          "forced_query_tokens": 192,
+          "forced_key_tokens": 192
+        }
+      ],
+      "work_model": "selected_qk_token_pairs_no_pv_skip_credit",
+      "prompt_id": "tiny_h3",
+      "seed": 2028,
+      "step": 0,
+      "layer": 1,
+      "input_source": "synthetic",
+      "mask_path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/native/masks/step_000_layer_001.npz"
+    }
+  ],
+  "steps": [
+    {
+      "prompt_id": "tiny_h3",
+      "seed": 2028,
+      "step": 0,
+      "P": 4,
+      "layout": "hilbert_contiguous",
+      "observed_layers": [
+        0,
+        1
+      ],
+      "rho_step": 2.4265402843601898,
+      "scope": "observed_layers_only"
+    },
+    {
+      "prompt_id": "tiny_h3",
+      "seed": 2028,
+      "step": 0,
+      "P": 4,
+      "layout": "interval_cyclic",
+      "observed_layers": [
+        0,
+        1
+      ],
+      "rho_step": 2.4265402843601898,
+      "scope": "observed_layers_only"
+    },
+    {
+      "prompt_id": "tiny_h3",
+      "seed": 2028,
+      "step": 0,
+      "P": 4,
+      "layout": "spatial_3d",
+      "observed_layers": [
+        0,
+        1
+      ],
+      "rho_step": 2.4265402843601898,
+      "scope": "observed_layers_only"
+    },
+    {
+      "prompt_id": "tiny_h3",
+      "seed": 2028,
+      "step": 0,
+      "P": 8,
+      "layout": "hilbert_contiguous",
+      "observed_layers": [
+        0,
+        1
+      ],
+      "rho_step": 4.8530805687203795,
+      "scope": "observed_layers_only"
+    },
+    {
+      "prompt_id": "tiny_h3",
+      "seed": 2028,
+      "step": 0,
+      "P": 8,
+      "layout": "interval_cyclic",
+      "observed_layers": [
+        0,
+        1
+      ],
+      "rho_step": 4.8530805687203795,
+      "scope": "observed_layers_only"
+    },
+    {
+      "prompt_id": "tiny_h3",
+      "seed": 2028,
+      "step": 0,
+      "P": 8,
+      "layout": "spatial_3d",
+      "observed_layers": [
+        0,
+        1
+      ],
+      "rho_step": 4.8530805687203795,
+      "scope": "observed_layers_only"
+    }
+  ],
+  "stability": [
+    {
+      "kind": "adjacent_layer",
+      "P": 4,
+      "layout": "hilbert_contiguous",
+      "left": [
+        "tiny_h3",
+        0,
+        0
+      ],
+      "right": [
+        "tiny_h3",
+        0,
+        1
+      ],
+      "block_jaccard": 1.0,
+      "remote_rank_head_kv_byte_jaccard": 1.0
+    },
+    {
+      "kind": "adjacent_layer",
+      "P": 4,
+      "layout": "interval_cyclic",
+      "left": [
+        "tiny_h3",
+        0,
+        0
+      ],
+      "right": [
+        "tiny_h3",
+        0,
+        1
+      ],
+      "block_jaccard": 1.0,
+      "remote_rank_head_kv_byte_jaccard": 1.0
+    },
+    {
+      "kind": "adjacent_layer",
+      "P": 4,
+      "layout": "spatial_3d",
+      "left": [
+        "tiny_h3",
+        0,
+        0
+      ],
+      "right": [
+        "tiny_h3",
+        0,
+        1
+      ],
+      "block_jaccard": 1.0,
+      "remote_rank_head_kv_byte_jaccard": 1.0
+    },
+    {
+      "kind": "adjacent_layer",
+      "P": 8,
+      "layout": "hilbert_contiguous",
+      "left": [
+        "tiny_h3",
+        0,
+        0
+      ],
+      "right": [
+        "tiny_h3",
+        0,
+        1
+      ],
+      "block_jaccard": 1.0,
+      "remote_rank_head_kv_byte_jaccard": 1.0
+    },
+    {
+      "kind": "adjacent_layer",
+      "P": 8,
+      "layout": "interval_cyclic",
+      "left": [
+        "tiny_h3",
+        0,
+        0
+      ],
+      "right": [
+        "tiny_h3",
+        0,
+        1
+      ],
+      "block_jaccard": 1.0,
+      "remote_rank_head_kv_byte_jaccard": 1.0
+    },
+    {
+      "kind": "adjacent_layer",
+      "P": 8,
+      "layout": "spatial_3d",
+      "left": [
+        "tiny_h3",
+        0,
+        0
+      ],
+      "right": [
+        "tiny_h3",
+        0,
+        1
+      ],
+      "block_jaccard": 1.0,
+      "remote_rank_head_kv_byte_jaccard": 1.0
+    }
+  ],
+  "research_gate": "pending_review",
+  "synthetic_present": true,
+  "caveats": [
+    "Layout proxies are not official SparSP/db-SP reproductions.",
+    "Work excludes PV skipping; cost model and B2 are not calibrated.",
+    "No automatic gate pass from incomplete or synthetic captures."
+  ]
+}

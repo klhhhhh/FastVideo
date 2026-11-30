@@ -1,22 +1,88 @@
-# Single-GPU B0 integration evidence
+# Single-GPU B0/B1 bring-up: November 30, 2026
 
-See the [B0 report](../../reports/sparge-single-gpu.md) for executed commands,
-source pin, numerical results and limitations. All inputs are synthetic or
-tiny random-weight H3 tensors, not production checkpoint quality evidence.
+Reports: [B0](../../reports/sparge-single-gpu.md) and
+[B1](../../reports/rectangular-mask-analysis.md).
 
-The `native/`, `reference/`, `tiny-h3/` and `export-replay/` directories retain
-configs, environments, output error and timing metrics from the November 30
-runs. Source hashes identify the uncommitted implementation measured on top
-of `8e4d181f0824270e3671e497f052f0f95712e769`.
+All inputs are synthetic or tiny random-weight H3 tensors. No real checkpoint
+quality, real prompt statistics, multi-GPU speedup or H1 acceptance is claimed.
+The source base is `8e4d181f0824270e3671e497f052f0f95712e769`; code source hashes
+and worktree state accompany the runs because implementation was uncommitted
+when validation ran. The optional upstream revision is pinned in each record.
 
-`upstream-build-original.log` preserves the failed unmodified build.
-`upstream-build-fixed.log` and `upstream-build.patch` record the successful
-build after changing only the cassert inclusion flag. `tiny-h3.log` records
-the complete tiny H3 control. No third-party kernel source is vendored.
+## Executed runs
 
-The twelve native synthetic parameter combinations include failing sparse
-configurations; those errors remain in the CSV. Passing dense-selection
-controls do not establish the B0 sparsity/quality gate. B1 statistics and
-combined regression evidence are recorded with the analysis feature.
+| Run directory under `runs/` | Purpose |
+| --- | --- |
+| `2026-11-30_B_B0_reference` | Six CDF grids with the FP32 masked evaluator |
+| `2026-11-30_B_B0_native` | Initial twelve native CDF grids |
+| `2026-11-30_B_B0_native_verified` | Native grids with separate record/mask hashes |
+| `2026-11-30_B_B0_tiny_h3` | Initial tiny complete H3 forward control |
+| `2026-11-30_B_B0_tiny_h3_capture` | Tiny H3 with scoped QKV export, mask capture and layout validation |
+| `2026-11-30_B_B0_export_replay` | Replay of the actual exported layer-zero tiny H3 QKV |
+| `2026-11-30_B_B1_synthetic` | Initial P=4/8 layout/demand smoke check |
+| `2026-11-30_B_B1_verified` | Historical analysis before explicit head-dimension metadata |
+| `2026-11-30_B_B0_h3_final` | Final tiny H3 capture with actual head dimension in each record |
+| `2026-11-30_B_B0_native_final` | Final native grid with complete payload geometry |
+| `2026-11-30_B_B1_final` | Final observed-layer stability and demand, using recorded 64-dimensional heads |
+
+The native grid command was:
+
+```bash
+/home/kun/.venv/bin/python scripts/analysis/heterosp_sparge/replay.py \
+  --execution native --output runs/2026-11-30_B_B0_native_final \
+  --tau .85 .9 .95 --theta 0 .6 --pv-threshold 20 50
+```
+
+The reference grid used `--execution reference`,
+`--upstream-source /tmp/heterosp-sparge-upstream`, and only PV threshold 50.
+Both used warmup=1, repeats=3, seed=71. The native grid has two heads of
+128 channels and 320 tokens: Text=7, Audio=13, Video=(3,5,20).
+The tiny full model has 211 tokens, eight heads of 64 channels and two layers.
+Its forced-dense mask control uses tau=.95, theta=1, PV threshold=50.
+
+The final B1 analysis command uses the two native tiny-model layer masks:
+
+```bash
+/home/kun/.venv/bin/python scripts/analysis/heterosp_sparge/analyze.py \
+  --masks runs/2026-11-30_B_B0_h3_final/native/masks/*.npz \
+  --output runs/2026-11-30_B_B1_final --ranks 4 8
+```
+
+## Validation
+
+- Twelve B-specific component/CUDA/calibration tests passed with zero skips.
+- Twenty-two existing shared HeteroSP tests passed with zero skips, including
+  all seven VSA executor variants.
+- Native adapter output and recorded masks match the upstream CUDA path exactly
+  under the same selector and token ordering.
+- Tiny complete H3 native output relative L1 is 0.00237949 (video) and 0.00303650
+  (audio) versus dense; reference output is 0.00111257 and 0.00140253.
+- Per-head KV byte estimates match independent exhaustive token enumeration for
+  both rectangular geometries, partial blocks, multiple heads/batches and empty
+  ranks. Total estimated send and receive bytes agree.
+- Sparse synthetic configurations failing the .05 relative L1 threshold remain
+  in the CSVs. Passing dense-selected controls do not pass B0's sparsity gate.
+
+The archived logs contain test commands/results and pre-commit evidence.
+The initial B1 tiny-model analysis used a 128-channel default and therefore
+overestimated its KV bytes by two. Final records carry the actual head
+dimension (64 for the tiny model); the analyzer reads it and rejects conflicting
+overrides. Historical run files remain untouched; only final B1 results are
+archived as current evidence.
+B1 JSON retains a pending research status and flags synthetic provenance.
+
+## Build evidence and artifact policy
+
+`upstream-build-original.log` preserves the initial unmodified build failure;
+`upstream-build-fixed.log` preserves the successful wheel build.
+`upstream-build.patch` records the only upstream change, in `setup.py`.
+The wheel SHA-256 is
+`4b571514d07647a03498e1c52ef6b87521579a14b495438e217bf8be0b58fcda`.
+No third-party kernel code is vendored into the project.
+
+Lightweight JSON/CSV/logs are retained here. Large tensor exports, binary masks,
+wheel and build products remain in the local run directories or `/tmp`.
+`artifact-manifest.json` records local artifact paths, sizes and hashes.
+No videos or Nsight traces were generated by these component runs.
 
 Archived terminal logs normalize trailing whitespace; compiler messages are unchanged.

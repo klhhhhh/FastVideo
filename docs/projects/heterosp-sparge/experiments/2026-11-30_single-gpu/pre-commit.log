@@ -1,0 +1,13 @@
+yapf.....................................................................Passed
+ruff (legacy alias)......................................................Passed
+codespell................................................................Passed
+PyMarkdown...............................................................Passed
+Lint GitHub Actions workflow files...................(no files to check)Skipped
+mypy.....................................................................Passed
+Check for spaces in all filenames........................................Passed
+Cookbook JavaScript lint and format..................(no files to check)Skipped
+Suggestion...............................................................Passed
+- hook id: suggestion
+- duration: 0s
+
+To bypass pre-commit hooks, add --no-verify to git commit.

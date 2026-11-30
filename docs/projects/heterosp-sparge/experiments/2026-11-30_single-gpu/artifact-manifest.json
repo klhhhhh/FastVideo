@@ -1,0 +1,247 @@
+[
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_reference/calibration.json",
+    "size": 808,
+    "sha256": "6d2e1f5d547a0d213909bdef3db5e1daac3e70129447f4f01d7ba97e8fd9f583"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_reference/metrics.csv",
+    "size": 1959,
+    "sha256": "d2f60470f9f48095d28689be7c63dbcadaaace7830cb1d67c161e639d6b363eb"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_reference/environment.json",
+    "size": 3291,
+    "sha256": "e796b565accc81de2cabd7ee624deabba320319acb34d745c523f9eb3bf162e1"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_reference/config.json",
+    "size": 330,
+    "sha256": "79e0bf193055f31aa28312bd0f7a1fea566e84423b0bdfc40c7c8692a659412e"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_reference/notes.md",
+    "size": 277,
+    "sha256": "b209c7206e5978ef7b7be0dcc8892e8605d9ef9d0e276e469fd5aaa3d83cc04f"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_reference/input.json",
+    "size": 102,
+    "sha256": "9115d9429519d8f2f928ec11261cdd380db34ea3d87be61e29f74c0be05c010c"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_reference/masks/config_005.npz",
+    "size": 1790,
+    "sha256": "4cf545353aa4dc8e7e313f5125c9cc2e3d68a938ddbbe23439ffa951965e0c60"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_reference/masks/config_001.npz",
+    "size": 1788,
+    "sha256": "8ee5c4980ebef1db5f7ed84140dc2b3db7e1bd32a4a23c85c1b65a7422585cc8"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_reference/masks/config_002.npz",
+    "size": 1787,
+    "sha256": "dd0fdcf8e7f0f9a2f9a616882df5d5e1216e7b72415e8e6718f678ee8dfd6536"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_reference/masks/config_000.npz",
+    "size": 1788,
+    "sha256": "872330bfbe4946128e8f3a36c8d87de5a91f1a5125cec07adac20329c0f0d5de"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_reference/masks/config_004.npz",
+    "size": 1789,
+    "sha256": "d316193c2f547c9f79825bd5349233d498474071874ccac406b0673b87d77d6f"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_reference/masks/config_003.npz",
+    "size": 1781,
+    "sha256": "f7a228bf0e08f26d9dc18c18e9a3df7e2d91a9551751f77cd2b899f4ecfc3fa1"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_native_final/calibration.json",
+    "size": 895,
+    "sha256": "1790446e7355e97e293579d0fc10748df10a7b33f5cdd4e0e60741a4096e3632"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_native_final/metrics.csv",
+    "size": 4493,
+    "sha256": "648bbf851c4ac48f284cbc4bde134ff85d2d3a1bee5aa040ea13e461b9ec11ff"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_native_final/environment.json",
+    "size": 3657,
+    "sha256": "f5bca3847dc5f661b89f556d3074a74f1f12fd6d3d60e429c62fa297ef9f257f"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_native_final/config.json",
+    "size": 315,
+    "sha256": "2f36d96656fb4ef52c6aed84a3debc9478d854c31a77e355cb15be3e3654b1d0"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_native_final/notes.md",
+    "size": 277,
+    "sha256": "b209c7206e5978ef7b7be0dcc8892e8605d9ef9d0e276e469fd5aaa3d83cc04f"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_native_final/input.json",
+    "size": 102,
+    "sha256": "9115d9429519d8f2f928ec11261cdd380db34ea3d87be61e29f74c0be05c010c"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_native_final/masks/config_005.npz",
+    "size": 1819,
+    "sha256": "f9b1ce34b48418bb66e75e0765259e5b2ddd68c6c4662db1ae9b64adcdd5eace"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_native_final/masks/config_009.npz",
+    "size": 1821,
+    "sha256": "13d4a66933ac51d85c386e4e7981fbc042fbf15b386baba80df3ce71d00319fa"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_native_final/masks/config_010.npz",
+    "size": 1816,
+    "sha256": "8d602c7a90e742b3d8177e7b3fe365a68f24dbb3b9ed297a76f7553812d35341"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_native_final/masks/config_001.npz",
+    "size": 1823,
+    "sha256": "7d981c7d866f0a4f33d985982bb848baa97affee9d7f3ad646fb1ab93e239782"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_native_final/masks/config_002.npz",
+    "size": 1819,
+    "sha256": "34552eec4bac79706db4d90572bca3f3d8c05ee9322059308fa092132076956f"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_native_final/masks/config_000.npz",
+    "size": 1817,
+    "sha256": "59f85915b130c044d2deecf25919f7b3a40679f9ea6b60ca35244e9db7978be0"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_native_final/masks/config_008.npz",
+    "size": 1820,
+    "sha256": "9a093a1e70819d526c1072bd4447abdd9f5b23dbf5312461db2da07a553e20dc"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_native_final/masks/config_004.npz",
+    "size": 1814,
+    "sha256": "b77d576f71df442c689c16eba63fc6e3886ac1138043af3bf4263e75a05c1da1"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_native_final/masks/config_007.npz",
+    "size": 1820,
+    "sha256": "df8d66b145bd1944dce562adb45ac9771ef0d3d5e3af3ab16cc82b4389ae7b1a"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_native_final/masks/config_003.npz",
+    "size": 1817,
+    "sha256": "2c4aed49eeea770f5a6a85a6d4fc5ef823836989c88e74414f6a2e5a09b4ba10"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_native_final/masks/config_011.npz",
+    "size": 1819,
+    "sha256": "75f7699f5b5436710460d193bdd88dbd4ba097f63a75aecb403f59f84878a34f"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_native_final/masks/config_006.npz",
+    "size": 1815,
+    "sha256": "a6d4c6a3579a1a69f057b5ff5af73180cae7e0f121ae2bf0165fbbc34021918d"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/environment.json",
+    "size": 3657,
+    "sha256": "759d95948cad47207b91e57f0e8f99dbbd7d982e21dcc59e4c15dd4b57f57fb1"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/results.json",
+    "size": 921,
+    "sha256": "cf7cdca5fcc49c5691b2d48d9e4f3c429e5a6505c729577f9e0105565dfe75f4"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/qkv/step_000_layer_000.qkv.npz",
+    "size": 1298352,
+    "sha256": "48ac64835409f56fb98171fef63add72c131c71eff07a92267fee5bfef098e1e"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/qkv/step_000_layer_001.qkv.npz",
+    "size": 1298352,
+    "sha256": "353f3fd566ca6ea5f864804277f37ea86e948538830cef7fdd607ca20dd4e6b7"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/reference/masks/step_000_layer_001.npz",
+    "size": 1815,
+    "sha256": "4543caf125632701cb46cd63066ada51b8b1485e32f63dc8d074c48dc0c32dab"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/reference/masks/step_000_layer_000.npz",
+    "size": 1817,
+    "sha256": "1f56911d44ed91828160050365749c06b8f9fb684b8f17004aac6b35ca4dc344"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/native/masks/step_000_layer_001.npz",
+    "size": 1815,
+    "sha256": "4543caf125632701cb46cd63066ada51b8b1485e32f63dc8d074c48dc0c32dab"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_h3_final/native/masks/step_000_layer_000.npz",
+    "size": 1817,
+    "sha256": "1f56911d44ed91828160050365749c06b8f9fb684b8f17004aac6b35ca4dc344"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_export_replay/calibration.json",
+    "size": 893,
+    "sha256": "14759542cb27bdf58836ead088f1b31e64ab5a5c90a0a7c978fba62c36e884e7"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_export_replay/metrics.csv",
+    "size": 571,
+    "sha256": "3da668c6f94d4f2375e61a43c4c3852b44bc96fca54f405be26d92b34478b448"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_export_replay/environment.json",
+    "size": 3657,
+    "sha256": "b2d21ced14e1d97e63667062a76089efdf6b672ad504a572dda2a36a8ad7d764"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_export_replay/config.json",
+    "size": 340,
+    "sha256": "395094849806aea2be4d0df173bb9d751810d36dc34d6d5a498d3e02eb3c8296"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_export_replay/notes.md",
+    "size": 277,
+    "sha256": "b209c7206e5978ef7b7be0dcc8892e8605d9ef9d0e276e469fd5aaa3d83cc04f"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_export_replay/input.json",
+    "size": 416,
+    "sha256": "30db7668c0fcd96958183f8e6233ccca2c0d98dbdcc88dcf0264fa8b70938dc7"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B0_export_replay/masks/config_000.npz",
+    "size": 1789,
+    "sha256": "2edf85bf5f45fb0763aef1bb4117cf3d66540718815ae29d5314ecd3b5ab6f41"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B1_final/metrics.csv",
+    "size": 6171,
+    "sha256": "79af476c07d2a3b711ccf9702c836bac25ce04705a038f8edfeac9986cfd2847"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B1_final/environment.json",
+    "size": 568,
+    "sha256": "8197bee3f3776b03c315b38638834280f658ec1cc92a104095c6125aa0cdc011"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B1_final/config.json",
+    "size": 300,
+    "sha256": "04d1895e4afa6c9b8f7c32d7681bdf679effb206da1b6fe49694915d927a28af"
+  },
+  {
+    "path": "/home/kun/ring-atten/FastVideo/runs/2026-11-30_B_B1_final/analysis.json",
+    "size": 120858,
+    "sha256": "2f5e8c0f598fc372dfed49d5a6272b5fa768b00b16412511b4e432f8914c4977"
+  }
+]
