@@ -1,0 +1,10 @@
+INFO 11-30 01:52:00.904 [__init__.py:47] CUDA is available
+INFO 11-30 01:52:01.778 [parallel_state.py:1021] Initializing distributed environment with world_size=1, device=cuda:0
+INFO 11-30 01:52:01.778 [parallel_state.py:756] Using nccl backend for CUDA platform
+INFO 11-30 01:52:01.956 [cuda.py:174] Trying FASTVIDEO_ATTENTION_BACKEND=None
+INFO 11-30 01:52:01.956 [cuda.py:175] Selected backend: AttentionBackendEnum.TORCH_SDPA
+INFO 11-30 01:52:01.956 [cuda.py:300] Using Torch SDPA backend.
+INFO 11-30 01:52:01.956 [cuda.py:174] Trying FASTVIDEO_ATTENTION_BACKEND=None
+INFO 11-30 01:52:01.956 [cuda.py:175] Selected backend: AttentionBackendEnum.TORCH_SDPA
+INFO 11-30 01:52:01.956 [cuda.py:300] Using Torch SDPA backend.
+{"input_source": "tiny_random_weight_h3", "tokens": 211, "heads": 8, "layers": 2, "parameters": {"tau": 0.95, "theta": 1, "pv_threshold": 50}, "scope": "dense_forced_selection_integration_control", "records": [{"execution": "reference", "video": {"max_abs_err": 0.03125, "relative_l1": 0.0011125694727525115, "rel_l2_err": 0.002233893843367696}, "audio": {"max_abs_err": 0.0078125, "relative_l1": 0.0014025310520082712, "rel_l2_err": 0.002201339928433299}}, {"execution": "native", "video": {"max_abs_err": 0.03125, "relative_l1": 0.0023794888984411955, "rel_l2_err": 0.003344406606629491}, "audio": {"max_abs_err": 0.015625, "relative_l1": 0.0030365027487277985, "rel_l2_err": 0.00371663854457438}}]}

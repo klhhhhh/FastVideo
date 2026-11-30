@@ -1,0 +1,2 @@
+version,selector,execution,prompt_id,step,layer,seed,tau,theta,pv_threshold,qk_block_sparsity,relative_l1,max_abs_err,rel_l2_err,attn_ms,samples_ms,peak_mem_gb,within_l1_limit,input_source,record_sha256,mask_sha256,config_id
+B,sparge_cdf,native,tiny_h3,0,0,2028,0.9,0.6,50,0.0,0.021717678755521774,0.01953125,0.022047773003578186,0.3183328080922365,"[0.7731029763817787, 0.3183328080922365, 0.2678988967090845]",0.036373504,True,synthetic,3c4e3ede99733442af0e58a8df926b2cf09b3146b617674f08c817ac284d1a87,7c8975e1e60a5c8337f28edf8c33c3b180360b7279644a9bc1af3c51e6220bf5,0

@@ -1,0 +1,11 @@
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: spas_sage_attn
+  Building wheel for spas_sage_attn (pyproject.toml): started
+  Building wheel for spas_sage_attn (pyproject.toml): still running...
+  Building wheel for spas_sage_attn (pyproject.toml): still running...
+  Building wheel for spas_sage_attn (pyproject.toml): finished with status 'done'
+  Created wheel for spas_sage_attn: filename=spas_sage_attn-0.1.0-cp312-cp312-linux_aarch64.whl size=11119379 sha256=4b571514d07647a03498e1c52ef6b87521579a14b495438e217bf8be0b58fcda
+  Stored in directory: /tmp/pip-ephem-wheel-cache-ykyv_fgf/wheels/a6/18/63/ebf497c1f24e09da1a218f587b2eb4cba517385a09bad1fd68
+Successfully built spas_sage_attn

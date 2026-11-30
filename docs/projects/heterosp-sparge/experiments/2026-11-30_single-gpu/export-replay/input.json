@@ -1,0 +1,25 @@
+{
+  "input_source": "synthetic",
+  "labels": [
+    "text",
+    "audio",
+    "video"
+  ],
+  "layer": 0,
+  "prompt_id": "tiny_h3",
+  "qk_stage": "post_norm_rope",
+  "seed": 2028,
+  "segments": [
+    7,
+    12,
+    [
+      3,
+      8,
+      8
+    ]
+  ],
+  "source_dtype": "torch.bfloat16",
+  "step": 0,
+  "tensor_layout": "BSHD",
+  "qkv_file_sha256": "48ac64835409f56fb98171fef63add72c131c71eff07a92267fee5bfef098e1e"
+}

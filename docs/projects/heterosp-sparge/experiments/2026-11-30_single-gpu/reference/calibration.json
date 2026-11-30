@@ -1,0 +1,27 @@
+{
+  "candidate": {
+    "version": "B",
+    "selector": "sparge_cdf",
+    "execution": "reference",
+    "prompt_id": "synthetic",
+    "step": 0,
+    "layer": 0,
+    "seed": 71,
+    "tau": 0.85,
+    "theta": 0.6,
+    "pv_threshold": 50,
+    "qk_block_sparsity": 0.0,
+    "relative_l1": 0.0001793309929780662,
+    "max_abs_err": 0.0078125,
+    "rel_l2_err": 0.0008762882789596915,
+    "attn_ms": 0.44739898294210434,
+    "samples_ms": "[0.4708729684352875, 0.44739898294210434, 0.428725965321064]",
+    "peak_mem_gb": 0.0368128,
+    "within_l1_limit": true,
+    "input_source": "synthetic",
+    "mask_sha256": "5899c9302e2adc05aeb13d738ad5ed63748843e62b777467df24441b26dc98dd",
+    "config_id": 1
+  },
+  "scope": "one_layer_one_prompt_replay_only",
+  "research_gate": "pending_real_multi_prompt_video_quality"
+}

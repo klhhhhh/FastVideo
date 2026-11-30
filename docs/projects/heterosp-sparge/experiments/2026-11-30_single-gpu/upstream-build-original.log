@@ -1,0 +1,207 @@
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: spas_sage_attn
+  Building wheel for spas_sage_attn (pyproject.toml): started
+  Building wheel for spas_sage_attn (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+
+  × Building wheel for spas_sage_attn (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [190 lines of output]
+      Generated 73 instantiations in '/tmp/heterosp-sparge-upstream/csrc/qattn/instantiations_sm80'
+      Generated 145 instantiations in '/tmp/heterosp-sparge-upstream/csrc/qattn/instantiations_sm89'
+      Generated 73 instantiations in '/tmp/heterosp-sparge-upstream/csrc/qattn/instantiations_sm90'
+      /home/kun/.venv/lib/python3.12/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+      !!
+
+              ********************************************************************************
+              Please consider removing the following classifiers in favor of a SPDX license expression:
+
+              License :: OSI Approved :: BSD License
+
+              See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+              ********************************************************************************
+
+      !!
+        self._finalize_license_expression()
+      Running: csrc/qattn/instantiations_sm80/autogen.py
+      Running: csrc/qattn/instantiations_sm89/autogen.py
+      Running: csrc/qattn/instantiations_sm90/autogen.py
+      running bdist_wheel
+      running build
+      running build_py
+      creating build/lib.linux-aarch64-cpython-312/tools
+      copying tools/__init__.py -> build/lib.linux-aarch64-cpython-312/tools
+      copying tools/gpu_process.py -> build/lib.linux-aarch64-cpython-312/tools
+      creating build/lib.linux-aarch64-cpython-312/evaluate
+      copying evaluate/cogvideo_example.py -> build/lib.linux-aarch64-cpython-312/evaluate
+      copying evaluate/__init__.py -> build/lib.linux-aarch64-cpython-312/evaluate
+      copying evaluate/wan_example.py -> build/lib.linux-aarch64-cpython-312/evaluate
+      copying evaluate/hunyuan_example.py -> build/lib.linux-aarch64-cpython-312/evaluate
+      copying evaluate/flux_example.py -> build/lib.linux-aarch64-cpython-312/evaluate
+      creating build/lib.linux-aarch64-cpython-312/inference_examples
+      copying inference_examples/ltx_infer.py -> build/lib.linux-aarch64-cpython-312/inference_examples
+      copying inference_examples/wan_infer.py -> build/lib.linux-aarch64-cpython-312/inference_examples
+      copying inference_examples/__init__.py -> build/lib.linux-aarch64-cpython-312/inference_examples
+      copying inference_examples/hunyuan_infer.py -> build/lib.linux-aarch64-cpython-312/inference_examples
+      copying inference_examples/cogvideox_infer.py -> build/lib.linux-aarch64-cpython-312/inference_examples
+      creating build/lib.linux-aarch64-cpython-312/spas_sage_attn
+      copying spas_sage_attn/quant_per_warp_cuda.py -> build/lib.linux-aarch64-cpython-312/spas_sage_attn
+      copying spas_sage_attn/core.py -> build/lib.linux-aarch64-cpython-312/spas_sage_attn
+      copying spas_sage_attn/utils.py -> build/lib.linux-aarch64-cpython-312/spas_sage_attn
+      copying spas_sage_attn/__init__.py -> build/lib.linux-aarch64-cpython-312/spas_sage_attn
+      copying spas_sage_attn/quant_per_block.py -> build/lib.linux-aarch64-cpython-312/spas_sage_attn
+      copying spas_sage_attn/autotune.py -> build/lib.linux-aarch64-cpython-312/spas_sage_attn
+      creating build/lib.linux-aarch64-cpython-312/evaluate/modify_model
+      copying evaluate/modify_model/modify_cogvideo.py -> build/lib.linux-aarch64-cpython-312/evaluate/modify_model
+      copying evaluate/modify_model/modify_wan.py -> build/lib.linux-aarch64-cpython-312/evaluate/modify_model
+      copying evaluate/modify_model/__init__.py -> build/lib.linux-aarch64-cpython-312/evaluate/modify_model
+      copying evaluate/modify_model/modify_hunyuan.py -> build/lib.linux-aarch64-cpython-312/evaluate/modify_model
+      copying evaluate/modify_model/modify_flux.py -> build/lib.linux-aarch64-cpython-312/evaluate/modify_model
+      creating build/lib.linux-aarch64-cpython-312/inference_examples/modify_model
+      copying inference_examples/modify_model/modify_wan.py -> build/lib.linux-aarch64-cpython-312/inference_examples/modify_model
+      copying inference_examples/modify_model/modify_cogvideox.py -> build/lib.linux-aarch64-cpython-312/inference_examples/modify_model
+      copying inference_examples/modify_model/__init__.py -> build/lib.linux-aarch64-cpython-312/inference_examples/modify_model
+      copying inference_examples/modify_model/modify_hunyuan.py -> build/lib.linux-aarch64-cpython-312/inference_examples/modify_model
+      copying inference_examples/modify_model/modify_ltx.py -> build/lib.linux-aarch64-cpython-312/inference_examples/modify_model
+      running build_ext
+      building 'spas_sage_attn._qattn' extension
+      creating /tmp/heterosp-sparge-upstream/build/temp.linux-aarch64-cpython-312/csrc/qattn/instantiations_sm80
+      creating /tmp/heterosp-sparge-upstream/build/temp.linux-aarch64-cpython-312/csrc/qattn/instantiations_sm89
+      [1/219] /usr/local/cuda/bin/nvcc -MD -MF /tmp/heterosp-sparge-upstream/build/temp.linux-aarch64-cpython-312/csrc/qattn/instantiations_sm80/inst_sm80_ctaq128_ctak64_warpq16_warpk64_hd128_qkg1_pvaccfloat_ibuf1_pvth0_ohalf_causal1_retpvth0.o.d -I/home/kun/.venv/lib/python3.12/site-packages/torch/include -I/home/kun/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/cuda/include -I/home/kun/.venv/include -I/home/kun/.local/share/uv/python/cpython-3.12.13-linux-aarch64-gnu/include/python3.12 -c -c /tmp/heterosp-sparge-upstream/csrc/qattn/instantiations_sm80/inst_sm80_ctaq128_ctak64_warpq16_warpk64_hd128_qkg1_pvaccfloat_ibuf1_pvth0_ohalf_causal1_retpvth0.cu -o /tmp/heterosp-sparge-upstream/build/temp.linux-aarch64-cpython-312/csrc/qattn/instantiations_sm80/inst_sm80_ctaq128_ctak64_warpq16_warpk64_hd128_qkg1_pvaccfloat_ibuf1_pvth0_ohalf_causal1_retpvth0.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -O3 -std=c++17 -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ --use_fast_math --threads=8 -Xptxas=-v -diag-suppress=174 -Xcompiler -include,cassert -D_GLIBCXX_USE_CXX11_ABI=1 -gencode arch=compute_121,code=sm_121 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_qattn
+      FAILED: [code=255] /tmp/heterosp-sparge-upstream/build/temp.linux-aarch64-cpython-312/csrc/qattn/instantiations_sm80/inst_sm80_ctaq128_ctak64_warpq16_warpk64_hd128_qkg1_pvaccfloat_ibuf1_pvth0_ohalf_causal1_retpvth0.o
+      /usr/local/cuda/bin/nvcc -MD -MF /tmp/heterosp-sparge-upstream/build/temp.linux-aarch64-cpython-312/csrc/qattn/instantiations_sm80/inst_sm80_ctaq128_ctak64_warpq16_warpk64_hd128_qkg1_pvaccfloat_ibuf1_pvth0_ohalf_causal1_retpvth0.o.d -I/home/kun/.venv/lib/python3.12/site-packages/torch/include -I/home/kun/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/cuda/include -I/home/kun/.venv/include -I/home/kun/.local/share/uv/python/cpython-3.12.13-linux-aarch64-gnu/include/python3.12 -c -c /tmp/heterosp-sparge-upstream/csrc/qattn/instantiations_sm80/inst_sm80_ctaq128_ctak64_warpq16_warpk64_hd128_qkg1_pvaccfloat_ibuf1_pvth0_ohalf_causal1_retpvth0.cu -o /tmp/heterosp-sparge-upstream/build/temp.linux-aarch64-cpython-312/csrc/qattn/instantiations_sm80/inst_sm80_ctaq128_ctak64_warpq16_warpk64_hd128_qkg1_pvaccfloat_ibuf1_pvth0_ohalf_causal1_retpvth0.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -O3 -std=c++17 -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ --use_fast_math --threads=8 -Xptxas=-v -diag-suppress=174 -Xcompiler -include,cassert -D_GLIBCXX_USE_CXX11_ABI=1 -gencode arch=compute_121,code=sm_121 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_qattn
+      ptxas info    : 0 bytes gmem
+      ptxas info    : Compiling entry function '_Z38qk_int_sv_f16_block_sparse_attn_kernelILj128ELj64ELj16ELj64ELj128EL8DataType1EL16QuantGranularity1ELS1_1ELb1EL15PVThresholdMode0E6__halfL11ComputeUnit0EL8MaskMode1ELb0EEvPaS6_PS3_PT9_PiSA_SA_PfSB_SB_jjjjjjjjjjjjjjjf' for 'sm_121'
+      ptxas info    : Function properties for _Z38qk_int_sv_f16_block_sparse_attn_kernelILj128ELj64ELj16ELj64ELj128EL8DataType1EL16QuantGranularity1ELS1_1ELb1EL15PVThresholdMode0E6__halfL11ComputeUnit0EL8MaskMode1ELb0EEvPaS6_PS3_PT9_PiSA_SA_PfSB_SB_jjjjjjjjjjjjjjjf
+          0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+      ptxas info    : Used 253 registers, used 1 barriers
+      ptxas info    : Compile time = 98.904 ms
+      /usr/include/aarch64-linux-gnu/c++/13/bits/c++config.h:319:1: error: redefinition of ‘void std::__terminate()’
+        319 |   inline void __terminate() _GLIBCXX_USE_NOEXCEPT
+            | ^ ~~~~~~~~~
+      In file included from /usr/include/c++/13/cassert:43,
+                       from <command-line>:
+      /usr/include/aarch64-linux-gnu/c++/13/bits/c++config.h:319:15: note: ‘void std::__terminate()’ previously defined here
+        319 |   inline void __terminate() _GLIBCXX_USE_NOEXCEPT
+            |               ^~~~~~~~~~~
+      /usr/include/aarch64-linux-gnu/c++/13/bits/c++config.h:540:16: error: redefinition of ‘constexpr bool std::__is_constant_evaluated()’
+        540 |   __is_constant_evaluated() _GLIBCXX_NOEXCEPT
+            |                ^~~~~~~~~~~~~~~~~~~~~~~
+      /usr/include/aarch64-linux-gnu/c++/13/bits/c++config.h:540:3: note: ‘constexpr bool std::__is_constant_evaluated()’ previously defined here
+        540 |   __is_constant_evaluated() _GLIBCXX_NOEXCEPT
+            |   ^~~~~~~~~~~~~~~~~~~~~~~
+      [2/219] /usr/local/cuda/bin/nvcc -MD -MF /tmp/heterosp-sparge-upstream/build/temp.linux-aarch64-cpython-312/csrc/qattn/instantiations_sm80/inst_sm80_ctaq128_ctak64_warpq16_warpk64_hd128_qkg1_pvaccfloat_ibuf1_pvth0_ohalf_causal0_retpvth0.o.d -I/home/kun/.venv/lib/python3.12/site-packages/torch/include -I/home/kun/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/cuda/include -I/home/kun/.venv/include -I/home/kun/.local/share/uv/python/cpython-3.12.13-linux-aarch64-gnu/include/python3.12 -c -c /tmp/heterosp-sparge-upstream/csrc/qattn/instantiations_sm80/inst_sm80_ctaq128_ctak64_warpq16_warpk64_hd128_qkg1_pvaccfloat_ibuf1_pvth0_ohalf_causal0_retpvth0.cu -o /tmp/heterosp-sparge-upstream/build/temp.linux-aarch64-cpython-312/csrc/qattn/instantiations_sm80/inst_sm80_ctaq128_ctak64_warpq16_warpk64_hd128_qkg1_pvaccfloat_ibuf1_pvth0_ohalf_causal0_retpvth0.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -O3 -std=c++17 -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ --use_fast_math --threads=8 -Xptxas=-v -diag-suppress=174 -Xcompiler -include,cassert -D_GLIBCXX_USE_CXX11_ABI=1 -gencode arch=compute_121,code=sm_121 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_qattn
+      FAILED: [code=255] /tmp/heterosp-sparge-upstream/build/temp.linux-aarch64-cpython-312/csrc/qattn/instantiations_sm80/inst_sm80_ctaq128_ctak64_warpq16_warpk64_hd128_qkg1_pvaccfloat_ibuf1_pvth0_ohalf_causal0_retpvth0.o
+      /usr/local/cuda/bin/nvcc -MD -MF /tmp/heterosp-sparge-upstream/build/temp.linux-aarch64-cpython-312/csrc/qattn/instantiations_sm80/inst_sm80_ctaq128_ctak64_warpq16_warpk64_hd128_qkg1_pvaccfloat_ibuf1_pvth0_ohalf_causal0_retpvth0.o.d -I/home/kun/.venv/lib/python3.12/site-packages/torch/include -I/home/kun/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/cuda/include -I/home/kun/.venv/include -I/home/kun/.local/share/uv/python/cpython-3.12.13-linux-aarch64-gnu/include/python3.12 -c -c /tmp/heterosp-sparge-upstream/csrc/qattn/instantiations_sm80/inst_sm80_ctaq128_ctak64_warpq16_warpk64_hd128_qkg1_pvaccfloat_ibuf1_pvth0_ohalf_causal0_retpvth0.cu -o /tmp/heterosp-sparge-upstream/build/temp.linux-aarch64-cpython-312/csrc/qattn/instantiations_sm80/inst_sm80_ctaq128_ctak64_warpq16_warpk64_hd128_qkg1_pvaccfloat_ibuf1_pvth0_ohalf_causal0_retpvth0.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -O3 -std=c++17 -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ --use_fast_math --threads=8 -Xptxas=-v -diag-suppress=174 -Xcompiler -include,cassert -D_GLIBCXX_USE_CXX11_ABI=1 -gencode arch=compute_121,code=sm_121 -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_qattn
+      ptxas info    : 0 bytes gmem
+      ptxas info    : Compiling entry function '_Z38qk_int_sv_f16_block_sparse_attn_kernelILj128ELj64ELj16ELj64ELj128EL8DataType1EL16QuantGranularity1ELS1_1ELb1EL15PVThresholdMode0E6__halfL11ComputeUnit0EL8MaskMode0ELb0EEvPaS6_PS3_PT9_PiSA_SA_PfSB_SB_jjjjjjjjjjjjjjjf' for 'sm_121'
+      ptxas info    : Function properties for _Z38qk_int_sv_f16_block_sparse_attn_kernelILj128ELj64ELj16ELj64ELj128EL8DataType1EL16QuantGranularity1ELS1_1ELb1EL15PVThresholdMode0E6__halfL11ComputeUnit0EL8MaskMode0ELb0EEvPaS6_PS3_PT9_PiSA_SA_PfSB_SB_jjjjjjjjjjjjjjjf
+          0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+      ptxas info    : Used 255 registers, used 1 barriers
+      ptxas info    : Compile time = 81.969 ms
+      /usr/include/aarch64-linux-gnu/c++/13/bits/c++config.h:319:1: error: redefinition of ‘void std::__terminate()’
+        319 |   inline void __terminate() _GLIBCXX_USE_NOEXCEPT
+            | ^ ~~~~~~~~~
+      In file included from /usr/include/c++/13/cassert:43,
+                       from <command-line>:
+      /usr/include/aarch64-linux-gnu/c++/13/bits/c++config.h:319:15: note: ‘void std::__terminate()’ previously defined here
+        319 |   inline void __terminate() _GLIBCXX_USE_NOEXCEPT
+            |               ^~~~~~~~~~~
+      /usr/include/aarch64-linux-gnu/c++/13/bits/c++config.h:540:16: error: redefinition of ‘constexpr bool std::__is_constant_evaluated()’
+        540 |   __is_constant_evaluated() _GLIBCXX_NOEXCEPT
+            |                ^~~~~~~~~~~~~~~~~~~~~~~
+      /usr/include/aarch64-linux-gnu/c++/13/bits/c++config.h:540:3: note: ‘constexpr bool std::__is_constant_evaluated()’ previously defined here
+        540 |   __is_constant_evaluated() _GLIBCXX_NOEXCEPT
+            |   ^~~~~~~~~~~~~~~~~~~~~~~
+      ninja: build stopped: subcommand failed.
+      Traceback (most recent call last):
+        File "/home/kun/.venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2782, in _run_ninja_build
+          subprocess.run(
+        File "/home/kun/.local/share/uv/python/cpython-3.12.13-linux-aarch64-gnu/lib/python3.12/subprocess.py", line 571, in run
+          raise CalledProcessError(retcode, process.args,
+      subprocess.CalledProcessError: Command '['ninja', '-v', '-j', '2']' returned non-zero exit status 255.
+
+      The above exception was the direct cause of the following exception:
+
+      Traceback (most recent call last):
+        File "/home/kun/.venv/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 389, in <module>
+          main()
+        File "/home/kun/.venv/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 373, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/home/kun/.venv/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 280, in build_wheel
+          return _build_backend().build_wheel(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/build_meta.py", line 441, in build_wheel
+          return _build(['bdist_wheel', '--dist-info-dir', str(metadata_directory)])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/build_meta.py", line 429, in _build
+          return self._build_with_temp_dir(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/build_meta.py", line 410, in _build_with_temp_dir
+          self.run_setup()
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/build_meta.py", line 520, in run_setup
+          super().run_setup(setup_script=setup_script)
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())
+        File "<string>", line 207, in <module>
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/__init__.py", line 117, in setup
+          return distutils.core.setup(**attrs)  # type: ignore[return-value]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/_distutils/core.py", line 186, in setup
+          return run_commands(dist)
+                 ^^^^^^^^^^^^^^^^^^
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/_distutils/core.py", line 202, in run_commands
+          dist.run_commands()
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/_distutils/dist.py", line 1000, in run_commands
+          self.run_command(cmd)
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/dist.py", line 1107, in run_command
+          super().run_command(command)
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/_distutils/dist.py", line 1019, in run_command
+          cmd_obj.run()
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/command/bdist_wheel.py", line 370, in run
+          self.run_command("build")
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/_distutils/cmd.py", line 341, in run_command
+          self.distribution.run_command(command)
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/dist.py", line 1107, in run_command
+          super().run_command(command)
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/_distutils/dist.py", line 1019, in run_command
+          cmd_obj.run()
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/_distutils/command/build.py", line 135, in run
+          self.run_command(cmd_name)
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/_distutils/cmd.py", line 341, in run_command
+          self.distribution.run_command(command)
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/dist.py", line 1107, in run_command
+          super().run_command(command)
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/_distutils/dist.py", line 1019, in run_command
+          cmd_obj.run()
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/command/build_ext.py", line 97, in run
+          _build_ext.run(self)
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/_distutils/command/build_ext.py", line 367, in run
+          self.build_extensions()
+        File "/home/kun/.venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 1184, in build_extensions
+          build_ext.build_extensions(self)
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/_distutils/command/build_ext.py", line 483, in build_extensions
+          self._build_extensions_serial()
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/_distutils/command/build_ext.py", line 509, in _build_extensions_serial
+          self.build_extension(ext)
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/command/build_ext.py", line 262, in build_extension
+          _build_ext.build_extension(self, ext)
+        File "/home/kun/.venv/lib/python3.12/site-packages/setuptools/_distutils/command/build_ext.py", line 564, in build_extension
+          objects = self.compiler.compile(
+                    ^^^^^^^^^^^^^^^^^^^^^^
+        File "/home/kun/.venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 924, in unix_wrap_ninja_compile
+          _write_ninja_file_and_compile_objects(
+        File "/home/kun/.venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2364, in _write_ninja_file_and_compile_objects
+          _run_ninja_build(
+        File "/home/kun/.venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2799, in _run_ninja_build
+          raise RuntimeError(message) from e
+      RuntimeError: Error compiling objects for extension
+      [end of output]
+
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for spas_sage_attn
+Failed to build spas_sage_attn
+ERROR: Failed to build one or more wheels
